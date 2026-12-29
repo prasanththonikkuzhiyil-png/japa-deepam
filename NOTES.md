@@ -447,3 +447,23 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,751,791 bytes, md5 73cbb612b86d09ed91bc7b83fd2d7888,
   sha256 ab70694394cf7ce9c0fbca1a14adca65f0a862c76c20ff64f3b749f0eff432c0,
   signer 3274fc81...337d.
+
+## Build 72 (the Christian naming record taken out, 29 Dec 2026)
+- Removed the entry sandhya_namaskaram_christian from assets/sandhya.json, the record marked
+  verified-but-out-of-scope that the user found himself. Also removed the evening subgroup whose only
+  entry it was (g4, "Naming caution, not a Hindu recitation" / പേരിനെക്കുറിച്ചുള്ള മുന്നറിയിപ്പ്), and
+  the now dangling id from the Evening group's entry_ids.
+- count_entries 41 -> 40; count_by_group n3 29 -> 27, so 5/6/27/2 sums to 40. Computed from the
+  entries' own group field: shubham_karoti (the lamp verse) is one entry that Evening also lists, so
+  Evening still lists 28 ids on screen.
+- Every other entry, text, heading and field is byte identical: the whole diff is the two count
+  lines, the removed id line, the g4 block and the entry block, 33 lines.
+- The removed id appears nowhere in the APK (0 files). The "Naming caution" heading is gone.
+- The checker's Nitya Namam listed count stays 33, not 32: the removed record never counted as a
+  listed entry because its own out-of-scope tag held it out of the list (and it carried no text at
+  all). What it did appear in was Sources and verification, and it is gone from there now. Reported.
+- No code, string, layout or Help change: classes.dex and resources.arsc byte identical to build 71.
+- build.sh N=72, app/build.gradle 72/72.
+- APK 6,751,791 bytes, md5 4984ebcbd2070bf551585be99cb3e539,
+  sha256 8817b75e36b6c86f6b6300b753b4222bf18f9573fe0f6b70ee292542a837da18,
+  signer 3274fc81...337d. assets/sandhya.json in the APK eaf9440de513f988b7bdf6482d3cea056d58bb44bee34eb35f5845e69806bc03.

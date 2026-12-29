@@ -2,11 +2,11 @@
  "title": "Nitya Namam - daily recitations for the japa app",
  "title_ml": "നിത്യ നാമം",
  "generated": "2026-12-29",
- "count_entries": 41,
+ "count_entries": 40,
  "count_by_group": {
   "n1": 5,
   "n2": 6,
-  "n3": 29,
+  "n3": 27,
   "n4": 2
  },
  "scope": "The daily round of a Kerala Hindu household, from waking to sleep, in four groups: morning, noon, evening, night. The evening group carries the whole of the earlier dusk survey (20 entries and the 28-step household sequence) unchanged, moved under this section. The Gayatri-based sandhyavandanam is still excluded on the user's instruction.",
@@ -72,7 +72,6 @@
     "daivadasakam",
     "harivarasanam",
     "harinama_kirtan",
-    "sandhya_namaskaram_christian",
     "ganapati_dusk_nama",
     "saraswati_dusk_nama",
     "guru_dusk_vandana",
@@ -147,17 +146,6 @@
    ],
    "title_en": "Community and temple recitations",
    "title_ml": "ക്ഷേത്രവും സമൂഹവും"
-  },
-  {
-   "id": "g4",
-   "recitation_mode": "recited_whole",
-   "title": "Naming caution, not a Hindu recitation",
-   "description": "Recorded only so the app does not mislabel: in Kerala this title usually belongs to a Christian evening prayer.",
-   "entry_ids": [
-    "sandhya_namaskaram_christian"
-   ],
-   "title_en": "Naming caution, not a Hindu recitation",
-   "title_ml": "പേരിനെക്കുറിച്ചുള്ള മുന്നറിയിപ്പ്"
   },
   {
    "id": "g5",
@@ -404,23 +392,6 @@
    "deity_key": "vishnu",
    "evening_subgroup": "g3",
    "script_note": "Malayalam nama singing with no fixed text, so there is no Devanagari form."
-  },
-  {
-   "id": "sandhya_namaskaram_christian",
-   "recitation_mode": "recited_whole",
-   "group": "n3",
-   "name_en": "Sandhya Namaskaram (Malankara Orthodox evening prayer)",
-   "name_ml": "സന്ധ്യാനമസ്കാരം",
-   "who": "Malankara Orthodox Syrian Church and other Kerala Christian congregations",
-   "when": "Evening prayer",
-   "form": "Christian liturgy, not a Hindu recitation",
-   "meaning_en": "In Kerala the title Sandhya Namaskaram is most often the evening prayer book of the Malankara Orthodox Church. It should not be placed in a Hindu mantra list; it is recorded here only so the app's naming does not collide with it.",
-   "source": "Malankara Orthodox TV worship page; MGM Kuwait downloads (സന്ധ്യാനമസ്കാരം); Mar Thoma parish Sandhya Namaskaram PDF.",
-   "verification": "verified-but-out-of-scope",
-   "title_ml": "സന്ധ്യാനമസ്കാരം (ക്രിസ്തീയ സന്ധ്യാപ്രാർത്ഥന)",
-   "deity_key": "general",
-   "evening_subgroup": "g4",
-   "script_note": "A Christian liturgy, not a Sanskrit text; no Devanagari applies."
   },
   {
    "id": "ganapati_dusk_nama",
