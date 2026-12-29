@@ -27,7 +27,7 @@ public class SandhyaStore {
 
     public static class Group {
         /** title is the combined form the file also carries; the heading comes from the two fields. */
-        public final String id, title, titleEn, titleMl, description, mode;
+        public final String id, title, titleEn, titleMl, description, descriptionMl, mode;
         public final List<String> entryIds = new ArrayList<>();
 
         Group(JSONObject o) {
@@ -37,6 +37,7 @@ public class SandhyaStore {
             titleEn = o.optString("title_en", "");
             titleMl = o.optString("title_ml", "");
             description = o.optString("description", "");
+            descriptionMl = o.optString("description_ml", "");
             JSONArray ids = o.optJSONArray("entry_ids");
             if (ids != null) for (int i = 0; i < ids.length(); i++) entryIds.add(ids.optString(i, ""));
         }
@@ -44,6 +45,11 @@ public class SandhyaStore {
         /** The heading in the interface language, the combined title only when both fields are absent. */
         public String heading(String lang) {
             return headingIn(lang, titleEn, titleMl, title);
+        }
+
+        /** What the group holds, in the interface language, the English only when Malayalam is absent. */
+        public String about(String lang) {
+            return headingIn(lang, description, descriptionMl, description);
         }
     }
 
@@ -122,7 +128,7 @@ public class SandhyaStore {
 
     /** One sub-heading of the evening group: the dusk namas, the household order, the rest. */
     public static class Subgroup {
-        public final String id, title, titleEn, titleMl, description;
+        public final String id, title, titleEn, titleMl, description, descriptionMl;
         public final List<String> entryIds = new ArrayList<>();
 
         Subgroup(JSONObject o) {
@@ -131,6 +137,7 @@ public class SandhyaStore {
             titleEn = o.optString("title_en", "");
             titleMl = o.optString("title_ml", "");
             description = o.optString("description", "");
+            descriptionMl = o.optString("description_ml", "");
             JSONArray ids = o.optJSONArray("entry_ids");
             if (ids != null) for (int i = 0; i < ids.length(); i++) entryIds.add(ids.optString(i, ""));
         }
@@ -138,6 +145,11 @@ public class SandhyaStore {
         /** The sub-heading in the interface language, the combined title only when both fields are absent. */
         public String heading(String lang) {
             return headingIn(lang, titleEn, titleMl, title);
+        }
+
+        /** What the sub-heading holds, in the interface language. */
+        public String about(String lang) {
+            return headingIn(lang, description, descriptionMl, description);
         }
     }
 

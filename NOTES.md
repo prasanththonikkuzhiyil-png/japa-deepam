@@ -510,3 +510,27 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,747,695 bytes, md5 1f6ac32dc18dea2b2b1e39f96cc914f6,
   sha256 1925c4bc6975f1a2891dc2a3eccb3e744da462f74de8ec8b069a763a17b7bdb2,
   signer 3274fc81...337d.
+
+## Build 75 (the audited Nitya Namam data, 29 Dec 2026)
+- assets/sandhya.json replaced with the sender's audited file,
+  sha256 93f4ef80c270b46151a9b2b7ed2a4ae581b757fed3805327811fcdc90fabf3f0, 179,062 bytes: 38
+  entries, count_by_group 8/6/22/2, five evening sub-headings (g1, g2, g3, g5, g6). No entry carries
+  note, text_note or duration.
+- Help s6 rewritten in both languages to name the five sub-headings exactly as the screens do:
+  Dusk nama chants / സന്ധ്യാനാമം, Household sandhyanamam sequence / വീട്ടിലെ ക്രമം, Community and temple
+  recitations / ക്ഷേത്രവും സമൂഹവും, Per-deity dusk verses / ഓരോ ദേവതയ്ക്കുമുള്ള ശ്ലോകങ്ങൾ, Closing
+  shanti verses / സമാപന ശാന്തി ശ്ലോകങ്ങൾ. The rest of Help and About checked: nothing else described
+  the naming caution or the morning and night orders, so nothing else needed changing.
+- Group and Subgroup now read description_ml and resolve it by the interface language (about(lang)),
+  falling back to the other language and then to description. Nothing in the app renders a group
+  description today, so this changes no visible text; the store is correct for whenever one is shown.
+- Duplicate filter checked and reported: it compares the entry's whole flattened text with the mantra
+  set by exact equality (mantraWords().contains(words)), not by substring. ganapati_dusk_nama and
+  om_sarvesham_svasti both stay listed although om_gam_ganapataye, om_pranava, om_shanti sit inside
+  them. With this data no entry is held back for sharing a mantra's words at all; the three held back
+  are daivadasakam, harivarasanam and harinama_kirtan, read under Recitations.
+- Rows on the Nitya Namam screen: 8 / 6 / 21 / 2.
+- build.sh N=75, app/build.gradle 75/75.
+- APK 6,743,599 bytes, md5 b2a18879679a21fdc52bc622deab30c7,
+  sha256 c32ccaf6106065f855a1c9196ab57a473930119aec44e4f8f78a85f7343b85fd,
+  signer 3274fc81...337d.
