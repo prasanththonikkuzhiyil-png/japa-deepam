@@ -88,7 +88,7 @@ Recorded from the user's instructions relayed through main. Newest first where i
 ## Build environment
 
 - `bash build.sh` (sets N). aapt2/javac/d8/zipalign/apksigner under /tmp/bt/android-14; platform /workspace/sdk/platforms/android-34; JDK /tmp/tc/tools/jdk-17.0.12+7.
-- Keystore /workspace/TasbeehApp/keystore/tasbeeh-release.jks, alias tasbeeh, password from the KS_PASS environment variable.
+- Keystore /workspace/TasbeehApp/keystore/tasbeeh-release.jks, alias tasbeeh, password kept outside the tree (see build.sh).
 - Output /workspace/out/Japa Deepam <N>.apk.
 
 ## Build 37: Home and the reading language
@@ -179,3 +179,27 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - Help s8 rewritten in both languages. Strings 300 per language.
 - Mantra/sandhya/parayanam readers untouched (different code path) - told main.
 - Drive 1Nuddu7hx0ZMV0p9Ror9a6DVCUhHeZn82, md5 f130e9ea..., 57 trashed.
+
+## Repo hand-off (29 Dec 2026)
+- Build 58 source committed locally: commit 51bad763be5d0475748104d360f2c48c333a0415,
+  tag build-58, tree 3b662bd210c2c8d1d0227e219cb667172f1bd60e, APK at release/Japa Deepam 58.apk.
+  Rebuild from the tree gives identical classes.dex / resources.arsc / AndroidManifest.xml.
+- Cannot push: no GitHub credential here, tools github has no push/upload/release, shell refuses
+  git remote add. Remote prasanththonikkuzhiyil-png/japa-deepam is EMPTY (no branches, commits,
+  tags, releases) as of 12:03.
+- Handed main: /workspace/japa-deepam-build58-source.tar.gz (8,081,490 B, sha256 6e3d983f...),
+  no .git and no APK. GitHub agent commits it, checks tree hash 3b662bd2..., tags build-58.
+
+## Build 59 (one Animations switch + settings audit, 29 Dec 2026)
+- Prefs: animations()/setAnimations() on key "animations", default true. Constructor migration
+  "animationsMerged1": animations = graphics && !animationsOff, then remove both old keys.
+  graphics()/setGraphics/animationsOff()/setAnimationsOff deleted; every call site now
+  prefs.animations(), phone override Prefs.systemAnimationsOff still applies everywhere.
+- Settings: Animations toggle + animations_desc at the very top; Graphics row and Animations off
+  row removed. Strings graphics_switch/graphics_desc/animations_off deleted (299 strings each).
+- Duplicate Back removed inside the scroll on Backup, Sources, Speech (header Back stays).
+  Settings' own bottom Back kept on purpose (end of a long list).
+- Help s1 (lamp sentence), help s10 (list + sounds + switch), About (sounds, mala words) updated
+  in both languages. No "Graphics" anywhere in either strings file.
+- Drive 1zjMSIXQ9m489B9o2yO-Y0aszbV6TF-iK, md5 75be71d7..., 58 trashed. Local commits:
+  51bad76 build 58, 7a4f7fb build 59 (tags build-58, build-59).

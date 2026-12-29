@@ -104,11 +104,12 @@ public class SettingsActivity extends Activity {
         title.setPadding(0, 0, 0, Ui.dp(this, 12));
         column.addView(title);
 
-        toggle(getString(R.string.graphics_switch), prefs.graphics(), on -> {
-            prefs.setGraphics(on);
+        // one switch for the artwork and the movement, at the top of the list
+        toggle(getString(R.string.animations_switch), prefs.animations(), on -> {
+            prefs.setAnimations(on);
             applyAnimations();
         });
-        settingNote(getString(R.string.graphics_desc));
+        settingNote(getString(R.string.animations_desc));
 
         toggle(getString(R.string.vibrate_each), prefs.vibrateEach(), on -> prefs.setVibrateEach(on));
 
@@ -162,10 +163,6 @@ public class SettingsActivity extends Activity {
         toggle(getString(R.string.keep_screen_on), prefs.keepScreenOn(), on -> prefs.setKeepScreenOn(on));
         toggle(getString(R.string.mala_ring), prefs.malaRing(), on -> prefs.setMalaRing(on));
         settingNote(getString(R.string.mala_ring_desc));
-        toggle(getString(R.string.animations_off), prefs.animationsOff(), on -> {
-            prefs.setAnimationsOff(on);
-            applyAnimations();
-        });
 
         row(getString(R.string.backup_folder), null, v ->
                 startActivity(new Intent(this, BackupActivity.class)));
@@ -182,7 +179,7 @@ public class SettingsActivity extends Activity {
     }
 
     void applyAnimations() {
-        if (prefs.animationsOff() || !prefs.graphics() || Prefs.systemAnimationsOff(this)) {
+        if (!prefs.animations() || Prefs.systemAnimationsOff(this)) {
             getWindow().setWindowAnimations(0);
         }
     }

@@ -10,8 +10,12 @@ JDK=/tmp/tc/tools/jdk-17.0.12+7
 export JAVA_HOME=$JDK
 export PATH=$JDK/bin:$PATH
 KS=/workspace/TasbeehApp/keystore/tasbeeh-release.jks
-: "${KS_PASS:?KS_PASS must be set}"
-N=58
+# the keystore password never lives in this tree: it comes from the environment
+if [ -z "${KS_PASS:-}" ]; then
+  echo "BUILD STOPPED: set KS_PASS to the keystore password (it is kept outside the repo)"
+  exit 1
+fi
+N=59
 OUT="/workspace/out/Japa Deepam $N.apk"
 
 rm -rf build && mkdir -p build/gen build/classes build/dex build/aligned

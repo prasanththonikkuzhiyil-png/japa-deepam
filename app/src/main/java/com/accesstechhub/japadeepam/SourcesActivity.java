@@ -19,14 +19,6 @@ public class SourcesActivity extends SettingsActivity {
     @Override
     void render() {
         column.removeAllViews();
-        Button top = Ui.topBack(this, palette, getString(R.string.back_to_settings));
-        top.setOnClickListener(v -> finish());
-        Clicks.sound(top);
-        LinearLayout.LayoutParams topParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        topParams.topMargin = Ui.dp(this, 6);
-        column.addView(top, topParams);
-
 
         TextView title = new TextView(this);
         title.setText(R.string.sources_title);

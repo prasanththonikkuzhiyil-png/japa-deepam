@@ -36,6 +36,16 @@ public final class Prefs {
             }
             sp.edit().putBoolean("readingLangMlOnce", true).apply();
         }
+        if (!sp.getBoolean("animationsMerged1", false)) {
+            // Graphics and Animations off were two switches doing one job. One switch now, and it
+            // starts off on an install where either of them was off, so nothing changes underfoot.
+            boolean wasOn = sp.getBoolean("graphics", true) && !sp.getBoolean("animationsOff", false);
+            sp.edit().putBoolean("animations", wasOn)
+                    .putBoolean("animationsMerged1", true)
+                    .remove("graphics")
+                    .remove("animationsOff")
+                    .apply();
+        }
         if (!sp.getBoolean("readingLangSet", false)) {
             // a fresh install reads in Malayalam, whatever the app's own language is
             sp.edit().putString("lang", sp.getString("lang", "en"))
@@ -175,12 +185,14 @@ public final class Prefs {
     }
     public void setNumerals(String n) { sp.edit().putString("numerals", n).apply(); }
 
-    public boolean animationsOff() { return sp.getBoolean("animationsOff", false); }
+    /**
+     * The one animation switch: the artwork and everything that moves. On for a first install.
+     * It replaced two switches, Graphics and Animations off; an install that had either of them
+     * off arrives here switched off (see the merge in the constructor).
+     */
+    public boolean animations() { return sp.getBoolean("animations", true); }
 
-    /** The graphics switch: the mala ring and its movement. On for a first install. */
-    public boolean graphics() { return sp.getBoolean("graphics", true); }
-
-    public void setGraphics(boolean on) { sp.edit().putBoolean("graphics", on).apply(); }
+    public void setAnimations(boolean on) { sp.edit().putBoolean("animations", on).apply(); }
 
     /**
      * The phone's own Remove animations setting, which the app honours beside its own switches.
@@ -195,7 +207,6 @@ public final class Prefs {
             return false;
         }
     }
-    public void setAnimationsOff(boolean b) { sp.edit().putBoolean("animationsOff", b).apply(); }
 
     /** The mala ring of beads around the count button. On by default. */
     public boolean malaRing() { return sp.getBoolean("malaRing", true); }

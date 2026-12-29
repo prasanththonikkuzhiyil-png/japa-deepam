@@ -242,7 +242,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             window.setStatusBarColor(Color.TRANSPARENT);
             window.setNavigationBarColor(Color.TRANSPARENT);
         }
-        if (prefs.animationsOff() || !prefs.graphics() || Prefs.systemAnimationsOff(this)) {
+        if (!prefs.animations() || Prefs.systemAnimationsOff(this)) {
             window.setWindowAnimations(0);
         }
         if (prefs.keepScreenOn()) {
@@ -983,7 +983,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
 
         circle = new CircleCountView(this);
         circle.setPalette(palette);
-        circle.setAnimations(prefs.graphics() && !prefs.animationsOff()
+        circle.setAnimations(prefs.animations()
                 && !Prefs.systemAnimationsOff(this));
         circle.setListener(this);
 
@@ -1086,8 +1086,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             refreshHome();
         }
         if (homeLamp != null) {
-            homeLamp.setRich(prefs.graphics());
-            homeLamp.setAnimating(prefs.graphics() && !prefs.animationsOff()
+            homeLamp.setRich(prefs.animations());
+            homeLamp.setAnimating(prefs.animations()
                     && !Prefs.systemAnimationsOff(this) && which == SCREEN_HOME);
         }
         if (announce && navBar != null) {
@@ -1382,7 +1382,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         // the number lives in the line above the buttons, not on the button
         circle.setLabel("");
         circle.setDescription(getString(R.string.count_button_desc));
-        circle.setMalaRing(prefs.malaRing() && prefs.graphics());
+        circle.setMalaRing(prefs.malaRing() && prefs.animations());
         circle.setMalaProgress(count);
         countLine.setText(countText);
         countLine.setContentDescription(getString(R.string.status_short, countText));
@@ -1428,7 +1428,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     }
 
     private void animateCount() {
-        if (countLine == null || !prefs.graphics() || prefs.animationsOff()
+        if (countLine == null || !prefs.animations()
                 || Prefs.systemAnimationsOff(this)) return;
         countLine.animate().cancel();
         countLine.setAlpha(0.35f);
@@ -1607,8 +1607,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         super.onResume();
         openingChild = false;
         if (homeLamp != null) {
-            homeLamp.setRich(prefs.graphics());
-            homeLamp.setAnimating(prefs.graphics() && !prefs.animationsOff()
+            homeLamp.setRich(prefs.animations());
+            homeLamp.setAnimating(prefs.animations()
                     && !Prefs.systemAnimationsOff(this) && screen == SCREEN_HOME && !counterMode);
         }
         if (!prefs.lang().equals(shownLang) || !prefs.readingLang().equals(shownReading)
@@ -1644,13 +1644,13 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private void applyAnimations() {
         // the effects run only when the graphics switch is on, the app's own animations switch is
         // off, and the phone's Remove animations setting is not on
-        boolean on = prefs.graphics() && !prefs.animationsOff() && !Prefs.systemAnimationsOff(this);
+        boolean on = prefs.animations() && !Prefs.systemAnimationsOff(this);
         if (circle != null) {
-            circle.setGraphics(prefs.graphics());
+            circle.setGraphics(prefs.animations());
             circle.setAnimations(on);
         }
         if (homeLamp != null) {
-            homeLamp.setRich(prefs.graphics());
+            homeLamp.setRich(prefs.animations());
             homeLamp.setAnimating(on && screen == SCREEN_HOME && !counterMode);
         }
         if (!on && countLine != null) {

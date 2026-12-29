@@ -26,7 +26,7 @@ public class WelcomeActivity extends Activity {
         super.onResume();
         if (welcomeLamp == null) return;
         Prefs prefs = new Prefs(this);
-        boolean effects = prefs.graphics() && !prefs.animationsOff()
+        boolean effects = prefs.animations()
                 && !Prefs.systemAnimationsOff(this);
         if (effects) welcomeLamp.lightUp();
         else welcomeLamp.setAnimating(false);
@@ -58,7 +58,7 @@ public class WelcomeActivity extends Activity {
         Palette p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
-        if (prefs.animationsOff()) getWindow().setWindowAnimations(0);
+        if (!prefs.animations()) getWindow().setWindowAnimations(0);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
