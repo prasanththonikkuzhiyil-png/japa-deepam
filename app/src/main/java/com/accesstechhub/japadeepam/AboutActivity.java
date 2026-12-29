@@ -114,21 +114,33 @@ public class AboutActivity extends Activity {
         column.addView(version);
 
         // 5. what the app does
-        TextView about = new TextView(this);
-        about.setText(R.string.about_text);
-        about.setTextColor(p.text);
-        about.setTextSize(Ui.textSp(about.getContext(), 1.2857f));
-        about.setLineSpacing(Ui.dp(this, 4), 1f);
-        about.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 4));
-        column.addView(about);
+        // the body in short labelled parts, the same text as before, so it reads in pieces instead
+        // of one long block that has to be scrolled; each part's label is a real heading
+        int[][] parts = {
+                {R.string.about_p1_title, R.string.about_p1_body},
+                {R.string.about_p2_title, R.string.about_p2_body},
+                {R.string.about_p3_title, R.string.about_p3_body},
+                {R.string.about_p4_title, R.string.about_p4_body},
+                {R.string.about_p5_title, R.string.about_p5_body},
+        };
+        for (int[] part : parts) {
+            TextView heading = new TextView(this);
+            heading.setText(part[0]);
+            heading.setTextColor(p.text);
+            heading.setTextSize(Ui.textSp(heading.getContext(), 1.2857f));
+            heading.setTypeface(null, Typeface.BOLD);
+            heading.setAccessibilityHeading(true);
+            heading.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 2));
+            column.addView(heading);
 
-        TextView internet = new TextView(this);
-        internet.setText(R.string.internet_note);
-        internet.setTextColor(p.muted);
-        internet.setTextSize(Ui.textSp(internet.getContext(), 1.1429f));
-        internet.setLineSpacing(Ui.dp(this, 3), 1f);
-        internet.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 4));
-        column.addView(internet);
+            TextView body = new TextView(this);
+            body.setText(part[1]);
+            body.setTextColor(p.text);
+            body.setTextSize(Ui.textSp(body.getContext(), 1.2857f));
+            body.setLineSpacing(Ui.dp(this, 4), 1f);
+            body.setPadding(0, 0, 0, Ui.dp(this, 2));
+            column.addView(body);
+        }
 
         // the sources and verification, as one row, and only here
         Button sources = Ui.button(this, p, getString(R.string.sources_title), 0, false);

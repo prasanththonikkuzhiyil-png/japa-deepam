@@ -63,6 +63,10 @@
             android:parentActivityName=".SettingsActivity" />
         <activity android:name=".SandhyaReaderActivity" android:exported="false"
             android:label="@string/sandhya_section" android:parentActivityName=".MainActivity" />
+        <activity android:name=".HelpSectionsActivity" android:exported="false"
+            android:label="@string/help_folder" android:parentActivityName=".HelpActivity" />
+        <activity android:name=".HelpSectionActivity" android:exported="false"
+            android:label="@string/help_folder" android:parentActivityName=".HelpSectionsActivity" />
         <activity android:name=".FeedbackActivity" android:exported="false"
             android:label="@string/feedback_title" android:parentActivityName=".MainActivity" />
         <activity android:name=".ParayanamReaderActivity" android:exported="false"

@@ -15,7 +15,7 @@ if [ -z "${KS_PASS:-}" ]; then
   echo "BUILD STOPPED: set KS_PASS to the keystore password (it is kept outside the repo)"
   exit 1
 fi
-N=81
+N=82
 OUT="/workspace/out/Japa Deepam $N.apk"
 
 rm -rf build && mkdir -p build/gen build/classes build/dex build/aligned

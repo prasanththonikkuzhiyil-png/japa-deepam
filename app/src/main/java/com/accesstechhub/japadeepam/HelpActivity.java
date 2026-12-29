@@ -25,6 +25,7 @@ public class HelpActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         Palette p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
@@ -55,43 +56,16 @@ public class HelpActivity extends Activity {
         title.setAccessibilityHeading(true);
         column.addView(title);
 
-        int[][] sections = {
-                {R.string.help_s1_title, R.string.help_s1_body},
-                {R.string.help_s2_title, R.string.help_s2_body},
-                {R.string.help_s3_title, R.string.help_s3_body},
-                {R.string.help_s4_title, R.string.help_s4_body},
-                {R.string.help_s5_title, R.string.help_s5_body},
-                {R.string.help_s6_title, R.string.help_s6_body},
-                {R.string.help_s7_title, R.string.help_s7_body},
-                {R.string.help_gita_title, R.string.help_gita_body},
-                {R.string.help_s8_title, R.string.help_s8_body},
-                {R.string.help_s9_title, R.string.help_s9_body},
-                {R.string.help_s10_title, R.string.help_s10_body},
-                {R.string.help_s11_title, R.string.help_s11_body},
-                {R.string.help_s12_title, R.string.help_s12_body},
-                {R.string.help_s13_title, R.string.help_s13_body},
-                {R.string.help_s14_title, R.string.help_s14_body},
-                {R.string.help_s15_title, R.string.help_s15_body},
-                {R.string.help_s16_title, R.string.help_s16_body},
-        };
-        for (int[] section : sections) {
-            TextView heading = new TextView(this);
-            heading.setText(section[0]);
-            heading.setTextColor(p.text);
-            heading.setTextSize(Ui.textSp(heading.getContext(), 1.4286f));
-            heading.setTypeface(null, Typeface.BOLD);
-            heading.setAccessibilityHeading(true);
-            heading.setPadding(0, Ui.dp(this, 16), 0, Ui.dp(this, 4));
-            column.addView(heading);
-
-            TextView body = new TextView(this);
-            body.setText(section[1]);
-            body.setTextColor(p.text);
-            body.setTextSize(Ui.textSp(body.getContext(), 1.3571f));
-            body.setLineSpacing(Ui.dp(this, 3), 1f);
-            body.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 6));
-            column.addView(body);
-        }
+        // the Help folder: the sections have screens of their own, so this page stays short and a
+        // screen reader meets the folder first and then the eleven names inside it
+        Button folder = Ui.button(this, p, getString(R.string.help_folder), 0, true);
+        folder.setContentDescription(getString(R.string.help_folder));
+        folder.setOnClickListener(v -> startActivity(new Intent(this, HelpSectionsActivity.class)));
+        Clicks.sound(folder);
+        LinearLayout.LayoutParams folderParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        folderParams.topMargin = Ui.dp(this, 12);
+        column.addView(folder, folderParams);
 
         // Contact and community live here, and only here
         column.addView(heading(p, R.string.contact_heading));

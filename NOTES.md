@@ -810,3 +810,34 @@ gaps, and the B additions except where an A item covered them.
 - APK 6,986,557 bytes, md5 758273182488b87776ffb4f720edad3b,
   sha256 543ada34f7e922ba2c2a717f43ad84ef2539678717f2f7aef3f4f60203a966a9,
   signer 3274fc81...337d. That sha256 is the one build 81's version.json must carry.
+## Build 82 (the Help folder and the About screen in labelled parts, 29 Dec 2026)
+
+- Help and feedback now opens on a Help folder at the top. The folder holds eleven sections, in the
+  owner's order, each on a screen of its own with only its own text:
+  1 Getting started (Home, the line for the day, the nilavilakku, the sections, and using a screen
+  reader), 2 Counting (the counter, the mala and its ring, saving and the Library), 3 Mantras,
+  4 Nitya Namam, 5 Recitations, 6 Scriptures (the reading pages and the Bhagavad Gita), 7 Settings
+  (languages and the settings list), 8 Backup and restore, 9 Updates, 10 Sources and credits,
+  11 Help and feedback.
+- The text is the help that was already there, moved and split, not rewritten. Every one of the old
+  bodies is present word for word in its new section, checked by comparing the shipped strings with
+  the build 81 file: 16 old bodies, 0 missing, in both languages. The only new words are the three
+  section names the owner chose (Counting, Scriptures, Updates) and the folder's own name.
+- New screens: HelpSectionsActivity (the folder, eleven named rows) and HelpSectionActivity (one
+  section: its name as a real accessibility heading, then its text). Both are registered in the
+  manifest with Help as the parent, and both hold the screen awake. The contact, community, problem
+  report and send feedback rows stay on the Help and feedback screen as they were.
+- The About screen's body is five labelled parts, each label a real accessibility heading, in both
+  languages: What the app does; What is in it (the four sections, the Vedas 20,176 verses and the
+  Gita 701); The line for the day; The internet (the update check only); Who made it. All 26
+  sentences of the old about_text are present across the five parts, checked the same way. The app
+  name, Made by, Version, the Sources and credits row and the pinned Check for updates row are
+  untouched, and the layout above the pinned row is untouched: only the text's structure changed.
+- about_text, the sixteen help_sN_title/body pairs and help_gita_title/body are gone from both
+  strings files, replaced by 22 hs_ strings and 10 about_p strings; both languages have 300 strings.
+- Data unchanged: Mantras 55, Nitya Namam 38 entries / 35 listed, Recitations 7, Vedas 20,176,
+  Gita 18 chapters / 701 verses; the duplicate check and the recitation-id check both clean.
+- build.sh N=82, app/build.gradle 82/82.
+- APK 6,986,557 bytes, md5 03a7b1c96463952e23b2701b6bd9702c,
+  sha256 e065e5556f4acac676295720574347921b7a2663e3c9850c16f473f6321c368d,
+  signer 3274fc81...337d.
