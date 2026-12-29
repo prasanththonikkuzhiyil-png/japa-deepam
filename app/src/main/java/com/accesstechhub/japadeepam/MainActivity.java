@@ -1086,7 +1086,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             refreshHome();
         }
         if (homeLamp != null) {
-            homeLamp.setRich(prefs.animations());
+            homeLamp.setRich(true);          // the lamp is always drawn; the switch governs movement only
             homeLamp.setAnimating(prefs.animations()
                     && !Prefs.systemAnimationsOff(this) && which == SCREEN_HOME);
         }
@@ -1607,7 +1607,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         super.onResume();
         openingChild = false;
         if (homeLamp != null) {
-            homeLamp.setRich(prefs.animations());
+            homeLamp.setRich(true);          // the lamp is always drawn; the switch governs movement only
             homeLamp.setAnimating(prefs.animations()
                     && !Prefs.systemAnimationsOff(this) && screen == SCREEN_HOME && !counterMode);
         }
@@ -1640,17 +1640,17 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         applyAnimations();
     }
 
-    /** The graphics switch is read every time this screen comes back, so turning it off stops everything. */
+    /** The Animations switch is read every time this screen comes back, so turning it off stops the movement. */
     private void applyAnimations() {
-        // the effects run only when the graphics switch is on, the app's own animations switch is
-        // off, and the phone's Remove animations setting is not on
+        // the artwork is always drawn; the movement runs only when the Animations switch is on and
+        // the phone's Remove animations setting is not on
         boolean on = prefs.animations() && !Prefs.systemAnimationsOff(this);
         if (circle != null) {
             circle.setGraphics(prefs.animations());
             circle.setAnimations(on);
         }
         if (homeLamp != null) {
-            homeLamp.setRich(prefs.animations());
+            homeLamp.setRich(true);          // the lamp is always drawn; the switch governs movement only
             homeLamp.setAnimating(on && screen == SCREEN_HOME && !counterMode);
         }
         if (!on && countLine != null) {

@@ -203,3 +203,37 @@ Recorded from the user's instructions relayed through main. Newest first where i
   in both languages. No "Graphics" anywhere in either strings file.
 - Drive 1zjMSIXQ9m489B9o2yO-Y0aszbV6TF-iK, md5 75be71d7..., 58 trashed. Local commits:
   51bad76 build 58, 7a4f7fb build 59 (tags build-58, build-59).
+
+## Keystore and build 59 hand-off (29 Dec 2026)
+- Keystore /workspace/TasbeehApp/keystore/tasbeeh-release.jks (PKCS12, 2666 B, created 28 Dec
+  2026 16:30, alias tasbeeh, RSA 2048 SHA256withRSA, valid to 15 May 2054, CN=Access Tech Hub).
+  Second copy /downloads/tasbeeh-release.jks. Signs both apps.
+- The password was in build.sh, NOTES.md and app/build.gradle, so it was in the build 58 tarball.
+  Removed from all three; build.sh and app/build.gradle read KS_PASS from the environment;
+  the value lives in /workspace/.keystore-pass (600), not in the vault. Offered main a password
+  change that keeps the same key (updates still install over the top).
+- Build 59 commit amended: f620301, tag build-59, tree 18ecb947. Tarball
+  /workspace/japa-deepam-build59-source.tar.gz 8,082,475 B, sha256 4a59f49a..., 109 files,
+  no keystore, no password. Rebuild = byte-identical APK contents.
+- Update check: /releases/latest on prasanththonikkuzhiyil-png/japa-deepam, build from tag digits,
+  first .apk asset, published (not draft/prerelease) release, offers only if newer.
+
+## Keystore password rotated (29 Dec 2026, 12:11)
+- Rotation done with keytool -storepasswd; same key, same certificate (signer
+  3274fc81...7d), validity 28 Dec 2026 to 15 May 2054. Old password now rejected.
+- New password lives in /workspace/.keystore-pass (600) and in the vault item
+  "Japa Deepam and Tasbeeh release keystore"; it is in NO file of either tree. build.sh and
+  app/build.gradle read KS_PASS from the environment and stop if it is unset.
+- Pre-rotation .bak deleted (it opened with the public old password); /downloads/tasbeeh-release.jks
+  replaced with the rotated file. Two copies exist, both open only with the new password.
+- Private-repo bundle: /workspace/japa-deepam-keystore-bundle.tar.gz (4150 B, sha256 29f3bcb4...),
+  keystore + README with the password. Sent to main; for the private repo only.
+- Build 58 tarball exposure: password in build.sh, NOTES.md, app/build.gradle (4 places);
+  no keystore file ever in a tree or tarball.
+
+## Build 60 (lamp always drawn, 29 Dec 2026)
+- MainActivity: homeLamp.setRich(prefs.animations()) -> setRich(true) at all three sites
+  (showScreen, onResume, applyAnimations). setAnimating untouched: animations off = still lamp
+  and flame at rest (t=0.5, lit=1 -> 99.25% size, 87% alpha), no breathing.
+- WelcomeActivity already passed true; unchanged. No other change.
+- Drive 1TxCd_6tymAb3qs8754yvsoafCdV8V9uu, md5 7e703cd0..., 59 trashed.
