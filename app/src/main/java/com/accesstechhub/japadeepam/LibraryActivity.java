@@ -3,6 +3,7 @@ package com.accesstechhub.japadeepam;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -30,6 +31,7 @@ public class LibraryActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         prefs = new Prefs(this);
         palette = Palette.of(this);
         getWindow().setStatusBarColor(palette.bg);
@@ -133,6 +135,11 @@ public class LibraryActivity extends Activity {
         cont.setOnClickListener(v -> {
             prefs.setActive(id, name);
             prefs.setCount(value);
+            // straight to the count: Continue used to close this screen onto More, with nothing
+            // visibly changed, and the help promises it goes back to one
+            startActivity(new Intent(this, MainActivity.class)
+                    .putExtra(MainActivity.EXTRA_OPEN_COUNTER, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
             finish();
         });
         Clicks.sound(cont);

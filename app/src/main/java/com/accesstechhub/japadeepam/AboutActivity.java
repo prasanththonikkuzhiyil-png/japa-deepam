@@ -39,6 +39,8 @@ public class AboutActivity extends Activity {
     private Button updateDownload;
     private Button updateInstall;
     private String pendingUrl = "";
+    /** The APK's SHA-256 as the release states it, checked when the download finishes. */
+    private String pendingSha = "";
     private File downloaded;
     private Update.Download running;
 
@@ -50,6 +52,7 @@ public class AboutActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         Palette p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
@@ -314,6 +317,7 @@ public class AboutActivity extends Activity {
     /** The update screen, in place of the About page: what changed, then Download or Cancel. */
     private void showUpdate(Update.Found found) {
         pendingUrl = found.url;
+        pendingSha = found.sha256;
         downloaded = null;
         running = null;
         updateBuild.setText(getString(R.string.update_build, found.build));
@@ -344,7 +348,7 @@ public class AboutActivity extends Activity {
         updateDownload.setVisibility(View.GONE);
         updateInstall.setVisibility(View.GONE);
         updateStatus.setText(getString(R.string.update_progress, 0));
-        running = Update.download(this, pendingUrl, this::showPercent, this::downloaded);
+        running = Update.download(this, pendingUrl, pendingSha, this::showPercent, this::downloaded);
     }
 
     /**
@@ -361,7 +365,9 @@ public class AboutActivity extends Activity {
     private void downloaded(File apk) {
         running = null;
         if (apk == null) {
-            updateStatus.setText(R.string.update_download_failed);
+            // the file was cut short or did not match the release's own SHA-256: nothing is installed
+            updateStatus.setText(R.string.update_download_damaged);
+            updateStatus.announceForAccessibility(getString(R.string.update_download_damaged));
             updateDownload.setVisibility(View.VISIBLE);
             return;
         }

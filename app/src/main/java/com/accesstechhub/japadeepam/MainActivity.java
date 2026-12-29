@@ -78,6 +78,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private static Update.Found updateNoticeFound;
     private View updateNotice;
     private String updateNoticeUrl = "";
+    private String updateNoticeSha = "";
     /** The notice's own download and its one status line, so Home can finish the install itself. */
     private TextView noticeStatus;
     private Update.Download noticeDownload;
@@ -89,6 +90,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private float homeLineSp, homeMeaningSp;
     private TextView countLine;
     private TextView dhikrLine;
+    /** The entry's name, in the app's language, above the mantra it counts. */
+    private TextView mantraNameLine;
     private LinearLayout topBar;
     /** Back for a section, fixed under the app's name so it never scrolls away. */
     private LinearLayout sectionBar;
@@ -247,6 +250,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private void showUpdateNotice(Update.Found found) {
         if (updateNotice == null || updateNoticeClosed) return;
         updateNoticeUrl = found.url;
+        updateNoticeSha = found.sha256;
         updateNotice.setVisibility(View.VISIBLE);
         updateNotice.announceForAccessibility(getString(R.string.update_notice));
     }
@@ -269,8 +273,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             noticeStatus.setText(getString(R.string.update_progress, 0));
             noticeStatus.announceForAccessibility(noticeStatus.getText());
         }
-        noticeDownload = Update.download(this, updateNoticeUrl, this::noticePercent,
-                this::noticeDownloaded);
+        noticeDownload = Update.download(this, updateNoticeUrl, updateNoticeSha,
+                this::noticePercent, this::noticeDownloaded);
     }
 
     /** Every percent as it comes, said at the start, every tenth and the end. */
@@ -286,7 +290,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         noticeDownload = null;
         if (noticeStatus == null || isFinishing() || isDestroyed()) return;
         if (apk == null) {
-            noticeStatus.setText(R.string.update_download_failed);
+            noticeStatus.setText(R.string.update_download_damaged);
             noticeStatus.announceForAccessibility(noticeStatus.getText());
             return;
         }
@@ -1102,6 +1106,19 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         spacer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         wrap.addView(spacer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
+        // the entry's name in the app's language, then the mantra itself in the reading language:
+        // the row that chose it says "Om Namah Shivaya" and this says ഓം നമഃ ശിവായ, so both are here
+        mantraNameLine = new TextView(this);
+        mantraNameLine.setTextColor(palette.muted);
+        mantraNameLine.setTextSize(Ui.textSp(mantraNameLine.getContext(), 1.1429f));
+        mantraNameLine.setGravity(Gravity.CENTER);
+        mantraNameLine.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 16), 0);
+        mantraNameLine.setMaxLines(2);
+        mantraNameLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        mantraNameLine.setVisibility(View.GONE);
+        wrap.addView(mantraNameLine, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         // the entry's name only, never a number
         dhikrLine = new TextView(this);
         dhikrLine.setTextColor(palette.text);
@@ -1604,6 +1621,12 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         if (label.isEmpty() && name != null && !name.isEmpty()) label = name;
         dhikrLine.setText(label);
         dhikrLine.setVisibility(label.isEmpty() ? View.GONE : View.VISIBLE);
+        if (mantraNameLine != null) {
+            String entryName = chosen != null ? entryNameFull(chosen).trim() : "";
+            if (entryName.equals(label.trim()) || entryName.isEmpty()) entryName = "";
+            mantraNameLine.setText(entryName);
+            mantraNameLine.setVisibility(entryName.isEmpty() ? View.GONE : View.VISIBLE);
+        }
 
         String countText = Numeral.format(count, prefs.numerals());
         // the number lives in the line above the buttons, not on the button

@@ -194,6 +194,21 @@ public final class Prefs {
     public void setNumerals(String n) { sp.edit().putString("numerals", n).apply(); }
 
     /**
+     * Holds the screen awake where the owner asked for it. Settings and every screen built on it
+     * apply this already; the plain screens that are read from need the same flag.
+     */
+    public static void keepScreenOn(android.app.Activity activity) {
+        try {
+            if (new Prefs(activity).keepScreenOn()) {
+                activity.getWindow().addFlags(
+                        android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+        } catch (Throwable ignored) {
+            // a screen that cannot set the flag still opens
+        }
+    }
+
+    /**
      * The one animation switch: the artwork and everything that moves. On for a first install.
      * It replaced two switches, Graphics and Animations off; an install that had either of them
      * off arrives here switched off (see the merge in the constructor).

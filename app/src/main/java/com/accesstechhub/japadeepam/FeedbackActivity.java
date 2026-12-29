@@ -50,6 +50,7 @@ public class FeedbackActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         Palette p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);

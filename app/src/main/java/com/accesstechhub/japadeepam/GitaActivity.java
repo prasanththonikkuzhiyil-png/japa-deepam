@@ -33,6 +33,7 @@ public class GitaActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         prefs = new Prefs(this);
         palette = Palette.of(this);
         getWindow().setStatusBarColor(palette.bg);
@@ -94,8 +95,10 @@ public class GitaActivity extends Activity {
         String label = getString(R.string.count_pair,
                 getString(R.string.numbered_name, c.chapter, c.name(lang)),
                 getString(R.string.count_named, c.verses, store.versePlural(lang)));
+        // the chapter's own meaning, which the data carries and nothing showed before
+        String meaning = c.meaningEn == null ? "" : c.meaningEn.trim();
         Button b = Ui.button(this, palette, label, 0, true);
-        b.setContentDescription(label);
+        b.setContentDescription(meaning.isEmpty() ? label : label + ", " + meaning);
         b.setOnClickListener(v -> startActivity(new Intent(this, GitaChapterActivity.class)
                 .putExtra(GitaChapterActivity.EXTRA_CHAPTER, c.chapter)));
         Clicks.sound(b);
@@ -103,6 +106,19 @@ public class GitaActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.topMargin = Ui.dp(this, 10);
         b.setLayoutParams(params);
-        return b;
+        if (meaning.isEmpty()) return b;
+        // the row and its meaning travel together, so the meaning is not read as the next chapter's
+        LinearLayout pair = new LinearLayout(this);
+        pair.setOrientation(LinearLayout.VERTICAL);
+        pair.addView(b, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView note = new TextView(this);
+        note.setText(meaning);
+        note.setTextColor(palette.muted);
+        note.setTextSize(Ui.textSp(note.getContext(), 1.1429f));
+        note.setLineSpacing(Ui.dp(this, 3), 1f);
+        note.setPadding(Ui.dp(this, 8), Ui.dp(this, 2), Ui.dp(this, 8), 0);
+        pair.addView(note);
+        return pair;
     }
 }

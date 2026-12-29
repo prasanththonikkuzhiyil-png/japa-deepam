@@ -228,6 +228,7 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="update_installing">Installing update</string>
     <string name="update_up_to_date">%1$s is up to date</string>
     <string name="update_check_failed">Could not reach the server. Try again in a moment.</string>
+    <string name="update_download_damaged">The download did not arrive whole. Try again.</string>
     <string name="update_download_failed">Could not download the update. Check the internet connection, then try again.</string>
     <string name="update_install_failed">Could not install the update. Try again.</string>
     <string name="update_installed">Update installed</string>
@@ -336,6 +337,8 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="share_row">Share</string>
     <string name="share_chooser">Share Japa Deepam</string>
     <string name="share_text">%1$s
+A japa counter and the daily recitations of a Kerala home, with the four Vedas and the Bhagavad Gita to read.
 %2$s</string>
+    <string name="try_again">Try again</string>
     <string name="meaning_missing_page">No meaning is available for this page.</string>
 </resources>

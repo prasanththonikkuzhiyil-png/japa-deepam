@@ -137,6 +137,20 @@ public class GitaChapterActivity extends SettingsActivity {
             wait.setTextColor(palette.muted);
             wait.setTextSize(Ui.textSp(wait.getContext(), 1.1429f));
             column.addView(wait);
+            if (!loading && loaded) {
+                // a text that did not open can be asked for again, instead of staying shut for good
+                Button again = Ui.button(this, palette, getString(R.string.try_again), 0, false);
+                again.setOnClickListener(v -> {
+                    verses = new ArrayList<>();
+                    loaded = false;
+                    render();
+                });
+                Clicks.sound(again);
+                LinearLayout.LayoutParams againParams = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                againParams.topMargin = Ui.dp(this, 10);
+                column.addView(again, againParams);
+            }
             bar(false, false, false);
             return;
         }

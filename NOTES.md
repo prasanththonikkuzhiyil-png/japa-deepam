@@ -780,3 +780,33 @@ gaps, and the B additions except where an A item covered them.
   Gita 18 chapters and 701 verses, and check-duplicates.py reporting the same five numbers, no
   duplicate text, and the recitation ids matching the data.
 - build.sh N=80, app/build.gradle 80/80.
+## Build 81 (the seven additions held out of build 80, 29 Dec 2026)
+
+- B1: version.json may carry "sha256"; Update reads it, and the download is checked against it
+  before anything is installed. A file that does not match is deleted and reported as
+  "The download did not arrive whole. Try again." / Malayalam, on About and in the Home notice.
+  A release with no sha256 field still works exactly as before (the signature check remains).
+  Both download paths pass the hash through: About's panel and the Home notice.
+- B3: the Gita chapter row now carries the chapter's own meaning from gita/index.json
+  ("Arjuna's despair" and the rest) as a line under the row, and in the row's content description,
+  so a screen reader hears it with the chapter.
+- B4: Library's Continue opens the counter (MainActivity with EXTRA_OPEN_COUNTER, CLEAR_TOP and
+  SINGLE_TOP) instead of closing onto More with nothing visibly changed.
+- B5: share_text carries one sentence saying what the app is, in both languages, between the name
+  and the link.
+- B6: a text that will not open can be asked for again: the Gita chapter screen and the Veda reader
+  show "Try again" / "വീണ്ടും ശ്രമിക്കുക" beside the empty line, which resets the attempt and loads.
+- B7: the counter shows the chosen mantra's name, in the app's language, above the mantra itself in
+  the reading language, so "Om Namah Shivaya" and ഓം നമഃ ശിവായ sit together. The name line is
+  hidden when there is no name or when it would repeat the mantra.
+- B8: Keep the screen on now applies to Help, About, Library, Vedas, Gita, Save and Feedback, through
+  Prefs.keepScreenOn(); Settings and every screen built on it already had it.
+- Not in this build, held for 82 by the owner's decision: the Help folder restructure. The work was
+  built, then parked (the eleven sections and the two new screens are saved outside the tree and go
+  in next build).
+- Data unchanged: Mantras 55, Nitya Namam 38 entries / 35 listed, Recitations 7, Vedas 20,176,
+  Gita 18 chapters / 701 verses; the duplicate check and the recitation-id check both clean.
+- build.sh N=81, app/build.gradle 81/81.
+- APK 6,986,557 bytes, md5 758273182488b87776ffb4f720edad3b,
+  sha256 543ada34f7e922ba2c2a717f43ad84ef2539678717f2f7aef3f4f60203a966a9,
+  signer 3274fc81...337d. That sha256 is the one build 81's version.json must carry.

@@ -34,6 +34,7 @@ public class VedasActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         prefs = new Prefs(this);
         palette = Palette.of(this);
         getWindow().setStatusBarColor(palette.bg);

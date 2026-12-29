@@ -58,12 +58,19 @@ final class Update {
         final String url;
         final String notes;
         final boolean failed;
+        /** The APK's SHA-256 as version.json states it, or "" when the file does not carry one. */
+        final String sha256;
 
         Found(int build, String url, String notes, boolean failed) {
+            this(build, url, notes, failed, "");
+        }
+
+        Found(int build, String url, String notes, boolean failed, String sha256) {
             this.build = build;
             this.url = url == null ? "" : url;
             this.notes = notes == null ? "" : notes;
             this.failed = failed;
+            this.sha256 = sha256 == null ? "" : sha256.trim().toLowerCase(java.util.Locale.US);
         }
     }
 
@@ -155,7 +162,8 @@ final class Update {
             int build = file.optInt("build", 0);
             String url = file.optString("url", "").trim();
             if (build <= 0 || url.isEmpty()) return null;
-            return new Found(build, url, file.optString("notes", ""), false);
+            return new Found(build, url, file.optString("notes", ""), false,
+                    file.optString("sha256", ""));
         } finally {
             if (conn != null) conn.disconnect();
         }
@@ -234,9 +242,13 @@ final class Update {
         }
     }
 
-    /** Downloads the APK into the app's own cache, reporting whole percent steps. */
-    static Download download(final Context c, final String url, final Progress progress,
-                             final Downloaded done) {
+    /**
+     * Downloads the APK into the app's own cache, reporting whole percent steps. When the release
+     * states a SHA-256 the file must match it: a download cut short or corrupted is deleted and
+     * reported as a failure, never handed to the installer.
+     */
+    static Download download(final Context c, final String url, final String expectedSha256,
+                             final Progress progress, final Downloaded done) {
         final Handler main = new Handler(Looper.getMainLooper());
         final Download task = new Download();
         new Thread(() -> {
@@ -278,6 +290,13 @@ final class Update {
                 conn.disconnect();
                 ok = !task.cancelled() && out.length() > 0;
                 if (task.cancelled()) out.delete();
+                if (ok && expectedSha256 != null && !expectedSha256.trim().isEmpty()) {
+                    String got = sha256(out);
+                    if (!expectedSha256.trim().equalsIgnoreCase(got)) {
+                        ok = false;
+                        out.delete();
+                    }
+                }
             } catch (Throwable t) {
                 ok = false;
             }
@@ -285,6 +304,21 @@ final class Update {
             main.post(() -> done.on(good ? out : null));
         }, "update-download").start();
         return task;
+    }
+
+    /** The SHA-256 of a file in lower-case hex, or "" when it cannot be read. */
+    static String sha256(File file) {
+        try (InputStream in = new FileInputStream(file)) {
+            java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[16384];
+            int n;
+            while ((n = in.read(buffer)) != -1) digest.update(buffer, 0, n);
+            StringBuilder sb = new StringBuilder(64);
+            for (byte b : digest.digest()) sb.append(String.format(java.util.Locale.US, "%02x", b));
+            return sb.toString();
+        } catch (Throwable t) {
+            return "";
+        }
     }
 
     /** True when this phone lets this app install apps at all. */

@@ -223,6 +223,16 @@ public class SuktaReaderActivity extends SettingsActivity {
             loadingText.setTextSize(Ui.textSp(loadingText.getContext(), 1.1429f));
             loadingText.setPadding(0, Ui.dp(this, 10), 0, 0);
             column.addView(loadingText);
+            if (!loading && suktas != null) {
+                // a mandala that did not open can be asked for again
+                Button again = Ui.button(this, palette, getString(R.string.try_again), 0, false);
+                again.setOnClickListener(v -> load(mandala, 0));
+                Clicks.sound(again);
+                LinearLayout.LayoutParams againParams = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                againParams.topMargin = Ui.dp(this, 10);
+                column.addView(again, againParams);
+            }
             bar(false, false, false);
             return;
         }

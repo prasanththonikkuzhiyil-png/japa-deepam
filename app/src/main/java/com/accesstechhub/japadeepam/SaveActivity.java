@@ -27,6 +27,7 @@ public class SaveActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Prefs.keepScreenOn(this);
         Palette p = Palette.of(this);
         Prefs prefs = new Prefs(this);
         getWindow().setStatusBarColor(p.bg);
