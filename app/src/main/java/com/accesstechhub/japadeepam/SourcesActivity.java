@@ -143,8 +143,8 @@ public class SourcesActivity extends SettingsActivity {
                 for (VedasStore.Veda v : withData) {
                     out.add(new Item(Item.NAME, v.name(lang)));
                     StringBuilder line = new StringBuilder(vedas.counts(v, lang));
-                    JSONObject own = assetJson("vedas/" + (v.folder.isEmpty() ? v.id : v.folder)
-                            + "/index.json");
+                    String folder = v.folder.isEmpty() ? v.id : v.folder;
+                    JSONObject own = assetJson("vedas/" + folder + "/index.json");
                     if (own != null) {
                         String recension = own.optString("recension", "").trim();
                         if (!recension.isEmpty()) {
@@ -158,6 +158,8 @@ public class SourcesActivity extends SettingsActivity {
                         }
                     }
                     out.add(new Item(Item.BODY, line.toString()));
+                    // the kandas that carry a source of their own, and where the English came from
+                    addKandaSources(out, v, folder);
                 }
             }
         } catch (Throwable ignored) {
@@ -216,6 +218,47 @@ public class SourcesActivity extends SettingsActivity {
             // as above
         }
         return out;
+    }
+
+    /**
+     * The kandas of one Veda that carry sources of their own (the two Samaveda kandas added in
+     * build 83 do), and the count of verses whose English is Griffith's own and whose English was
+     * taken from a near-identical verse. One kanda file is read at a time, so the peak is one file.
+     */
+    private void addKandaSources(List<Item> out, VedasStore.Veda veda, String folder) {
+        int own = 0, borrowed = 0;
+        for (int i = 1; i <= veda.mandalas; i++) {
+            JSONObject kanda = assetJson("vedas/" + folder + "/mandala-" + i + ".json");
+            if (kanda == null) continue;
+            String name = kanda.optString("name_en", "").trim();
+            String sources = describeSources(kanda.optJSONObject("sources"));
+            if (!sources.isEmpty()) {
+                String label = name.isEmpty() ? String.valueOf(i) : name;
+                out.add(new Item(Item.NAME, label));
+                out.add(new Item(Item.BODY,
+                        getString(R.string.source_label) + ": " + sources));
+            }
+            JSONArray suktas = kanda.optJSONArray("suktas");
+            if (suktas == null) continue;
+            for (int s = 0; s < suktas.length(); s++) {
+                JSONObject sukta = suktas.optJSONObject(s);
+                JSONArray verses = sukta == null ? null : sukta.optJSONArray("verses");
+                if (verses == null) continue;
+                for (int j = 0; j < verses.length(); j++) {
+                    JSONObject verse = verses.optJSONObject(j);
+                    if (verse == null) continue;
+                    String from = verse.optString("english_source", "").trim();
+                    if (from.isEmpty()) continue;
+                    if (VedasStore.Verse.SAME_VERSE.equals(from)) own++;
+                    else borrowed++;
+                }
+            }
+        }
+        if (own + borrowed > 0) {
+            out.add(new Item(Item.BODY, borrowed == 0
+                    ? getString(R.string.sources_english_plain, own)
+                    : getString(R.string.sources_english_mixed, own, borrowed)));
+        }
     }
 
     /** One of the data files, read as JSON; null when it is not there. */

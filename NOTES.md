@@ -841,3 +841,33 @@ gaps, and the B additions except where an A item covered them.
 - APK 6,986,557 bytes, md5 03a7b1c96463952e23b2701b6bd9702c,
   sha256 e065e5556f4acac676295720574347921b7a2663e3c9850c16f473f6321c368d,
   signer 3274fc81...337d.
+## Build 83 (the two missing Samaveda kandas, 29 Dec 2026)
+
+- The patch from the content agent was verified before it went in: the zip's sha256
+  (1783325de67b7ac4a705b040e710d603f62fb1f1a354a464a48cec86660e34b1, 25,000 bytes) and the four
+  files against its own SHA256SUMS and against the hashes main stated. Applied:
+  vedas/samaveda/mandala-5.json f0baa34d... (Aranyaka Kanda, 5 dashatis, 55 verses),
+  mandala-6.json 1ab9410a... (Mahanamnyarcika, 1 dashati, 10 verses), samaveda/index.json 610f2384...
+  and vedas/index.json c07efce4....
+- Samaveda now reads 6 kandas / 464 dashatis / 1,875 verses and the four Vedas 20,241. The four
+  existing kandas are byte-identical to build 82's, the other three Vedas' indexes are untouched,
+  and no field was added to any of the 1,810 existing verses.
+- english_source, the patch's new per-verse string: 35 of the 65 new verses carry one, 30 carry
+  null. 23 read exactly "Griffith, this verse"; the other 12 name the verse the English came from
+  and what differs (one word, one letter, two words, word order; one takes its English from
+  Samaveda 4.6.3.5.1 rather than the Rigveda). VedasStore.Verse reads it, and the Veda page prints
+  it under the English meaning only when it is not the plain case, so the 23 stay quiet and the 12
+  are visible where the verse is read.
+- Sources and credits: each Veda now also lists the kandas that carry a source of their own (the two
+  new ones do, with the Sanskrit edition and the English line, which for the Mahanamni states that
+  no public-domain English exists), and a count of where the English came from: "English: 23 verses,
+  Griffith's translation of the same verse; 12 taken from a near-identical verse, named on the page."
+  Both languages. One kanda file is parsed at a time on the background thread.
+- About's "what is in it" now says 20,241 verses instead of 20,176, in both languages. The Help text
+  quotes no Veda total (only the Gita's 701 and a page-number example), so nothing else changed.
+- Data read back out of the APK: Mantras 55, Nitya Namam 35 listed, Recitations 7, Vedas 20,241,
+  Gita 18 chapters / 701 verses; the duplicate check reports Vedas 20241 and no duplicate text.
+- build.sh N=83, app/build.gradle 83/83.
+- APK 7,007,201 bytes, md5 98c4127bcc643a3ad87ccc0c6d9743b2,
+  sha256 4c692de77f81a4ced7f315116ce4c580df5c563199721d501c094d7f7aa29de0,
+  signer 3274fc81...337d.

@@ -1,1 +1,82 @@
-{"veda":"samaveda","title_sa":"सामवेदसंहिता","title_en":"Samaveda","recension":"Kauthuma Samhita (Purvarcika and Uttararcika)","structure":"kanda>dashati","unit_sa":"काण्डम्","unit_en":"Kanda","unit_ml":"കാണ്ഡം","subunit_sa":"दशतिः","subunit_en":"Dashati","subunit_ml":"ദശതി","mandalas":[{"mandala":1,"kanda":1,"suktas":12,"verses":114,"name_sa":"आग्नेयकाण्डम्","name_en":"Agneya Kanda","size":67007},{"mandala":2,"kanda":2,"suktas":37,"verses":352,"name_sa":"ऐन्द्रकाण्डम्","name_en":"Aindra Kanda","size":203676},{"mandala":3,"kanda":3,"suktas":11,"verses":119,"name_sa":"पावमानकाण्डम्","name_en":"Pavamana Kanda","size":69725},{"mandala":4,"kanda":4,"suktas":398,"verses":1225,"name_sa":"उत्तरार्चिकः","name_en":"Uttararcika","size":813606}],"sources":{"sanskrit":{"name":"Sāmaveda-Saṃhitā (Kauthuma), ed. Śrīpād Dāmodar Sātavalekar, via Vedic Reserve / Pramāṇa (indike.org)","url":"https://indike.org/pramana/in.veda.samhita.sama","licence":"Vedic Reserve (Maharishi University of Management): free for study"},"english":{"name":"Ralph T. H. Griffith, The Hymns of the Samaveda (Benares 1893)","url":"https://indike.org/pramana/in.veda.samhita.sama~en-griffith","licence":"public domain"},"devanagari":"transliterated from the source IAST by the build; the sāman svara marks of the source are kept in both fields"}}
+{
+ "veda": "samaveda",
+ "title_sa": "सामवेदसंहिता",
+ "title_en": "Samaveda",
+ "recension": "Kauthuma Samhita (Purvarcika, Aranyaka, Mahanamni and Uttararcika)",
+ "structure": "kanda>dashati",
+ "unit_sa": "काण्डम्",
+ "unit_en": "Kanda",
+ "unit_ml": "കാണ്ഡം",
+ "subunit_sa": "दशतिः",
+ "subunit_en": "Dashati",
+ "subunit_ml": "ദശതി",
+ "mandalas": [
+  {
+   "mandala": 1,
+   "kanda": 1,
+   "suktas": 12,
+   "verses": 114,
+   "name_sa": "आग्नेयकाण्डम्",
+   "name_en": "Agneya Kanda",
+   "size": 67007
+  },
+  {
+   "mandala": 2,
+   "kanda": 2,
+   "suktas": 37,
+   "verses": 352,
+   "name_sa": "ऐन्द्रकाण्डम्",
+   "name_en": "Aindra Kanda",
+   "size": 203676
+  },
+  {
+   "mandala": 3,
+   "kanda": 3,
+   "suktas": 11,
+   "verses": 119,
+   "name_sa": "पावमानकाण्डम्",
+   "name_en": "Pavamana Kanda",
+   "size": 69725
+  },
+  {
+   "mandala": 4,
+   "kanda": 4,
+   "suktas": 398,
+   "verses": 1225,
+   "name_sa": "उत्तरार्चिकः",
+   "name_en": "Uttararcika",
+   "size": 813606
+  },
+  {
+   "mandala": 5,
+   "kanda": 5,
+   "suktas": 5,
+   "verses": 55,
+   "name_sa": "आरण्यककाण्डम्",
+   "name_en": "Aranyaka Kanda",
+   "size": 40840
+  },
+  {
+   "mandala": 6,
+   "kanda": 6,
+   "suktas": 1,
+   "verses": 10,
+   "name_sa": "महानाम्न्यार्चिकः",
+   "name_en": "Mahanamnyarcika",
+   "size": 6773
+  }
+ ],
+ "sources": {
+  "sanskrit": {
+   "name": "Sāmaveda-Saṃhitā (Kauthuma), ed. Śrīpād Dāmodar Sātavalekar, via Vedic Reserve / Pramāṇa (indike.org)",
+   "url": "https://indike.org/pramana/in.veda.samhita.sama",
+   "licence": "Vedic Reserve (Maharishi University of Management): free for study"
+  },
+  "english": {
+   "name": "Ralph T. H. Griffith, The Hymns of the Samaveda (Benares 1893)",
+   "url": "https://indike.org/pramana/in.veda.samhita.sama~en-griffith",
+   "licence": "public domain"
+  },
+  "devanagari": "transliterated from the source IAST by the build; the sāman svara marks of the source are kept in both fields"
+ }
+}

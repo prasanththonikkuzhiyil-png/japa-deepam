@@ -1,0 +1,120 @@
+{
+ "veda": "samaveda",
+ "kanda": 6,
+ "name_sa": "महानाम्न्यार्चिकः",
+ "name_en": "Mahanamnyarcika",
+ "sources": {
+  "sanskrit": {
+   "name": "Sāmaveda-Saṃhitā (Kauthuma), Mahānāmnī, ed. Śrīpād Dāmodar Sātavalekar, via Vedic Reserve / Pramāṇa (indike.org)",
+   "url": "https://indike.org/pramana/in.veda.samhita.sama.3",
+   "licence": "Vedic Reserve (Maharishi University of Management): free for study"
+  },
+  "english": {
+   "name": "none: no English translation of the Mahānāmnī arcika is known in the public domain, so these ten verses carry no English",
+   "url": "",
+   "licence": ""
+  },
+  "devanagari": "transliterated from the source IAST by the build; the sāman svara marks of the source are kept in both fields"
+ },
+ "suktas": [
+  {
+   "sukta": 1,
+   "id": "SV 3.1",
+   "unit": "dashati",
+   "dashati": "3.1",
+   "prapathaka": null,
+   "ardha": null,
+   "name_sa": "दशतिः 3.1",
+   "name_en": "Dashati 3.1",
+   "verse_count": 10,
+   "rishi": "",
+   "chandas": "",
+   "devata": "",
+   "anukramani_ml": "",
+   "anukramani": "",
+   "english_blocks": null,
+   "verses": [
+    {
+     "v": 1,
+     "ref": "3.1.1",
+     "dev": "वि꣣दा꣡ म꣢घवन् वि꣣दा꣢ गा꣣तु꣯꣡मनु꣯꣢शंसिषो꣣ दि꣡शः꣢ ।\nशि꣡क्षा꣢ शचीनां पते पूर्वी꣣णां꣡ पुरू꣢वसो ॥",
+     "latin": "vidā maghavan vidā gātumanuśaṃsiṣo diśaḥ |\nśikṣā śacīnāṃ pate pūrvīṇāṃ purūvaso ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 2,
+     "ref": "3.1.2",
+     "dev": "आ꣣भि꣫꣢ष्ट्वम꣣भि꣡ष्टि꣢भिः꣣ स्वा꣢ ऽ३र्न्नां꣢शुः ।\nप्र꣡चे꣢तन꣣ प्र꣡चे꣢त꣣ये꣡न्द्र꣢ द्यु꣣म्ना꣡य꣢ न इ꣣षे꣢ ॥",
+     "latin": "ābhiṣṭvamabhiṣṭibhiḥ svā '3rnnāṃśuḥ |\npracetana pracetayendra dyumnāya na iṣe ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 3,
+     "ref": "3.1.3",
+     "dev": "ए꣣वा꣫꣢ हि श꣣क्रो꣢ रा꣣ये꣡ वाजा꣯꣢य वज्रिवः ।\nश꣡वि꣢ष्ठ वज्रिन्नृ꣣ञ्ज꣢से꣣ मं꣡हि꣢ष्ठ वज्रिन्नृ꣣ञ्ज꣢स꣣ ।\nआ꣡ या꣢हि꣣ पि꣢ब꣣ म꣡त्स्व꣢ ॥",
+     "latin": "evā hi śakro rāye vājāya vajrivaḥ |\nśaviṣṭha vajrinnṛñjase maṃhiṣṭha vajrinnṛñjasa |\nā yāhi piba matsva ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 4,
+     "ref": "3.1.4",
+     "dev": "वि꣣दा꣢ रा꣣ये꣢ सु꣣वी꣢र्यं꣣ भ꣢वो꣣ वा꣡जा꣢नां꣣ प꣢ति꣣र्व꣢शां꣣ अ꣡नु꣢ ।\nमं꣡हि꣢ष्ठ वज्रिन्नृ꣣ञ्ज꣢से꣣ यः꣡ शवि꣯꣢ष्ठः꣣ शू꣡रा꣢णाम् ॥",
+     "latin": "vidā rāye suvīryaṃ bhavo vājānāṃ patirvaśāṃ anu |\nmaṃhiṣṭha vajrinnṛñjase yaḥ śaviṣṭhaḥ śūrāṇām ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 5,
+     "ref": "3.1.5",
+     "dev": "यो꣯꣡ मंहि꣯꣢ष्ठो मघोनामंशुर्न्न शोचिः ।\nचि꣡कि꣢त्वो अ꣣भि꣡ नो꣢ न꣣यें꣡द्रो꣢ विदे꣯꣣ तमु꣯꣢ स्तुहि ॥",
+     "latin": "yo maṃhiṣṭho maghonāmaṃśurnna śociḥ |\ncikitvo abhi no nayeṃdro vide tamu stuhi ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 6,
+     "ref": "3.1.6",
+     "dev": "ई꣢शे꣣ हि꣢ श꣣क्र꣫꣢स्तमू꣣त꣡ये꣢ हवामहे꣣ जे꣡ता꣢र꣣म꣡प꣢राजितम् ।\nस꣡ नः꣢ स्व꣣र्ष꣢द꣣ति द्वि꣢षः꣣ क्र꣢तु꣣श्छ꣡न्द꣢ ऋ꣣तं꣢ बृ꣣ह꣢त् ॥",
+     "latin": "īśe hi śakrastamūtaye havāmahe jetāramaparājitam |\nsa naḥ svarṣadati dviṣaḥ kratuśchanda ṛtaṃ bṛhat ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 7,
+     "ref": "3.1.7",
+     "dev": "इ꣢न्द्रं꣣ ध꣡न꣢स्य꣣ सा꣡त꣢ये हवामहे꣣ जे꣡ता꣢र꣣म꣡प꣢राजितम् ।\nस꣡ नः꣢ स्वर्ष꣣द꣢ति꣣ द्वि꣢षः꣣ स꣡ नः꣢ स्वर्ष꣣द꣢ति꣣ द्वि꣡षः꣢ ॥",
+     "latin": "indraṃ dhanasya sātaye havāmahe jetāramaparājitam |\nsa naḥ svarṣadati dviṣaḥ sa naḥ svarṣadati dviṣaḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 8,
+     "ref": "3.1.8",
+     "dev": "पू꣡र्व꣢स्य꣣ य꣡त्ते꣢ अद्रिवों꣣ ऽशु꣯꣡र्मदा꣯꣢य ।\nसु꣣म्न꣡ आ धे꣯꣢हि नो वसो पू꣣र्तिः꣡ श꣢विष्ठ शस्यते ।\nव꣣शी꣫꣢ हि श꣣क्रो꣢ नू꣣नं꣡ तन्नव्यं꣯꣢ सं꣣न्य꣡से꣢ ॥",
+     "latin": "pūrvasya yatte adrivoṃ 'śurmadāya |\nsumna ā dhehi no vaso pūrtiḥ śaviṣṭha śasyate |\nvaśī hi śakro nūnaṃ tannavyaṃ saṃnyase ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 9,
+     "ref": "3.1.9",
+     "dev": "प्र꣣भो꣯꣡ जन꣯꣢स्य वृत्रह꣣न्त्स꣡मर्ये꣢षु ब्रवावहै ।\nशू꣢रो꣣ यो꣫꣢ गोषु꣣ ग꣡च्छ꣢ति꣣ स꣡खा꣢ सु꣣शे꣢वो꣣ अ꣡द्व꣢युः ॥",
+     "latin": "prabho janasya vṛtrahantsamaryeṣu bravāvahai |\nśūro yo goṣu gacchati sakhā suśevo advayuḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 10,
+     "ref": "3.1.10",
+     "dev": "ए꣣वा꣢ह्यो ऽ३ ऽ३ ऽ३वा꣡ . ए꣣वा꣡ ह्य꣢ग्ने . ए꣣वा꣡ही꣢न्द्र ।\nए꣣वा꣡ हि पू꣯꣢षन् . ए꣣वा꣡ हि दे꣯꣢वाः Oं ए꣣वा꣡हि दे꣯꣢वाः ॥",
+     "latin": "evāhyo '3 '3 '3vā . evā hyagne . evāhīndra |\nevā hi pūṣan . evā hi devāḥ Oṃ evāhi devāḥ ||",
+     "english": null,
+     "english_source": null
+    }
+   ]
+  }
+ ]
+}

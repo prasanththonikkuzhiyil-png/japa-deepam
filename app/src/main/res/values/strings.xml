@@ -72,7 +72,7 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="about_p2_title">What is in it</string>
     <string name="about_p2_body">It also holds the daily recitations of a Kerala home, from waking to sleep: the morning verses, the noon verses, the dusk namas with the 28-step household sequence, and the verses before sleep. They are for reading, not counting, and nothing in them changes a count or a mala.
 
-Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. Scriptures holds the long texts, and they are read there: the four Vedas, 20,176 verses, and the Bhagavad Gita, 701 verses in eighteen chapters.</string>
+Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. Scriptures holds the long texts, and they are read there: the four Vedas, 20,241 verses, and the Bhagavad Gita, 701 verses in eighteen chapters.</string>
     <string name="about_p3_title">The line for the day</string>
     <string name="about_p3_body">Home carries one line for the day, a short nama or a verse line with its meaning, the same line all day.</string>
     <string name="about_p4_title">The internet</string>
@@ -191,6 +191,8 @@ Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. S
     <string name="sources_note_recitations">The long recitations, each with the pages the data declares for it.</string>
     <string name="sources_note_vedas">The four Vedas, each with its own counts, its recension and the text it was set from.</string>
     <string name="sources_note_gita">The Bhagavad Gita: its recension, what each verse carries, then the eighteen chapters.</string>
+    <string name="sources_english_plain">English: %1$d verses, Griffith\'s translation of the same verse.</string>
+    <string name="sources_english_mixed">English: %1$d verses, Griffith\'s translation of the same verse; %2$d taken from a near-identical verse, named on the page.</string>
     <string name="sources_recension">Recension</string>
     <string name="sources_pages">%1$d pages in the data</string>
     <string name="sources_verses">%1$d verses</string>
@@ -347,6 +349,7 @@ Settings holds Animations, Vibrate on each count, Sound on each count, Speak the
     <string name="share_text">%1$s
 A japa counter and the daily recitations of a Kerala home, with the four Vedas and the Bhagavad Gita to read.
 %2$s</string>
+    <string name="english_source_line">English: %1$s</string>
     <string name="try_again">Try again</string>
     <string name="meaning_missing_page">No meaning is available for this page.</string>
 </resources>

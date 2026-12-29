@@ -1,0 +1,556 @@
+{
+ "veda": "samaveda",
+ "kanda": 5,
+ "name_sa": "आरण्यककाण्डम्",
+ "name_en": "Aranyaka Kanda",
+ "sources": {
+  "sanskrit": {
+   "name": "Sāmaveda-Saṃhitā (Kauthuma), Āraṇyaka, ed. Śrīpād Dāmodar Sātavalekar, via Vedic Reserve / Pramāṇa (indike.org)",
+   "url": "https://indike.org/pramana/in.veda.samhita.sama.2",
+   "licence": "Vedic Reserve (Maharishi University of Management): free for study"
+  },
+  "english": {
+   "name": "Ralph T. H. Griffith, The Hymns of the Samaveda (1893) and The Hymns of the Rigveda (1889/1892); Griffith has no translation of the Āraṇyaka, so english_source on each verse names the exact verse his English is taken from",
+   "url": "https://indike.org/pramana/in.veda.samhita.sama~en-griffith",
+   "licence": "public domain"
+  },
+  "devanagari": "transliterated from the source IAST by the build; the sāman svara marks of the source are kept in both fields"
+ },
+ "suktas": [
+  {
+   "sukta": 1,
+   "id": "SV 2.1",
+   "unit": "dashati",
+   "dashati": "2.1",
+   "prapathaka": null,
+   "ardha": null,
+   "name_sa": "दशतिः 2.1",
+   "name_en": "Dashati 2.1",
+   "verse_count": 9,
+   "rishi": "",
+   "chandas": "",
+   "devata": "",
+   "anukramani_ml": "",
+   "anukramani": "1 śaṃyurbārhaspatyaḥ; 2 vasiṣṭho maitrāvaruṇiḥ; 3, 6 vāmadevo gautamaḥ; 4 śunaḥśepa ājīgartiḥ kṛtrimo devarāto vaiśvāmitro vā; 5 kutsa āṃgirasaḥ; 7, 8 amahīyurāṃgirasaḥ; 9 ātmā · indraḥ; 4 varuṇaḥ; 5, 7, 8 pavamānaḥ somaḥ; 6 viśve devāḥ; 9 annam · 1 bṛhatī; 2, 4, 5, 9 triṣṭup; 3, 7–8 gāyatrī; 6 ekapājjagatī",
+   "english_blocks": null,
+   "verses": [
+    {
+     "v": 1,
+     "ref": "2.1.1",
+     "dev": "इ꣢न्द्र꣣ ज्ये꣡ष्ठं꣢ न꣣ आ꣡ भ꣢र꣣ ओ꣡जि꣢ष्ठं꣣ पु꣡पु꣢रि꣣ श्र꣡वः꣢ ।\nय꣡द्दिधृ꣯꣢क्षेम वज्रहस्त꣣ रो꣡द꣢सी꣣ ओ꣯꣡भे सु꣯꣢शिप्र पप्राः ॥",
+     "latin": "indra jyeṣṭhaṃ na ā bhara ojiṣṭhaṃ pupuri śravaḥ |\nyaddidhṛkṣema vajrahasta rodasī obhe suśipra paprāḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 2,
+     "ref": "2.1.2",
+     "dev": "इ꣢न्द्रो꣣ रा꣢जा꣣ ज꣡ग꣢तश्चर्षणी꣣ना꣯꣡मधि꣫꣢क्ष꣣मा꣢ वि꣣श्व꣡रू꣢पं꣣ य꣡द꣢स्य ।\nत꣡तो꣢ ददाति दा꣣शु꣢षे꣣ व꣡सू꣢नि꣣ चोद꣫꣢द्राध꣣ उ꣡प꣢स्तुतं चि꣣दर्वा꣢क् ॥",
+     "latin": "indro rājā jagataścarṣaṇīnāmadhikṣamā viśvarūpaṃ yadasya |\ntato dadāti dāśuṣe vasūni codadrādha upastutaṃ cidarvāk ||",
+     "english": "King of the living world, of men, is Indra, of all in varied form that earth containeth. Thence to the worshipper he giveth riches: may he enrich us also when we laud him.",
+     "english_source": "Griffith, Rigveda 7.27.3, two words differ (Rigveda: viṣurūpaṃ, upastutaś; here: viśvarūpaṃ, upastutaṃ)"
+    },
+    {
+     "v": 3,
+     "ref": "2.1.3",
+     "dev": "य꣢स्ये꣣द꣢मा꣣ र꣢जो꣣यु꣡ज꣢स्तु꣣जे꣫꣢ जने꣣ व꣢नं꣬꣣ स्वः꣯꣢ ।\nइ꣡न्द्र꣢स्य꣣ र꣡न्त्यं꣢ बृ꣣ह꣢त् ॥",
+     "latin": "yasyedamā rajoyujastuje jane vanaṃ svaḥ |\nindrasya rantyaṃ bṛhat ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 4,
+     "ref": "2.1.4",
+     "dev": "उ꣡दु꣢त्त꣣मं꣡ व꣢रुण꣣ पा꣡श꣢म꣣स्म꣡दवा꣯꣢ध꣣मं꣡ वि꣯꣢ मध्य꣣मं꣡ श्र꣢थाय ।\nअ꣡था꣢दित्य व्र꣣ते꣢ व꣣यं꣡ तवा꣯꣢ना꣣ग꣢सो꣣ अ꣡दि꣢तये स्याम ॥",
+     "latin": "uduttamaṃ varuṇa pāśamasmadavādhamaṃ vi madhyamaṃ śrathāya |\nathāditya vrate vayaṃ tavānāgaso aditaye syāma ||",
+     "english": "Loosen the bonds, O Varuṇa, that hold me, loosen the bonds above, between, and under. So in thy holy law may we made sinless belong to Aditi, O thou Āditya.",
+     "english_source": "Griffith, Rigveda 1.24.15, same words in another order (Rigveda: athā vayam āditya vrate; here: athāditya vrate vayaṃ)"
+    },
+    {
+     "v": 5,
+     "ref": "2.1.5",
+     "dev": "त्व꣡या꣢ व꣣यं꣡ पव꣯꣢मानेन सोम꣣ भ꣡रे꣢ कृ꣣तं꣯꣡ वि꣫꣢ चिनुयाम꣣ श꣡श्व꣢त् ।\nत꣡न्नो꣢ मि꣣त्रो꣡ वरु꣢णो मामहन्ता꣣म꣡दि꣢तिः꣣ सि꣡न्धुः꣢ पृ꣣थि꣢वी उ꣣त꣢ द्यौः ॥",
+     "latin": "tvayā vayaṃ pavamānena soma bhare kṛtaṃ vi cinuyāma śaśvat |\ntanno mitro varuṇo māmahantāmaditiḥ sindhuḥ pṛthivī uta dyauḥ ||",
+     "english": "Soma, may we, with thee as Pavamana, pile up together all our spoil in battle. This boon vouchsafe us Varuṇa and Mitra, and Aditi and Sindhu, Earth and Heaven.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 6,
+     "ref": "2.1.6",
+     "dev": "इ꣣मं꣡ वृष꣯꣢णं कृणु꣣तै꣫꣢क꣣मि꣢न्माम् ॥",
+     "latin": "imaṃ vṛṣaṇaṃ kṛṇutaikaminmām ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 7,
+     "ref": "2.1.7",
+     "dev": "स꣢ न꣣ इ꣡न्द्रा꣢य꣣ य꣡ज्य꣢वे꣣ व꣡रु꣢णाय म꣣रु꣡द्भ्यः꣢ ।\nव꣣रिवोवि꣡त्परि꣯꣢स्रव ॥",
+     "latin": "sa na indrāya yajyave varuṇāya marudbhyaḥ |\nvarivovitparisrava ||",
+     "english": "Finder of room and freedom, flow for Indra whom we must adore,\nFor Varuna and the Marut host!",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 8,
+     "ref": "2.1.8",
+     "dev": "ए꣣ना꣡ विश्वा꣯꣢न्य꣣र्य꣫꣢ आ द्यु꣣म्ना꣢नि꣣ मा꣡नु꣢षाणाम् ।\nसि꣡षा꣢सन्तो वनामहे ॥",
+     "latin": "enā viśvānyarya ā dyumnāni mānuṣāṇām |\nsiṣāsanto vanāmahe ||",
+     "english": "Striving to win, with him we gain all riches from the enemy,\nYea, all the glories of mankind,",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 9,
+     "ref": "2.1.9",
+     "dev": "अ꣣ह꣡म꣢स्मि प्र꣣थ꣢मजा ऋ꣣त꣢स्य꣣ पू꣡र्वं꣢ दे꣣वे꣡भ्यो꣢ अ꣣मृ꣡त꣢स्य꣣ ना꣡म꣢ ।\nयो꣢ मा꣣ द꣡दा꣢ति꣣ स꣫꣢ इदे꣣व꣡मा꣢वद꣣ह꣫꣢मन्न꣣म꣡न्न꣢म꣣द꣡न्त꣢मद्मि ॥",
+     "latin": "ahamasmi prathamajā ṛtasya pūrvaṃ devebhyo amṛtasya nāma |\nyo mā dadāti sa idevamāvadahamannamannamadantamadmi ||",
+     "english": null,
+     "english_source": null
+    }
+   ]
+  },
+  {
+   "sukta": 2,
+   "id": "SV 2.2",
+   "unit": "dashati",
+   "dashati": "2.2",
+   "prapathaka": null,
+   "ardha": null,
+   "name_sa": "दशतिः 2.2",
+   "name_en": "Dashati 2.2",
+   "verse_count": 7,
+   "rishi": "",
+   "chandas": "",
+   "devata": "",
+   "anukramani_ml": "",
+   "anukramani": "1 śrutakakṣa āṅgirasaḥ; 2 pavitra āṅgirasaḥ; 3, 4 madhucchandā vaiśvāmitraḥ; 5 pratho vāsiṣṭhaḥ; 6 gṛtsamadaḥ śaunakaḥ; 7 nṛmedhapurumedhāvāṃgirasau · indraḥ; 2 pavamānaḥ somaḥ; 5 viśve devāḥ; 6 vāyuḥ · gāyatrī; 2 jagatī; 5 triṣṭup; 7 anuṣṭup",
+   "english_blocks": null,
+   "verses": [
+    {
+     "v": 1,
+     "ref": "2.2.1",
+     "dev": "त्व꣢मे꣣त꣡द꣢धारयः कृ꣣ष्णा꣢सु꣣ रो꣡हि꣢णीषु च ।\nप꣡रु꣢ष्णीषु꣣ रु꣢श꣣त्प꣡यः꣢ ॥",
+     "latin": "tvametadadhārayaḥ kṛṣṇāsu rohiṇīṣu ca |\nparuṣṇīṣu ruśatpayaḥ ||",
+     "english": "Thou in the black cows and the red and in the cows with spotted skin This white milk hast deposited.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 2,
+     "ref": "2.2.2",
+     "dev": "अ꣡रू꣢रुचदु꣣ष꣢सः꣣ पृ꣡श्नि꣢रग्रि꣣य꣢ उ꣣क्षा꣡ मि꣢मेति꣣ भु꣡व꣢नेषु वाज꣣युः꣢ ।\nमा꣣यावि꣡नो꣢ ममिरे अस्य मा꣣य꣡या꣢ नृ꣣च꣡क्ष꣢सः पि꣣त꣢रो꣣ ग꣢र्भ꣣मा꣡द꣢धुः ॥",
+     "latin": "arūrucaduṣasaḥ pṛśniragriya ukṣā mimeti bhuvaneṣu vājayuḥ |\nmāyāvino mamire asya māyayā nṛcakṣasaḥ pitaro garbhamādadhuḥ ||",
+     "english": "The foremost spotted Steer hath made the Mornings shine: he bellows, fain for war, among created things.\nBy his high wisdom have the mighty Sages wrought: the Fathers who behold mankind laid down the germ.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 3,
+     "ref": "2.2.3",
+     "dev": "इ꣢न्द्र꣣ इ꣫꣢द्धर्योः꣣ स꣢चा꣣ स꣡म्मि꣢श्ल꣣ आ꣡ व꣢चो꣣यु꣡जा꣢ ।\nइ꣡न्द्रो꣢ व꣣ज्री꣡ हि꣢र꣣ण्य꣡यः꣢ ॥",
+     "latin": "indra iddharyoḥ sacā sammiśla ā vacoyujā |\nindro vajrī hiraṇyayaḥ ||",
+     "english": "Indra is close to his two bays, with chariot ready at his word,\nIndra the golden, thunder-armed.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 4,
+     "ref": "2.2.4",
+     "dev": "इ꣢न्द्र꣣ वा꣡जे꣢षु नो ऽव स꣣ह꣡स्र꣢प्रधनेषु च ।\nउ꣣ग्र꣢ उ꣣ग्रा꣡भि꣢रू꣣ति꣡भिः꣢ ॥",
+     "latin": "indra vājeṣu no 'va sahasrapradhaneṣu ca |\nugra ugrābhirūtibhiḥ ||",
+     "english": "Help us in battles Indra, in battles where thousand spoils are gained,\nWith awful aids, O awful one!",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 5,
+     "ref": "2.2.5",
+     "dev": "प्र꣡थ꣢श्च꣣ य꣡स्य꣢ स꣣प्र꣡थ꣢श्च꣣ ना꣡मानु꣯꣢ष्टुभस्य ह꣣वि꣡षो꣢ ह꣣वि꣢र्यत् ।\nधा꣣तु꣡र्द्युता꣯꣢नात्सवि꣣तु꣢श्च꣣ वि꣡ष्णो꣢ रथन्त꣣र꣡मा ज꣯꣢भारा꣣ व꣡सि꣢ष्ठः ॥",
+     "latin": "prathaśca yasya saprathaśca nāmānuṣṭubhasya haviṣo haviryat |\ndhāturdyutānātsavituśca viṣṇo rathantaramā jabhārā vasiṣṭhaḥ ||",
+     "english": "VASIṢṬHA mastered the Rathantara, took it from radiant Dhātar, Savitar, and Viṣṇu, Oblation, portion of fourfold oblation, known by the names of Saprathas and Prathas.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 6,
+     "ref": "2.2.6",
+     "dev": "नि꣣यु꣡त्वा꣯꣢न्वाय꣣वा꣡ ग꣢ह्य꣣यं꣢ शु꣣क्रो꣡ अ꣢यामि ते ।\nग꣡न्ता꣢सि सुन्व꣣तो꣢ गृ꣣ह꣢म् ॥",
+     "latin": "niyutvānvāyavā gahyayaṃ śukro ayāmi te |\ngantāsi sunvato gṛham ||",
+     "english": "Drawn by thy team, O Vāyu, come; to thee is offered this, the pure. Thou visitest the presser's house.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 7,
+     "ref": "2.2.7",
+     "dev": "य꣡ज्जाय꣯꣢था अपूर्व्य꣣ म꣡घ꣢वन्वृत्र꣣ह꣡त्या꣢य ।\nत꣡त्पृ꣢थि꣣वी꣡म꣢प्रथय꣣स्त꣡द꣢स्तभ्ना उ꣣तो꣡ दिव꣯꣢म् ॥",
+     "latin": "yajjāyathā apūrvya maghavanvṛtrahatyāya |\ntatpṛthivīmaprathayastadastabhnā uto divam ||",
+     "english": "When thou, unequalled Maghavan, wast born to smite the Vritras dead,\nThou spreadest out the spacious earth and didst support and prop the heavens.",
+     "english_source": "Griffith, this verse"
+    }
+   ]
+  },
+  {
+   "sukta": 3,
+   "id": "SV 2.3",
+   "unit": "dashati",
+   "dashati": "2.3",
+   "prapathaka": null,
+   "ardha": null,
+   "name_sa": "दशतिः 2.3",
+   "name_en": "Dashati 2.3",
+   "verse_count": 13,
+   "rishi": "",
+   "chandas": "",
+   "devata": "",
+   "anukramani_ml": "",
+   "anukramani": "1, 5, 7, 10 vāmadevo gautamaḥ; 2, 3 gotamo rāhūgaṇaḥ; 4 madhucchandā vaiśvāmitraḥ; 6 gṛtsamadaḥ śaunakaḥ; 8 bharadvājo bārhaspatyaḥ; 9 ṛjiśvā bhāradvājaḥ; 11 hiraṇyastūpa āṃgirasaḥ; 12, 13 viśvāmitro gāthinaḥ · 1 prajāpatiḥ; 2, 3 somaḥ; 4, 5, 8, 13 agniḥ; 6 apāṃnapāt; 7 rātriḥ; 9 viśvedevāḥ; 10 liṃgoktā; 11 indraḥ; 12 ātmā agnirvā · triṣṭup; 1, 7 anuṣṭup; 4 gāyatrī; 8, 9 jagatī; 10 mahāpaṃktiḥ",
+   "english_blocks": null,
+   "verses": [
+    {
+     "v": 1,
+     "ref": "2.3.1",
+     "dev": "म꣢यि꣣ व꣢र्चो꣣ अ꣢थो꣣ य꣡शो ऽथो꣯꣢ य꣣ज्ञ꣢स्य꣣ य꣡त्प꣯꣢यः ।\nपर꣣मेष्ठी꣢ प्र꣣जा꣡प꣢तिर्दि꣣वि꣡ द्यामि꣯꣢व दृंहतु ॥",
+     "latin": "mayi varco atho yaśo 'tho yajñasya yatpayaḥ |\nparameṣṭhī prajāpatirdivi dyāmiva dṛṃhatu ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 2,
+     "ref": "2.3.2",
+     "dev": "सं꣢ ते꣣ प꣡यां꣢सि꣣ स꣡मु꣢ यन्तु꣣ वा꣢जाः꣣ सं꣯꣡ वृष्ण्या꣯꣢न्यभिमाति꣣षा꣡हः꣢ ।\nआ꣣प्या꣡य꣢मानो अ꣣मृ꣡ता꣢य सोम दि꣣वि꣡ श्रवां꣯꣢स्युत्त꣣मा꣡नि꣢ धिष्व ॥",
+     "latin": "saṃ te payāṃsi samu yantu vājāḥ saṃ vṛṣṇyānyabhimātiṣāhaḥ |\nāpyāyamāno amṛtāya soma divi śravāṃsyuttamāni dhiṣva ||",
+     "english": "In thee be juicy nutriments united, and powers and mighty foe-subduing vigour, Waxing to immortality, O Soma: win highest glories for thyself in heaven.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 3,
+     "ref": "2.3.3",
+     "dev": "त्व꣢मि꣣मा꣡ ओष꣯꣢धीः सोम꣣ वि꣢श्वा꣣स्त्व꣢म꣣पो꣡ अ꣢जनय꣣स्त्वं꣢ गाः ।\nत्व꣡मात꣯꣢नोरु꣣र्वा꣢३न्त꣡रि꣢क्षं꣣ त्वं꣡ ज्योति꣯꣢षा꣣ वि꣡ तमो꣯꣢ ववर्थ ॥",
+     "latin": "tvamimā oṣadhīḥ soma viśvāstvamapo ajanayastvaṃ gāḥ |\ntvamātanorurvā3ntarikṣaṃ tvaṃ jyotiṣā vi tamo vavartha ||",
+     "english": "These herbs, these milch-kine, and these running waters, all these, O Soma, thou hast generated. The spacious firmament hast thou expanded, and with the light thou hast dispelled the darkness.",
+     "english_source": "Griffith, Rigveda 1.91.22, one word differs (Rigveda: ā tatantha; here: ātanot)"
+    },
+    {
+     "v": 4,
+     "ref": "2.3.4",
+     "dev": "अ꣣ग्नि꣡मी꣢डे पु꣣रो꣡हि꣢तं य꣣ज्ञ꣡स्य꣢ दे꣣व꣢मृ꣣त्वि꣡ज꣢म् ।\nहो꣡ता꣢रं रत्न꣣धा꣡त꣢मम् ॥",
+     "latin": "agnimīḍe purohitaṃ yajñasya devamṛtvijam |\nhotāraṃ ratnadhātamam ||",
+     "english": "I Laud Agni, the chosen Priest, God, minister of sacrifice, The hotar, lavishest of wealth.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 5,
+     "ref": "2.3.5",
+     "dev": "ते꣡ म꣢न्वत प्र꣣थमं꣫꣢ नाम꣣ गो꣢नां꣣ त्रिः꣢ स꣣प्त꣡ प꣢र꣣मं꣡ नाम꣯꣢ जनान् ।\nता꣡ जा꣢न꣣ती꣢र꣬꣡भ्य꣯꣢नूषत꣣ क्षा꣢ आ꣣वि꣡र्भु꣢वन्नरु꣣णी꣡र्यश꣯꣢सा꣣ गा꣡वः꣣ ॥",
+     "latin": "te manvata prathamaṃ nāma gonāṃ triḥ sapta paramaṃ nāma janān |\ntā jānatīrabhyanūṣata kṣā āvirbhuvannaruṇīryaśasā gāvaḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 6,
+     "ref": "2.3.6",
+     "dev": "स꣢म꣣न्या꣡ यन्त्युप꣯꣢यन्त्य꣣न्याः꣡ स꣢मा꣣न꣢मू꣣र्वं꣢ न꣬꣣द्य꣯꣢स्पृणन्ति ।\nत꣢मू꣣ शु꣢चिं꣣ शु꣡च꣢यो दीदि꣣वां꣡स꣢म꣣पा꣡न्नपा꣯꣢त꣣मु꣡प꣢ य꣣न्त्या꣡पः꣢ ॥",
+     "latin": "samanyā yantyupayantyanyāḥ samānamūrvaṃ nadyaspṛṇanti |\ntamū śuciṃ śucayo dīdivāṃsamapānnapātamupa yantyāpaḥ ||",
+     "english": "Some floods unite themselves and others join them: the sounding rivers fill one common storehouse. On every side the bright Floods have encompassed the bright resplendent Offspring of the Waters.",
+     "english_source": "Griffith, Rigveda 2.35.3, one word differs (Rigveda: pari tasthur; here: upa yanty)"
+    },
+    {
+     "v": 7,
+     "ref": "2.3.7",
+     "dev": "आ꣡ प्रागा꣯꣢द्भ꣣द्रा꣡ यु꣢व꣣ति꣡रह्नः꣯꣢ के꣣तू꣡न्त्समी꣯꣢र्त्सति ।\nअ꣡भू꣢द्भ꣣द्रा꣡ नि꣣वे꣡श꣢नी꣣ वि꣡श्व꣢स्य꣣ ज꣡ग꣢तो꣣ रा꣡त्री꣢ ॥",
+     "latin": "ā prāgādbhadrā yuvatirahnaḥ ketūntsamīrtsati |\nabhūdbhadrā niveśanī viśvasya jagato rātrī ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 8,
+     "ref": "2.3.8",
+     "dev": "प्र꣣क्ष꣢स्य꣣ वृ꣡ष्णो꣢ अरु꣣ष꣢स्य꣣ नू꣫꣢ महः꣣ प्र꣢ नो꣣ व꣡चो꣢ वि꣣द꣡था꣢ जा꣣त꣡वे꣢दसे ।\nवै꣣श्वानरा꣡य꣢ म꣣ति꣡र्नव्य꣯꣢से꣣ शु꣢चिः꣣ सो꣡म꣢ इव पवते꣣ चा꣡रु꣢र꣣ग्न꣡ये꣢ ॥",
+     "latin": "prakṣasya vṛṣṇo aruṣasya nū mahaḥ pra no vaco vidathā jātavedase |\nvaiśvānarāya matirnavyase śuciḥ soma iva pavate cāruragnaye ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 9,
+     "ref": "2.3.9",
+     "dev": "वि꣡श्वे꣢ दे꣣वा꣡ मम꣯꣢ शृण्वन्तु य꣣ज्ञ꣢मु꣣भे꣯꣡ रोद꣯꣢सी अ꣣पां꣯꣡ नपा꣯꣢च्च꣣ म꣡न्म꣢ ।\nमा꣢ वो꣣ व꣡चां꣢सि परि꣣च꣡क्ष्या꣢णि वोचं सु꣣म्ने꣫꣢ष्विद्वो꣣ अ꣡न्त꣢मा मदेम ॥",
+     "latin": "viśve devā mama śṛṇvantu yajñamubhe rodasī apāṃ napācca manma |\nmā vo vacāṃsi paricakṣyāṇi vocaṃ sumneṣvidvo antamā madema ||",
+     "english": "May the All-Gods who claim our worship hear my thought; may the two World-halves hear it, and the Waters’ Child. Let me not utter words that ye may disregard. Closely allied with you may we rejoice in bliss.",
+     "english_source": "Griffith, Rigveda 6.52.14, one word differs (Rigveda: yajñiye; here: yajñam)"
+    },
+    {
+     "v": 10,
+     "ref": "2.3.10",
+     "dev": "य꣡शो꣢ मा꣣ द्या꣡वा꣢पृ꣢थि꣡वी꣢ य꣯꣢शो मेन्द्रबृहस्प꣣ती꣢ ।\nय꣢शो꣣ भ꣡ग꣢स्य विन्दतु꣣ य꣡शो꣢ मा꣣ प्र꣡ति꣢मुच्यताम् ।\nय꣣शस्व्या꣢३स्याः꣢ सं꣣ स꣢दो꣣ ऽहं꣡ प्र꣢वदि꣣ता꣡ स्या꣢म् ॥",
+     "latin": "yaśo mā dyāvāpṛthivī yaśo mendrabṛhaspatī |\nyaśo bhagasya vindatu yaśo mā pratimucyatām |\nyaśasvyā3syāḥ saṃ sado 'haṃ pravaditā syām ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 11,
+     "ref": "2.3.11",
+     "dev": "इ꣡न्द्र꣢स्य꣣ नु꣢ वी꣬꣣र्या꣯꣢णि꣣ प्र꣡वो꣢चं꣣ या꣡नि꣢ च꣣का꣡र꣢ प्रथ꣣मा꣡नि꣢ व꣣ज्री꣢ ।\nअ꣢ह꣣न्न꣢हि꣣म꣢न्व꣣प꣡स्त꣢तर्द꣣ प्र꣢ व꣣क्ष꣡णा꣢ अभिन꣣त्प꣡र्व꣢तानाम् ॥",
+     "latin": "indrasya nu vīryāṇi pravocaṃ yāni cakāra prathamāni vajrī |\nahannahimanvapastatarda pra vakṣaṇā abhinatparvatānām ||",
+     "english": "I WILL declare the manly deeds of Indra, the first that he achieved, the Thunder-wielder. He slew the Dragon, then disclosed the waters, and cleft the channels of the mountain torrents.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 12,
+     "ref": "2.3.12",
+     "dev": "अ꣣ग्नि꣡र꣢स्मि꣣ ज꣡न्म꣢ना जा꣣त꣡वे꣢दा घृ꣣तं꣢ मे꣣ च꣡क्षु꣢र꣣मृ꣡तं꣢ म आ꣣स꣢न् ।\nत्रि꣣धा꣡तु꣢र꣣र्को꣡ रज꣯꣢सो वि꣣मा꣡नो ऽज꣯꣢स्रं꣣ ज्यो꣡ति꣢र्ह꣣वि꣡र꣢स्मि꣣ स꣡र्व꣢म् ॥",
+     "latin": "agnirasmi janmanā jātavedā ghṛtaṃ me cakṣuramṛtaṃ ma āsan |\ntridhāturarko rajaso vimāno 'jasraṃ jyotirhavirasmi sarvam ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 13,
+     "ref": "2.3.13",
+     "dev": "पा꣢त्य꣣ग्नि꣢र्वि꣣पो꣡ अग्रं꣯꣢ प꣣दं꣯꣡ वेः पाति꣯꣢ य꣣ह्व꣡श्चर꣯꣢णं꣣ सू꣡र्य꣢स्य ।\nपा꣢ति꣣ ना꣡भा꣢ स꣣प्त꣡शी꣢र्षाणम꣣ग्निः꣡ पाति꣯꣢ दे꣣वा꣡ना꣢मुप꣣मा꣡द꣢मृ꣣ष्वः꣢ ॥",
+     "latin": "pātyagnirvipo agraṃ padaṃ veḥ pāti yahvaścaraṇaṃ sūryasya |\npāti nābhā saptaśīrṣāṇamagniḥ pāti devānāmupamādamṛṣvaḥ ||",
+     "english": "The Earth's, the Bird's dear lofty place he guardeth, he guardeth in his might the course of Sūrya, Guardeth the Seven-headed in the centre, guardeth sublime the Deities enjoyment.",
+     "english_source": "Griffith, Rigveda 3.5.5, one word differs (Rigveda: priyaṃ ripo; here: vipo)"
+    }
+   ]
+  },
+  {
+   "sukta": 4,
+   "id": "SV 2.4",
+   "unit": "dashati",
+   "dashati": "2.4",
+   "prapathaka": null,
+   "ardha": null,
+   "name_sa": "दशतिः 2.4",
+   "name_en": "Dashati 2.4",
+   "verse_count": 12,
+   "rishi": "",
+   "chandas": "",
+   "devata": "",
+   "anukramani_ml": "",
+   "anukramani": "vāmadevo gautamaḥ; 3–7 nārāyaṇaḥ · 1–2 agniḥ; 3–7 puruṣaḥ; 8 dyāvāpṛthivī; 9–11 indraḥ; 12 gāvaḥ · anuṣṭup; 1–2 paṃktiḥ; 8, 11, 12 triṣṭup",
+   "english_blocks": null,
+   "verses": [
+    {
+     "v": 1,
+     "ref": "2.4.1",
+     "dev": "भ्रा꣡ज꣢न्त्यग्ने समिधान दीदिवो जि꣣ह्वा꣡ च꣢रत्य꣣न्त꣢रा꣣स꣡नि꣢ ।\nस꣡ त्वं नो꣯꣢ अग्ने꣣ प꣡य꣢सा वसु꣣वि꣢द्र꣣यिं꣡ वर्चो꣯꣢ दृ꣣शे꣡ ऽदाः꣢ ॥",
+     "latin": "bhrājantyagne samidhāna dīdivo jihvā caratyantarāsani |\nsa tvaṃ no agne payasā vasuvidrayiṃ varco dṛśe 'dāḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 2,
+     "ref": "2.4.2",
+     "dev": "व꣣स꣡न्त इन्नु रन्त्यो꣯꣢ ग्री꣣ष्म꣡ इन्नु रन्त्यः꣯꣢ ।\nव꣣र्षा꣡ण्यनु꣯꣢ श꣣र꣡दो꣢ हेम꣣न्तः꣡ शिशि꣯꣢र꣣ इन्नु꣡ रन्त्यः꣯꣢ ॥",
+     "latin": "vasanta innu rantyo grīṣma innu rantyaḥ |\nvarṣāṇyanu śarado hemantaḥ śiśira innu rantyaḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 3,
+     "ref": "2.4.3",
+     "dev": "स꣣ह꣡स्र꣢शीर्षा꣣ पु꣡रु꣢षः सहस्रा꣣क्षः꣢ स꣣ह꣡स्र꣢पात् ।\nस꣯꣡ भूमिं꣯꣢ स꣣र्व꣡तो꣢ वृ꣣त्वा꣡त्य꣢तिष्ठद्द꣣शाङ्गुल꣢म् ॥",
+     "latin": "sahasraśīrṣā puruṣaḥ sahasrākṣaḥ sahasrapāt |\nsa bhūmiṃ sarvato vṛtvātyatiṣṭhaddaśāṅgulam ||",
+     "english": "A THOUSAND heads hath Puruṣa, a thousand eyes, a thousand feet. On every side pervading earth he fills a space ten fingers wide.",
+     "english_source": "Griffith, Rigveda 10.90.1, one word differs (Rigveda: viśvataḥ; here: sarvataḥ)"
+    },
+    {
+     "v": 4,
+     "ref": "2.4.4",
+     "dev": "त्रि꣣पा꣢दू꣣र्ध्व꣫꣢ उदै꣣त्पु꣡रु꣢षः꣣ पादो꣢ ऽस्ये꣣हा꣡भ꣢व꣣त्पु꣡नः꣢ ।\nत꣢था꣣ वि꣢ष्व꣬꣣ङ् व्य꣯꣢क्रामदशनानश꣣ने꣢ अ꣣भि꣢ ॥",
+     "latin": "tripādūrdhva udaitpuruṣaḥ pādo 'syehābhavatpunaḥ |\ntathā viṣvaṅ vyakrāmadaśanānaśane abhi ||",
+     "english": "With three-fourths Puruṣa went up: one-fourth of him again was here. Thence he strode out to every side over what eats not and what eats.",
+     "english_source": "Griffith, Rigveda 10.90.4, two words differ (Rigveda: tato, sāśanānaśane; here: tathā, aśanānaśane)"
+    },
+    {
+     "v": 5,
+     "ref": "2.4.5",
+     "dev": "पु꣡रु꣢ष ए꣣वे꣫꣢दं सर्वं꣣ य꣢द्भू꣣तं꣫꣢ यच्च꣣ भा꣡व्य꣢म् ।\nपा꣡दो꣢ ऽस्य꣣ स꣡र्वा꣢ भू꣣ता꣡नि꣢ त्रि꣣पा꣡द꣢स्या꣣मृ꣡तं꣢ दि꣣वि꣢ ॥",
+     "latin": "puruṣa evedaṃ sarvaṃ yadbhūtaṃ yacca bhāvyam |\npādo 'sya sarvā bhūtāni tripādasyāmṛtaṃ divi ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 6,
+     "ref": "2.4.6",
+     "dev": "ता꣡वा꣢नस्य महि꣣मा꣫꣢ ततो꣣ ज्या꣡यां꣢श्च꣣ पू꣡रु꣢षः ।\nउ꣣ता꣡मृ꣢त꣣त्व꣡स्येशा꣯꣢नो꣣ य꣡दन्ने꣯꣢नाति꣣रो꣡ह꣢ति ॥",
+     "latin": "tāvānasya mahimā tato jyāyāṃśca pūruṣaḥ |\nutāmṛtatvasyeśāno yadannenātirohati ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 7,
+     "ref": "2.4.7",
+     "dev": "त꣡तो꣢ वि꣣रा꣡ड꣢जायत वि꣣रा꣢जो꣣ अ꣢धि꣣ पू꣡रु꣢षः ।\nस꣢ जा꣣तो꣡ अत्य꣯꣢रिच्यत प꣣श्चा꣫꣢द्भूमि꣣म꣡थो꣢ पु꣣रः꣢ ॥",
+     "latin": "tato virāḍajāyata virājo adhi pūruṣaḥ |\nsa jāto atyaricyata paścādbhūmimatho puraḥ ||",
+     "english": "From him Virāj was born; again Puruṣa from Virāj was born. As soon as he was born he spread eastward and westward o’er the earth.",
+     "english_source": "Griffith, Rigveda 10.90.5, one word differs (Rigveda: tasmād; here: tato)"
+    },
+    {
+     "v": 8,
+     "ref": "2.4.8",
+     "dev": "म꣡न्ये꣣ वां द्यावापृथिवी सु꣣भो꣡ज꣢सौ꣣ ये꣡ अप्र꣯꣢थेथा꣣म꣡मि꣢तम꣣भि꣡ योज꣯꣢नम् ।\nद्या꣡वा꣢पृथिवी꣣ भ꣡व꣢तं स्यो꣣ने꣡ ते नो꣯꣢ मुञ्चत꣣मं꣡ह꣢सः ॥",
+     "latin": "manye vāṃ dyāvāpṛthivī subhojasau ye aprathethāmamitamabhi yojanam |\ndyāvāpṛthivī bhavataṃ syone te no muñcatamaṃhasaḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 9,
+     "ref": "2.4.9",
+     "dev": "ह꣡री꣢ त इन्द्र꣣ श्म꣡श्रू꣢ण्यु꣣तो꣡ ते꣢ ह꣣रि꣢तौ꣣ ह꣡री꣢ ।\nतं꣡ त्वा꣢ स्तुवन्ति क꣣व꣡यः꣢ पु꣣रु꣡षा꣢सो व꣣न꣡र्ग꣢वः ॥",
+     "latin": "harī ta indra śmaśrūṇyuto te haritau harī |\ntaṃ tvā stuvanti kavayaḥ puruṣāso vanargavaḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 10,
+     "ref": "2.4.10",
+     "dev": "य꣫꣢द्वर्चो꣣ हि꣡र꣢ण्यस्य꣣ य꣢द्वा꣣ व꣢र्चो꣣ ग꣡वा꣢मु꣣त꣢ ।\nस꣣त्य꣢स्य꣣ ब्र꣡ह्म꣢णो꣣ व꣢र्च꣣स्ते꣡न꣢ मा꣣ सं꣡ सृ꣢जामसि ॥",
+     "latin": "yadvarco hiraṇyasya yadvā varco gavāmuta |\nsatyasya brahmaṇo varcastena mā saṃ sṛjāmasi ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 11,
+     "ref": "2.4.11",
+     "dev": "स꣢ह꣣स्त꣡न्न꣢ इन्द्र꣣ द꣣द्ध्यो꣢ज꣡ ई꣢शे꣬꣣ ह्यस्य म꣢ह꣣तो꣡ वि꣢रप्शिन् ।\nक्र꣢तुं꣣ न꣡ नृ꣣म्णं꣡ स्थवि꣯꣢रं च꣣ वा꣡जं꣢ वृ꣣त्रे꣢षु꣣ श꣡त्रू꣢न्त्सु꣣ह꣡ना꣢ कृधी नः ॥",
+     "latin": "sahastanna indra daddhyoja īśe hyasya mahato virapśin |\nkratuṃ na nṛmṇaṃ sthaviraṃ ca vājaṃ vṛtreṣu śatrūntsuhanā kṛdhī naḥ ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 12,
+     "ref": "2.4.12",
+     "dev": "स꣣ह꣡र्ष꣢भाः स꣣ह꣡व꣢त्सा उ꣣दे꣢त꣣ वि꣡श्वा꣢ रू꣣पा꣢णी꣣ बि꣡भ्र꣢तीर्द्व्यूध्नीः ।\nउ꣣रुः꣢ पृ꣣थु꣢र꣣यं꣡ वो꣢ अस्तु लो꣣क꣢ इ꣣मा꣡ आ꣯꣢पः सु꣣प्रपा꣢णा꣣ इ꣡ह स्त꣢ ॥",
+     "latin": "saharṣabhāḥ sahavatsā udeta viśvā rūpāṇī bibhratīrdvyūdhnīḥ |\nuruḥ pṛthurayaṃ vo astu loka imā āpaḥ suprapāṇā iha sta ||",
+     "english": null,
+     "english_source": null
+    }
+   ]
+  },
+  {
+   "sukta": 5,
+   "id": "SV 2.5",
+   "unit": "dashati",
+   "dashati": "2.5",
+   "prapathaka": null,
+   "ardha": null,
+   "name_sa": "दशतिः 2.5",
+   "name_en": "Dashati 2.5",
+   "verse_count": 14,
+   "rishi": "",
+   "chandas": "",
+   "devata": "",
+   "anukramani_ml": "",
+   "anukramani": "1 śataṃ vaikhanasāḥ; 2 vibhrāṭ sauryaḥ; 3 kutsa āṅgirasaḥ; 4–6 sārparājñī; 7–14 praskaṇvaḥ kāṇvaḥ · sūryaḥ; 1 agniḥ pavamānaḥ; 4–6 ātmā vā · gāyatrī; 2 jagatī; 3 triṣṭup",
+   "english_blocks": null,
+   "verses": [
+    {
+     "v": 1,
+     "ref": "2.5.1",
+     "dev": "अ꣢ग्न꣣ आ꣡यूं꣢षि पवस꣣ आ꣢सु꣣वो꣢र्ज꣣मि꣡षं꣢ च नः ।\nआ꣣रे꣡ बा꣢धस्व दु꣣च्छु꣡ना꣢म् ॥",
+     "latin": "agna āyūṃṣi pavasa āsuvorjamiṣaṃ ca naḥ |\nāre bādhasva ducchunām ||",
+     "english": "Agni, thou pourest life: send down upon us food and vigorous strength:\nDrive thou misfortune far away!",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 2,
+     "ref": "2.5.2",
+     "dev": "वि꣣भ्रा꣢ङ्बृ꣣ह꣡त्पि꣢बतु सो꣣म्यं꣫꣢ मध्वायु꣣र्द꣡ध꣢द्य꣣ज्ञ꣡प꣢ता꣣व꣡वि꣢ह्रुतम् ।\nवा꣡त꣯꣢जूतो꣣ यो꣡ अ꣢भि꣣र꣡क्ष꣢ति꣣ त्म꣡ना꣢ प्र꣣जाः꣡ पि꣢पर्ति ब꣣हुधा꣡ वि रा꣯꣢जति ॥",
+     "latin": "vibhrāṅbṛhatpibatu somyaṃ madhvāyurdadhadyajñapatāvavihrutam |\nvātajūto yo abhirakṣati tmanā prajāḥ piparti bahudhā vi rājati ||",
+     "english": "May the bright God drink glorious Soma-mingled meath, giving\nthe sacrifices lord unbroken life\nHe who, wind-urged, in person guards our offspring well, nourishes them with food and shines o'er many a land.",
+     "english_source": "Griffith, Samaveda 4.6.3.5.1, one letter differs (app: vibhrāḍ; here: vibhrāṅ)"
+    },
+    {
+     "v": 3,
+     "ref": "2.5.3",
+     "dev": "चि꣣त्रं꣢ दे꣣वा꣢ना꣣मु꣡द꣢गा꣣द꣡नी꣢कं꣣ च꣡क्षु꣢र्मि꣣त्र꣢स्य꣣ व꣡रु꣢णस्या꣣ग्नेः꣢ ।\nआ꣢प्रा꣣ द्या꣡वा꣢पृथि꣣वी꣢ अ꣣न्त꣡रि꣢क्षं꣣ सू꣡र्य꣢ आ꣣त्मा꣡ जग꣯꣢तस्त꣣स्थु꣡ष꣢श्च ॥",
+     "latin": "citraṃ devānāmudagādanīkaṃ cakṣurmitrasya varuṇasyāgneḥ |\nāprā dyāvāpṛthivī antarikṣaṃ sūrya ātmā jagatastasthuṣaśca ||",
+     "english": "THE brilliant presence of the Gods hath risen, the eye of Mitra, Varuṇa and Agni. The soul of all that moveth not or moveth, the Sun hath filled the air and earth and heaven.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 4,
+     "ref": "2.5.4",
+     "dev": "आ꣡यं गौः पृश्नि꣯꣢रक्रमी꣣द꣡स꣢दन्मा꣣त꣡रं꣢ पु꣣रः꣢ ।\nपि꣣त꣡रं꣢ च प्र꣣य꣡न्त्स्वः꣢ ॥",
+     "latin": "āyaṃ gauḥ pṛśnirakramīdasadanmātaraṃ puraḥ |\npitaraṃ ca prayantsvaḥ ||",
+     "english": "This spotted Bull hath come and sat before the mother in the east,\nAdvancing to his father heaven.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 5,
+     "ref": "2.5.5",
+     "dev": "अ꣣न्त꣡श्च꣢रति रोच꣣ना꣫꣢स्य प्रा꣣णा꣡द꣢पान꣣ती꣢ ।\nव्य꣯꣢ख्यन्महि꣣षो꣡ दिव꣯꣢म् ॥",
+     "latin": "antaścarati rocanāsya prāṇādapānatī |\nvyakhyanmahiṣo divam ||",
+     "english": "As expiration from his breath, his radiance penetrates within\nThe Bull shines out through all the sky.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 6,
+     "ref": "2.5.6",
+     "dev": "त्रिं꣢श꣫꣢द्धाम꣣ वि꣡ रा꣢जति꣣ वा꣡क्प꣢त꣣ङ्गा꣡य꣢ धीयते ।\nप्र꣢ति꣣ व꣢स्तो꣣र꣢ह꣣ द्यु꣡भिः꣢ ॥",
+     "latin": "triṃśaddhāma vi rājati vākpataṅgāya dhīyate |\nprati vastoraha dyubhiḥ ||",
+     "english": "Song is bestowed upon the Bird: it reigns supreme through thirty realms.\nThroughout the days at break of morn.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 7,
+     "ref": "2.5.7",
+     "dev": "अ꣢प꣣ त्ये꣢ ता꣣य꣡वो꣢ यथा न꣣क्ष꣡त्रा꣢ य꣣न्त्य꣡क्तु꣢भिः ।\nसू꣡रा꣢य वि꣣श्व꣡च꣢क्षसे ॥",
+     "latin": "apa tye tāyavo yathā nakṣatrā yantyaktubhiḥ |\nsūrāya viśvacakṣase ||",
+     "english": "The constellations pass away, like thieves, together with their beams, Before the all-beholding Sun.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 8,
+     "ref": "2.5.8",
+     "dev": "अ꣡दृ꣢श्रन्नस्य के꣣त꣢वो꣣ वि꣢ र꣣श्म꣢यो꣣ ज꣢नां꣣ अ꣡नु꣢ ।\nभ्रा꣡ज꣢न्तो अ꣣ग्न꣡यो꣢ यथा ॥",
+     "latin": "adṛśrannasya ketavo vi raśmayo janāṃ anu |\nbhrājanto agnayo yathā ||",
+     "english": "His herald rays are seen afar refulgent o’er the world of men, Like flames of fire that burn and blaze.",
+     "english_source": "Griffith, Rigveda 1.50.3, one letter differs (Rigveda: adṛśram; here: adṛśrann)"
+    },
+    {
+     "v": 9,
+     "ref": "2.5.9",
+     "dev": "त꣣र꣡णि꣢र्वि꣣श्व꣡द꣢र्शतो ज्योति꣣ष्कृ꣡द꣢सि सूर्य ।\nवि꣢श्व꣣मा꣡भा꣢सि रोच꣣न꣢म् ॥",
+     "latin": "taraṇirviśvadarśato jyotiṣkṛdasi sūrya |\nviśvamābhāsi rocanam ||",
+     "english": "Swift and all beautiful art thou, O Sūrya, maker of the light, Illuming all the radiant realm.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 10,
+     "ref": "2.5.10",
+     "dev": "प्र꣣त्य꣢ङ् दे꣣वा꣢नां꣣ वि꣡शः꣢ प्र꣣त्य꣡ङ्ङु꣯꣢दे꣢षि मा꣡नु꣢षान् ।\nप्र꣣त्य꣫꣢ङ् विश्वं꣬꣣ स्व꣯꣢र्दृ꣣शे꣢ ॥",
+     "latin": "pratyaṅ devānāṃ viśaḥ pratyaṅṅudeṣi mānuṣān |\npratyaṅ viśvaṃ svardṛśe ||",
+     "english": "Thou goest to the hosts of Gods, thou comest hither to mankind, Hither all light to be beheld.",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 11,
+     "ref": "2.5.11",
+     "dev": "ये꣡ना꣢ पावक꣣ च꣡क्ष꣢सा भुर꣣ण्य꣢न्तं꣣ ज꣢नां꣣ अ꣡नु꣢ ।\nत्वं꣡ व꣢रुण꣣ प꣡श्य꣢सि ॥",
+     "latin": "yenā pāvaka cakṣasā bhuraṇyantaṃ janāṃ anu |\ntvaṃ varuṇa paśyasi ||",
+     "english": "With that same eye of thine wherewith thou lookest brilliant Varuṇa, Upon the busy race of men,",
+     "english_source": "Griffith, this verse"
+    },
+    {
+     "v": 12,
+     "ref": "2.5.12",
+     "dev": "उ꣡द्द्यामे꣯꣢षि꣣ र꣡जः꣢ पृ꣣थ्व꣢हा꣣ मि꣡मा꣢नो अ꣣क्तु꣡भिः꣢ ।\nप꣢श्य꣣ञ्ज꣡न्मा꣢नि सूर्य ॥",
+     "latin": "uddyāmeṣi rajaḥ pṛthvahā mimāno aktubhiḥ |\npaśyañjanmāni sūrya ||",
+     "english": null,
+     "english_source": null
+    },
+    {
+     "v": 13,
+     "ref": "2.5.13",
+     "dev": "अ꣡यु꣢क्त स꣣प्त꣢ शु꣣न्ध्यु꣢वः꣣ सू꣢रो꣣ र꣡थ꣢स्य न꣬꣣प्त्र्यः꣯꣢ ।\nता꣡भि꣢र्याति꣣ स्व꣡यु꣢क्तिभिः ॥",
+     "latin": "ayukta sapta śundhyuvaḥ sūro rathasya naptryaḥ |\ntābhiryāti svayuktibhiḥ ||",
+     "english": "Sūrya hath yoked the pure bright Seven, the daughters of the car; with these, His own dear team, he goeth forth.",
+     "english_source": "Griffith, Rigveda 1.50.9, one letter differs (Rigveda: naptyaḥ; here: naptryaḥ)"
+    },
+    {
+     "v": 14,
+     "ref": "2.5.14",
+     "dev": "स꣣प्त꣡ त्वा꣢ ह꣣रि꣢तो꣣ र꣢थे꣣ व꣡ह꣢न्ति देव सूर्य ।\nशो꣣चि꣡ष्के꣢शं विचक्षण ॥",
+     "latin": "sapta tvā harito rathe vahanti deva sūrya |\nśociṣkeśaṃ vicakṣaṇa ||",
+     "english": "Seven Bay Steeds harnessed to thy car bear thee, O thou farseeing One, God, Sūrya, with the radiant hair.",
+     "english_source": "Griffith, this verse"
+    }
+   ]
+  }
+ ]
+}

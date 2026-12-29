@@ -103,6 +103,14 @@ public class VedasStore {
     public static class Verse {
         public final int v;
         public final String dev, latin, english, malayalam, mlVerses;
+        /**
+         * Where this verse's English comes from, when the data says. Most read "Griffith, this
+         * verse"; the Samaveda verses Griffith never translated name the Rigveda verse his English
+         * was taken from and what differs, and that is shown on the page.
+         */
+        public final String englishSource;
+        /** The plain case, which is not worth printing on every page. */
+        public static final String SAME_VERSE = "Griffith, this verse";
 
         Verse(JSONObject o) {
             v = o.optInt("v", 0);
@@ -112,6 +120,12 @@ public class VedasStore {
             english = text(o, "english");
             malayalam = text(o, "malayalam");
             mlVerses = o.optString("ml_verses", "");
+            englishSource = text(o, "english_source");
+        }
+
+        /** True when the English needs a word of explanation on the page. */
+        public boolean englishSourceWorthShowing() {
+            return !englishSource.isEmpty() && !SAME_VERSE.equals(englishSource);
         }
 
         /**

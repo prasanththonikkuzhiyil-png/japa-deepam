@@ -326,6 +326,12 @@ public class SuktaReaderActivity extends SettingsActivity {
             headed(malayalamHeading, malayalamText, malayalamMissing);
         }
 
+        // where the English came from, when it is not Griffith's own verse: the Samaveda verses
+        // he never translated borrow a near-identical Rigveda verse, and that is said here
+        if (verse.englishSourceWorthShowing()) {
+            column.addView(caption(getString(R.string.english_source_line, verse.englishSource)));
+        }
+
         if (speechProblem) column.addView(caption(Tts.problemText(this, voice)));
 
         bar(verseIndex > 0 || suktaIndex > 0, true, true);
