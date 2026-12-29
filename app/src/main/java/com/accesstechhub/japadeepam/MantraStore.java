@@ -96,25 +96,12 @@ public class MantraStore {
             return countedJapa();
         }
 
-        /** True when the entry carries a number a cited source states, for information only. */
-        public boolean hasTraditionalCount() {
-            return traditionalCount > 0;
-        }
-
         /** The short label: the mantra itself, in the app's script. A typed one is shown as typed. */
         public String label(String lang) {
             if (custom) return dev;
             if ("ml".equals(lang) && !ml.isEmpty()) return ml;
             if (!dev.isEmpty()) return dev;
             return !ml.isEmpty() ? ml : titleEn;
-        }
-
-        /** The line under the label: what it is called in English, and who it is for. */
-        public String description() {
-            if (custom) return "";
-            StringBuilder sb = new StringBuilder(titleEn);
-            if (!deity.isEmpty()) sb.append(", ").append(deity);
-            return sb.toString();
         }
 
         /** The text line in the chosen reading language. */

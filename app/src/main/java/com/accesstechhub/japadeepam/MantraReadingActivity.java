@@ -35,7 +35,6 @@ public class MantraReadingActivity extends SettingsActivity {
     @Override
     void render() {
         column.removeAllViews();
-        addTopBack(getString(R.string.back_short));
         final String id = getIntent().getStringExtra(EXTRA_ID);
         // parsed once for the screen: a page turn must not re-read the whole file
         if (store == null) store = new MantraStore(this, prefs);

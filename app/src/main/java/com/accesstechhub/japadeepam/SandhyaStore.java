@@ -316,7 +316,7 @@ public class SandhyaStore {
     /**
      * True when there is something to read: printed blocks, stanzas, verses, a household step
      * sequence, or a single stanza. An entry with none of these opens on nothing, so it is not
-     * offered in the reading list; it stays in Sources and verification.
+     * offered in the reading list; it stays in Sources and credits.
      */
     public boolean hasText(Entry e) {
         if (e == null) return false;

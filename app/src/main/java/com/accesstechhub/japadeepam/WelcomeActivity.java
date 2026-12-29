@@ -49,6 +49,10 @@ public class WelcomeActivity extends Activity {
         Prefs prefs = new Prefs(this);
         prefs.migrateNamesOnce(this);
         if (prefs.welcomeShown()) {
+            // the bars are set here too, or the window colour shows through for the whole launch
+            Palette quick = Palette.of(this);
+            getWindow().setStatusBarColor(quick.bg);
+            getWindow().setNavigationBarColor(quick.bg);
             android.widget.FrameLayout placeholder = new android.widget.FrameLayout(this);
             placeholder.setBackgroundColor(Palette.of(this).bg);
             setContentView(placeholder);

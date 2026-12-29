@@ -96,6 +96,7 @@ public class SuktaReaderActivity extends SettingsActivity {
                 }
                 if (verseIndex >= suktas.get(suktaIndex).verses.size()) verseIndex = 0;
                 render();
+                column.post(this::announcePage);
             });
         }, "vedas-sukta").start();
     }
@@ -113,6 +114,7 @@ public class SuktaReaderActivity extends SettingsActivity {
             stopSpeech();
             verseIndex++;
             render();
+            column.post(this::announcePage);
             return;
         }
         if (suktaIndex < suktas.size() - 1) {
@@ -120,6 +122,7 @@ public class SuktaReaderActivity extends SettingsActivity {
             suktaIndex++;
             verseIndex = 0;
             render();
+            column.post(this::announcePage);
             return;
         }
         if (nextMandalaExists()) {
@@ -211,7 +214,6 @@ public class SuktaReaderActivity extends SettingsActivity {
     @Override
     void render() {
         column.removeAllViews();
-        addTopBack(getString(R.string.back_short));
         begin();
 
         if (loading || suktas == null || suktas.isEmpty()) {
@@ -280,6 +282,7 @@ public class SuktaReaderActivity extends SettingsActivity {
         counter.setAccessibilityHeading(true);
         counter.setPadding(0, Ui.dp(this, 6), 0, 0);
         column.addView(counter);
+        pageForAnnounce(title, counter);
         Paging.actions(counter, getString(R.string.sandhya_next),
                 getString(R.string.sandhya_previous), this::nextPage, this::previousPage);
 

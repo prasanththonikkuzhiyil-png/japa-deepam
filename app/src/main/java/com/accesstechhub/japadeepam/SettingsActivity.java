@@ -83,9 +83,31 @@ public class SettingsActivity extends Activity {
         render();
     }
 
-    /** The Back now lives in the fixed header, so a screen does not add one of its own. */
-    void addTopBack(CharSequence label) {
-        // nothing to add: Ui.header carries it, above the scrolling content
+    /** The page a reader has just built, so a turn can be said out loud. */
+    private TextView pageTitle, pageCounter;
+
+    /** Called by a reader as it builds a page: the title it shows and its page number. */
+    void pageForAnnounce(TextView title, TextView counter) {
+        pageTitle = title;
+        pageCounter = counter;
+    }
+
+    /**
+     * After a page turn: says where the reader now is. A turn used to move focus to the scrolling
+     * column, which is not focusable, so a screen reader heard nothing at all and had to swipe back
+     * up the page to find out where it had landed.
+     */
+    void announcePage() {
+        StringBuilder said = new StringBuilder();
+        if (pageCounter != null && pageCounter.getText().length() > 0) {
+            said.append(pageCounter.getText());
+        }
+        if (pageTitle != null && pageTitle.getText().length() > 0) {
+            if (said.length() > 0) said.append(", ");
+            said.append(pageTitle.getText());
+        }
+        if (said.length() == 0) return;
+        announceLine(said.toString());
     }
 
     /** A bar pinned under the scrolling content, or null for a screen with no such bar. */
@@ -96,8 +118,6 @@ public class SettingsActivity extends Activity {
     void render() {
         column.removeAllViews();
         builtLang = prefs.lang();
-        // Back at the top left, as on every screen that is not one of the three tabs
-        addTopBack(getString(R.string.back_short));
 
         TextView title = new TextView(this);
         title.setText(R.string.settings_title);
@@ -156,10 +176,10 @@ public class SettingsActivity extends Activity {
         });
 
         row(getString(R.string.numerals), getString(numeralsLabel()), v -> {
-            String[] items = {getString(R.string.numerals_arabic), getString(R.string.numerals_indic),
+            String[] items = {getString(R.string.numerals_arabic),
                     getString(R.string.numerals_malayalam)};
             choose(R.string.numerals, items, numeralsIndex(), which -> {
-                prefs.setNumerals(which == 0 ? "western" : which == 1 ? "indic" : "malayalam");
+                prefs.setNumerals(which == 0 ? "western" : "malayalam");
                 render();
             });
         });
@@ -347,15 +367,13 @@ public class SettingsActivity extends Activity {
 
     int numeralsIndex() {
         String mode = prefs.numerals();
-        if ("indic".equals(mode)) return 1;
-        if ("malayalam".equals(mode)) return 2;
+        if ("malayalam".equals(mode)) return 1;
         return 0;
     }
 
     int numeralsLabel() {
         int index = numeralsIndex();
-        return index == 1 ? R.string.numerals_indic
-                : index == 2 ? R.string.numerals_malayalam : R.string.numerals_arabic;
+        return index == 1 ? R.string.numerals_malayalam : R.string.numerals_arabic;
     }
 
     /** The engine in use, by its own name, resolving the phone default when none is chosen. */
@@ -640,7 +658,7 @@ public class SettingsActivity extends Activity {
     Locale speechLocale() {
         String lang = prefs.speechLang();
         return "ml".equals(lang) ? new Locale("ml", "IN")
-                : "ar".equals(lang) ? new Locale("ar", "SA") : Locale.ENGLISH;
+                : Locale.ENGLISH;
     }
 
     /** Which of the three languages the speech is set to, as a string resource. */
@@ -655,7 +673,7 @@ public class SettingsActivity extends Activity {
     Locale appLocale() {
         String lang = prefs.lang();
         return "ml".equals(lang) ? new Locale("ml", "IN")
-                : "ar".equals(lang) ? new Locale("ar", "SA") : Locale.ENGLISH;
+                : Locale.ENGLISH;
     }
 
     /** Reads the voice list from the engine already in use: language first, then voices. */
@@ -781,7 +799,7 @@ public class SettingsActivity extends Activity {
     }
 
 
-    /** Says a line out loud on this screen, for the folder screens. */
+    /** Says a line out loud on this screen: a page turn, or a status line that changed. */
     void announceLine(String text) {
         try {
             getWindow().getDecorView().announceForAccessibility(text);

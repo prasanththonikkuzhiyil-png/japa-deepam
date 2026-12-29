@@ -60,8 +60,7 @@ public final class Prefs {
     public static Context wrap(Context base) {
         String lang = base.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString("lang", "en");
         Locale locale;
-        if ("ar".equals(lang)) locale = new Locale("ar", "SA");
-        else if ("ml".equals(lang)) locale = new Locale("ml", "IN");
+        if ("ml".equals(lang)) locale = new Locale("ml", "IN");
         else locale = Locale.ENGLISH;
         Configuration cfg = new Configuration(base.getResources().getConfiguration());
         cfg.setLocale(locale);
@@ -188,11 +187,9 @@ public final class Prefs {
     public void setSpeechLang(String l) { sp.edit().putString("speechLang", l).apply(); }
     public void setLang(String l) { sp.edit().putString("lang", l).apply(); }
 
-    /** "western", "indic" (Arabic-Indic) or "malayalam". */
+    /** "western" or "malayalam". */
     public String numerals() {
-        String mode = sp.getString("numerals", "western");
-        if ("arabic".equals(mode)) return "western";
-        return mode;
+        return sp.getString("numerals", "western");
     }
     public void setNumerals(String n) { sp.edit().putString("numerals", n).apply(); }
 
@@ -275,7 +272,15 @@ public final class Prefs {
             for (int i = 0; i < records.length(); i++) {
                 JSONObject o = records.optJSONObject(i);
                 if (o == null) continue;
+                // every field the file carries comes through, so the mantra a record was saved
+                // with (and any field a later build adds) survives a restore
                 JSONObject copy = new JSONObject();
+                java.util.Iterator<String> keys = o.keys();
+                while (keys.hasNext()) {
+                    String key = keys.next();
+                    Object value = o.opt(key);
+                    if (value != null && value != JSONObject.NULL) copy.put(key, value);
+                }
                 copy.put("id", o.optString("id", String.valueOf(System.currentTimeMillis() + i)));
                 copy.put("name", o.optString("name", ""));
                 copy.put("count", o.optInt("count", 0));
@@ -411,6 +416,8 @@ public final class Prefs {
             root.put("app", "Japa Deepam");
             root.put("exported", new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date()));
             root.put("library", library());
+            // the count in hand at export time: written for the record and read by nothing, because
+            // a restore replaces the library and never the count the user is in the middle of
             root.put("currentCount", count());
         } catch (Exception ignored) { }
         try {

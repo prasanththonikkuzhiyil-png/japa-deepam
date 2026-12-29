@@ -6,13 +6,18 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 /**
- * One place to check every text before release: each mantra and each sandhya nama with the
- * verification the data carries, the source it came from, and whether the app counts it or only
- * reads it. Nothing is written here that is not in the data files.
+ * One place to check every text before release: each mantra, each sandhya nama, each recitation,
+ * each Veda and the Bhagavad Gita, with the verification the data carries and the source it came
+ * from. Nothing is written here that is not in the data files. The lamp's own credit line stands at
+ * the foot, because this is the app's credits screen as well.
  */
 public class SourcesActivity extends SettingsActivity {
 
@@ -57,7 +62,200 @@ public class SourcesActivity extends SettingsActivity {
             }
         }
 
+        // the three scripture sections read 2.5 MB of data files between them, so they are built
+        // off the drawing thread and added when they are ready
+        final LinearLayout scriptures = new LinearLayout(this);
+        scriptures.setOrientation(LinearLayout.VERTICAL);
+        column.addView(scriptures);
+        final TextView waiting = note(getString(R.string.sources_loading));
+        scriptures.addView(waiting);
+        new Thread(() -> {
+            final List<Item> items = scriptureItems(lang);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                scriptures.removeAllViews();
+                for (Item item : items) {
+                    if (item.kind == Item.HEADING) scriptures.addView(heading(item.text));
+                    else if (item.kind == Item.NAME) scriptures.addView(entryName(item.text));
+                    else scriptures.addView(note(item.text));
+                }
+            });
+        }, "sources-scriptures").start();
+
+        // the one picture in the app that is not the owner's own work
+        column.addView(heading(getString(R.string.sources_credit_title)));
+        column.addView(note(getString(R.string.sources_credit)));
+        column.addView(note(getString(R.string.sources_credit_url)));
+
         applyAnimations();
+    }
+
+    /** One line of the scripture sections: a heading, an entry's name, or the record under it. */
+    private static final class Item {
+        static final int HEADING = 0, NAME = 1, BODY = 2;
+        final int kind;
+        final String text;
+
+        Item(int kind, String text) {
+            this.kind = kind;
+            this.text = text;
+        }
+    }
+
+    /**
+     * The recitations, the four Vedas and the Bhagavad Gita, straight out of the data files: what
+     * each text is, how far it is verified, where it comes from and how much of it there is. Runs on
+     * a background thread; only the finished lines come back to the screen.
+     */
+    private List<Item> scriptureItems(String lang) {
+        List<Item> out = new ArrayList<>();
+        try {
+            ParayanamStore parayanam = new ParayanamStore(this);
+            if (!parayanam.entries.isEmpty()) {
+                out.add(new Item(Item.HEADING, getString(R.string.parayanam_tab)));
+                out.add(new Item(Item.BODY, getString(R.string.sources_note_recitations)));
+                for (ParayanamStore.Entry e : parayanam.entries) {
+                    out.add(new Item(Item.NAME, e.name(lang)));
+                    StringBuilder line = new StringBuilder(getString(R.string.mode_read));
+                    if (!e.verification.isEmpty()) {
+                        line.append(". ")
+                                .append(getString(SandhyaReaderActivity.verificationRes(e.verification)));
+                    }
+                    if (!e.source.trim().isEmpty()) {
+                        line.append(". ").append(getString(R.string.source_label)).append(": ")
+                                .append(e.source);
+                    }
+                    if (e.pagesDeclared > 0) {
+                        line.append("\n").append(getString(R.string.sources_pages, e.pagesDeclared));
+                    }
+                    out.add(new Item(Item.BODY, line.toString()));
+                }
+            }
+        } catch (Throwable ignored) {
+            // a missing file leaves that section out rather than failing the screen
+        }
+        try {
+            VedasStore vedas = new VedasStore(this);
+            List<VedasStore.Veda> withData = vedas.vedasWithData();
+            if (!withData.isEmpty()) {
+                out.add(new Item(Item.HEADING, getString(R.string.vedas_section)));
+                out.add(new Item(Item.BODY, getString(R.string.sources_note_vedas)));
+                for (VedasStore.Veda v : withData) {
+                    out.add(new Item(Item.NAME, v.name(lang)));
+                    StringBuilder line = new StringBuilder(vedas.counts(v, lang));
+                    JSONObject own = assetJson("vedas/" + (v.folder.isEmpty() ? v.id : v.folder)
+                            + "/index.json");
+                    if (own != null) {
+                        String recension = own.optString("recension", "").trim();
+                        if (!recension.isEmpty()) {
+                            line.append(". ").append(getString(R.string.sources_recension))
+                                    .append(": ").append(recension);
+                        }
+                        String sources = describeSources(own.optJSONObject("sources"));
+                        if (!sources.isEmpty()) {
+                            line.append("\n").append(getString(R.string.source_label)).append(": ")
+                                    .append(sources);
+                        }
+                    }
+                    out.add(new Item(Item.BODY, line.toString()));
+                }
+            }
+        } catch (Throwable ignored) {
+            // same: the section is left out rather than breaking the record
+        }
+        try {
+            GitaStore gita = new GitaStore(this);
+            List<GitaStore.Chapter> chapters = gita.chapters();
+            if (!chapters.isEmpty()) {
+                out.add(new Item(Item.HEADING, getString(R.string.gita_section)));
+                out.add(new Item(Item.BODY, getString(R.string.sources_note_gita)));
+                JSONObject index = assetJson("gita/index.json");
+                String recension = index == null ? "" : index.optString("recension", "").trim();
+                if (!recension.isEmpty()) {
+                    out.add(new Item(Item.BODY, getString(R.string.sources_recension) + ": " + recension));
+                }
+                // what each verse carries: the source with its verse reference taken off the front,
+                // and the verifications the chapters use
+                java.util.LinkedHashSet<String> sources = new java.util.LinkedHashSet<>();
+                java.util.LinkedHashSet<String> verifications = new java.util.LinkedHashSet<>();
+                for (int i = 1; i <= chapters.size(); i++) {
+                    JSONObject chapter = assetJson("gita/chapter-" + i + ".json");
+                    if (chapter == null) continue;
+                    JSONArray verses = chapter.optJSONArray("verses");
+                    if (verses == null) continue;
+                    for (int j = 0; j < verses.length(); j++) {
+                        JSONObject verse = verses.optJSONObject(j);
+                        if (verse == null) continue;
+                        String source = verse.optString("source", "").trim();
+                        int cut = source.indexOf('\u00b7');
+                        if (cut > 0) source = source.substring(cut + 1).trim();
+                        if (!source.isEmpty()) sources.add(source);
+                        String verification = verse.optString("verification", "").trim();
+                        if (!verification.isEmpty()) verifications.add(verification);
+                    }
+                }
+                for (String verification : verifications) {
+                    out.add(new Item(Item.BODY,
+                            getString(SandhyaReaderActivity.verificationRes(verification))));
+                }
+                for (String source : sources) {
+                    out.add(new Item(Item.BODY,
+                            getString(R.string.source_label) + ": " + source));
+                }
+                for (GitaStore.Chapter c : chapters) {
+                    out.add(new Item(Item.NAME, getString(R.string.gita_chapter_row, c.chapter,
+                            c.name(lang))));
+                    String meaning = c.meaningEn == null ? "" : c.meaningEn.trim();
+                    StringBuilder line = new StringBuilder(
+                            getString(R.string.sources_verses, c.verses));
+                    if (!meaning.isEmpty()) line.append(". ").append(meaning);
+                    out.add(new Item(Item.BODY, line.toString()));
+                }
+            }
+        } catch (Throwable ignored) {
+            // as above
+        }
+        return out;
+    }
+
+    /** One of the data files, read as JSON; null when it is not there. */
+    private JSONObject assetJson(String path) {
+        try (java.io.InputStream in = getAssets().open(path)) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = in.read(buffer)) != -1) out.write(buffer, 0, read);
+            return new JSONObject(out.toString("UTF-8"));
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** A Veda's sources, one line each: the Sanskrit text, then the English rendering. */
+    private static String describeSources(JSONObject sources) {
+        if (sources == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (String key : new String[]{"sanskrit", "english"}) {
+            JSONObject one = sources.optJSONObject(key);
+            if (one == null) continue;
+            String name = one.optString("name", "").trim();
+            String url = one.optString("url", "").trim();
+            if (name.isEmpty() && url.isEmpty()) continue;
+            if (sb.length() > 0) sb.append("\n");
+            sb.append(name);
+            if (!url.isEmpty()) sb.append(" (").append(url).append(")");
+        }
+        return sb.toString();
+    }
+
+    /** An entry's own name, in the same size as the entries above it. */
+    private TextView entryName(String text) {
+        TextView n = new TextView(this);
+        n.setText(text);
+        n.setTextColor(palette.text);
+        n.setTextSize(Ui.textSp(n.getContext(), 1.2857f));
+        n.setPadding(0, Ui.dp(this, 8), 0, 0);
+        return n;
     }
 
     /**

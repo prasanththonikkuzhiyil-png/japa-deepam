@@ -43,7 +43,7 @@ public class SandhyaSequenceActivity extends SettingsActivity {
             stopSpeech();
             index++;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -52,7 +52,7 @@ public class SandhyaSequenceActivity extends SettingsActivity {
             stopSpeech();
             index--;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -73,9 +73,9 @@ public class SandhyaSequenceActivity extends SettingsActivity {
 
     @Override
     void render() {
-        store = new SandhyaStore(this);
+        // parsed once for the screen: a page turn must not re-read the whole file
+        if (store == null) store = new SandhyaStore(this);
         column.removeAllViews();
-        addTopBack(getString(R.string.back_short));
         final String lang = prefs.readingLang();
 
         if (store.steps.isEmpty()) {
@@ -107,6 +107,7 @@ public class SandhyaSequenceActivity extends SettingsActivity {
         counter.setTextSize(Ui.textSp(counter.getContext(), 1.1429f));
         counter.setAccessibilityHeading(true);
         column.addView(counter);
+        pageForAnnounce(title, counter);
         // TalkBack keeps a horizontal swipe for itself, so the page moves are offered here too
         Paging.actions(counter, getString(R.string.sandhya_next),
                 getString(R.string.sandhya_previous), this::nextPage, this::previousPage);

@@ -29,6 +29,11 @@ public class ParayanamStore {
 
     public static class Entry {
         public final String id, nameEn, nameMl;
+        /** Where the text comes from and how far it is verified, as the data file states it. */
+        public final String source, verification;
+        /** The pages the data declares for this text, and what it calls one. */
+        public final int pagesDeclared;
+        public final String pageUnit;
         public final int order;
         public final List<Page> pages = new ArrayList<>();
 
@@ -36,6 +41,10 @@ public class ParayanamStore {
             id = o.optString("id", "");
             nameEn = o.optString("name_en", "");
             nameMl = o.optString("name_ml", "");
+            source = o.optString("source", "");
+            verification = o.optString("verification", "");
+            pagesDeclared = o.optInt("page_count_declared", 0);
+            pageUnit = o.optString("page_unit", "");
             order = o.optInt("order", 0);
             JSONArray list = o.optJSONArray("pages");
             if (list != null) {
@@ -51,6 +60,16 @@ public class ParayanamStore {
             return "ml".equals(lang) && !nameMl.isEmpty() ? nameMl : nameEn;
         }
     }
+
+    /**
+     * The ids of the recitations, so the Nitya Namam list can leave those entries out before any
+     * tab has been opened, without reading the 1.25 MB file on the main thread.
+     * tools/check-duplicates.py fails the build if this set and parayanam.json ever disagree.
+     */
+    public static final java.util.Set<String> IDS =
+            java.util.Collections.unmodifiableSet(new java.util.LinkedHashSet<>(
+                    java.util.Arrays.asList("harinama_kirtan", "daivadasakam", "harivarasanam",
+                            "jnanappana", "ashtapadi", "vishnu_sahasranama", "narayaneeyam")));
 
     public final List<Entry> entries = new ArrayList<>();
 

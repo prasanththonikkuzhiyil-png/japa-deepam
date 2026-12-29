@@ -89,10 +89,17 @@ public class BackupActivity extends SettingsActivity {
         }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.restore)
-                .setMessage(getString(R.string.restore_message, existing, incoming))
+                // the file's count first, then the count it replaces: the message reads in that order
+                .setMessage(getString(R.string.restore_message,
+                        savedJapa(incoming), savedJapa(existing)))
                 .setPositiveButton(R.string.yes, (d, w) -> finishRestore(json))
                 .setNegativeButton(R.string.no, null)
                 .show();
+    }
+
+    /** "1 saved japa", "3 saved japas": English needs the plural, Malayalam uses one form. */
+    private String savedJapa(int count) {
+        return getResources().getQuantityString(R.plurals.saved_japa, count, count);
     }
 
     private void finishRestore(String json) {
@@ -101,6 +108,6 @@ public class BackupActivity extends SettingsActivity {
             speakNow(getString(R.string.restore_failed));
             return;
         }
-        speakNow(getString(R.string.restore_done, restored));
+        speakNow(getString(R.string.restore_done, savedJapa(restored)));
     }
 }

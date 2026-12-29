@@ -100,8 +100,22 @@ public class MandalaActivity extends Activity {
             return;
         }
 
-        for (int i = 0; i < suktas.size(); i++) {
+        // the largest list is 398 rows (Samaveda kanda 4): a batch of rows is added now and the
+        // rest follow on later frames, so the screen is drawn instead of building 400 buttons at once
+        final VedasStore.Veda info = vedaInfo;
+        final int batch = 30;
+        addRows(0, batch, info);
+    }
+
+    /** Adds one batch of rows, then posts the next, until the list is complete. */
+    private void addRows(final int from, final int size, final VedasStore.Veda vedaInfo) {
+        if (suktas == null) return;
+        int to = Math.min(suktas.size(), from + size);
+        for (int i = from; i < to; i++) {
             column.addView(suktaRow(suktas.get(i), i, vedaInfo));
+        }
+        if (to < suktas.size()) {
+            column.post(() -> addRows(to, size, vedaInfo));
         }
     }
 

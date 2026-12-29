@@ -280,11 +280,16 @@ public class AboutActivity extends Activity {
     }
 
     private void say(int res) {
-        if (status != null) status.setText(res);
+        if (status == null) return;
+        status.setText(res);
+        // the line is the only answer Check for updates gives, so it is said, not just drawn
+        status.announceForAccessibility(getString(res));
     }
 
     private void say(String text) {
-        if (status != null) status.setText(text);
+        if (status == null) return;
+        status.setText(text);
+        status.announceForAccessibility(text);
     }
 
     /** Asks GitHub; a repository with nothing published yet simply reads as up to date. */

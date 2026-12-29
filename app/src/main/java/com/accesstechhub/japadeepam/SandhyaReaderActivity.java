@@ -79,7 +79,7 @@ public class SandhyaReaderActivity extends SettingsActivity {
             stopSpeech();
             index++;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -88,7 +88,7 @@ public class SandhyaReaderActivity extends SettingsActivity {
             stopSpeech();
             index--;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -103,7 +103,6 @@ public class SandhyaReaderActivity extends SettingsActivity {
     @Override
     void render() {
         column.removeAllViews();
-        addTopBack(getString(R.string.back_short));
 
         String id = getIntent().getStringExtra(EXTRA_ID);
         // parsed once for the screen: a page turn must not re-read the whole file
@@ -152,8 +151,9 @@ public class SandhyaReaderActivity extends SettingsActivity {
         final Page page = pages.get(index);
 
         // the page number sits under the name, on the left
+        TextView counter = null;
         if (pages.size() > 1) {
-            TextView counter = new TextView(this);
+            counter = new TextView(this);
             counter.setText(getString(R.string.page_of, index + 1, pages.size()));
             counter.setTextColor(palette.muted);
             counter.setTextSize(Ui.textSp(counter.getContext(), 1.1429f));
@@ -180,6 +180,7 @@ public class SandhyaReaderActivity extends SettingsActivity {
 
         if (speechProblem) column.addView(caption(Tts.problemText(this, voice)));
 
+        pageForAnnounce(title, counter);
         bar(index > 0, index < pages.size() - 1, true);
         applyAnimations();
     }

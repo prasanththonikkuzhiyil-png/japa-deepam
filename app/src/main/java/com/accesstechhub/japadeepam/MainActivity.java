@@ -78,9 +78,15 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private static Update.Found updateNoticeFound;
     private View updateNotice;
     private String updateNoticeUrl = "";
+    /** The notice's own download and its one status line, so Home can finish the install itself. */
+    private TextView noticeStatus;
+    private Update.Download noticeDownload;
     private View moreRoot;
     private TextView homeLine;
     private TextView homeMeaning;
+    /** The scrolling area above the lamp, and the two text sizes before any fitting. */
+    private ScrollView homeTextScroll;
+    private float homeLineSp, homeMeaningSp;
     private TextView countLine;
     private TextView dhikrLine;
     private LinearLayout topBar;
@@ -109,6 +115,9 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private boolean counterMode;
     private boolean restoreCounter;
     private int restoreScreen = SCREEN_HOME;
+    /** The section and its scroll, restored with the rest so a rotation keeps the open folder. */
+    private boolean restoreInSection;
+    private int restoreScroll;
     private final int[] scrollPos = new int[4];
 
     private int count;
@@ -136,6 +145,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             restoreCounter = saved.getBoolean("counterMode", false);
             tab = saved.getInt("tab", TAB_MANTRAS);
             restoreScreen = saved.getInt("screen", SCREEN_HOME);
+            restoreInSection = saved.getBoolean("inSection", false);
+            restoreScroll = saved.getInt("scroll", 0);
         }
         try {
             start();
@@ -193,10 +204,14 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             // the screen he was on before the turn comes back, once the data is ready
             final String folder = openFolder;
             if (restoreScreen != SCREEN_HOME) showScreen(restoreScreen, false);
-            if (folder != null) {
-                // showScreen clears the folder on the way in, so it is put back and the list rebuilt
+            // showScreen clears the section and the folder on the way in, so both are put back and
+            // the list rebuilt: a rotation or a language change keeps the folder that was open
+            inSection = restoreInSection || folder != null;
+            scrollPos[tab] = restoreScroll;
+            if (inSection) {
                 openFolder = folder;
                 rebuildListSafely();
+                if (listScroll != null) listScroll.post(() -> listScroll.scrollTo(0, scrollPos[tab]));
             }
             if (restoreCounter) showCounter();
         } catch (Throwable error) {
@@ -242,14 +257,47 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         if (updateNotice != null) updateNotice.setVisibility(View.GONE);
     }
 
-    /** The Download button: opens the newest build's APK, the same file Check for updates fetches. */
+    /**
+     * The Download button: the same file Check for updates fetches, downloaded in the app, checked
+     * for this app's package and signing key, and handed to the installer - not sent to a browser,
+     * which used to leave the user to install it by hand with nothing checking it.
+     */
     private void openNewestBuild() {
-        if (updateNoticeUrl.isEmpty()) return;
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(updateNoticeUrl)));
-        } catch (Throwable ignored) {
-            // no browser and no download manager: the notice stays and About still offers the update
+        if (updateNoticeUrl.isEmpty() || noticeDownload != null) return;
+        if (noticeStatus != null) {
+            noticeStatus.setVisibility(View.VISIBLE);
+            noticeStatus.setText(getString(R.string.update_progress, 0));
+            noticeStatus.announceForAccessibility(noticeStatus.getText());
         }
+        noticeDownload = Update.download(this, updateNoticeUrl, this::noticePercent,
+                this::noticeDownloaded);
+    }
+
+    /** Every percent as it comes, said at the start, every tenth and the end. */
+    private void noticePercent(int percent) {
+        if (noticeStatus == null) return;
+        noticeStatus.setText(getString(R.string.update_progress, percent));
+        if (percent == 0 || percent == 100 || percent % 10 == 0) {
+            noticeStatus.announceForAccessibility(noticeStatus.getText());
+        }
+    }
+
+    private void noticeDownloaded(java.io.File apk) {
+        noticeDownload = null;
+        if (noticeStatus == null || isFinishing() || isDestroyed()) return;
+        if (apk == null) {
+            noticeStatus.setText(R.string.update_download_failed);
+            noticeStatus.announceForAccessibility(noticeStatus.getText());
+            return;
+        }
+        int result = Update.install(this, apk);
+        int message = result == Update.NEEDS_PERMISSION ? R.string.update_allow_install
+                : result == Update.NO_SETTING ? R.string.update_no_setting
+                : result == Update.NOT_OUR_BUILD ? R.string.update_not_our_build
+                : R.string.update_installing;
+        noticeStatus.setText(message == R.string.update_allow_install
+                ? getString(message, getString(R.string.app_name)) : getString(message));
+        noticeStatus.announceForAccessibility(noticeStatus.getText());
     }
 
     /**
@@ -298,6 +346,17 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         buttons.addView(download, downloadParams);
         buttons.addView(close, closeParams);
         row.addView(buttons, buttonsParams);
+
+        // what the download is doing, in the row itself: nothing is left to a browser
+        noticeStatus = new TextView(this);
+        noticeStatus.setTextColor(palette.muted);
+        noticeStatus.setTextSize(Ui.textSp(noticeStatus.getContext(), 1.1429f));
+        noticeStatus.setLineSpacing(Ui.dp(this, 3), 1f);
+        noticeStatus.setVisibility(View.GONE);
+        LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        statusParams.topMargin = Ui.dp(this, 6);
+        row.addView(noticeStatus, statusParams);
         return row;
     }
 
@@ -751,7 +810,9 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         if (e == null || sandhya == null) return false;
         if ("verified-but-out-of-scope".equals(e.verification)) return false;   // the naming record
         if (!sandhya.hasText(e)) return false;   // nothing to read: it stays in Sources only
-        if (parayanam != null && parayanam.byId(e.id) != null) return false;
+        // the recitation ids are known in code, so the answer never depends on which tab was
+        // opened first: these entries live in Recitations whether or not it has been opened yet
+        if (ParayanamStore.IDS.contains(e.id)) return false;
         String words = flat(e.ml);
         return words.isEmpty() || !mantraWords().contains(words);
     }
@@ -1047,6 +1108,14 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         dhikrLine.setTextSize(Ui.textSp(dhikrLine.getContext(), 1.4286f));
         dhikrLine.setGravity(Gravity.CENTER);
         dhikrLine.setPadding(Ui.dp(this, 16), Ui.dp(this, 2), Ui.dp(this, 16), Ui.dp(this, 6));
+        // two lines at most, shrinking to fit: the longest counted mantra at the largest font scale
+        // used to push the count button, the app's one control, off the bottom of the screen
+        dhikrLine.setMaxLines(2);
+        dhikrLine.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        dhikrLine.setAutoSizeTextTypeUniformWithConfiguration(
+                Math.max(1, Math.round(Ui.textSp(this, 0.8f))),
+                Math.round(Ui.textSp(this, 1.4286f)), 1,
+                android.util.TypedValue.COMPLEX_UNIT_SP);
         wrap.addView(dhikrLine, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -1221,9 +1290,11 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         column.addView(updateNotice, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        homeLineSp = Ui.textSp(this, 1.5714f);
+        homeMeaningSp = Ui.textSp(this, 1.2143f);
         homeLine = new TextView(this);
         homeLine.setTextColor(palette.text);
-        homeLine.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, Ui.textSp(this, 1.5714f));
+        homeLine.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, homeLineSp);
         homeLine.setTypeface(null, Typeface.BOLD);
         homeLine.setGravity(Gravity.CENTER);
         homeLine.setLineSpacing(Ui.dp(this, 4), 1f);
@@ -1233,7 +1304,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
 
         homeMeaning = new TextView(this);
         homeMeaning.setTextColor(palette.muted);
-        homeMeaning.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, Ui.textSp(this, 1.2143f));
+        homeMeaning.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, homeMeaningSp);
         homeMeaning.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
         homeMeaning.setLineSpacing(Ui.dp(this, 4), 1f);
         LinearLayout.LayoutParams meaningParams = new LinearLayout.LayoutParams(
@@ -1266,6 +1337,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         final ScrollView textScroll = new ScrollView(this);
+        homeTextScroll = textScroll;
         textScroll.setVerticalScrollBarEnabled(false);
         textScroll.addView(column, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -1287,8 +1359,40 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
                 params.height = h - band;
                 textScroll.setLayoutParams(params);
             }
+            fitHomeText();
         });
         return home;
+    }
+
+    /**
+     * Build 39's promise, kept: the line for the day and its meaning fit above the lamp without
+     * scrolling. The lamp band never moves; the two texts shrink together until they fit the room
+     * above it, down to a floor, and only then does the area scroll.
+     */
+    private void fitHomeText() {
+        if (homeTextScroll == null || homeLine == null || homeMeaning == null) return;
+        int room = homeTextScroll.getHeight();
+        int width = homeTextScroll.getWidth()
+                - homeTextScroll.getPaddingLeft() - homeTextScroll.getPaddingRight();
+        if (room <= 0 || width <= 0) return;
+        View content = homeTextScroll.getChildAt(0);
+        if (content == null) return;
+        float line = homeLineSp;
+        float meaning = homeMeaningSp;
+        float floorLine = homeLineSp * 0.6f;
+        float floorMeaning = homeMeaningSp * 0.6f;
+        for (int pass = 0; pass < 16; pass++) {
+            homeLine.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, line);
+            homeMeaning.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, meaning);
+            content.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int need = content.getMeasuredHeight();
+            if (need <= room) break;
+            if (line <= floorLine + 0.01f && meaning <= floorMeaning + 0.01f) break;
+            float shrink = Math.max(0.86f, (float) room / (float) need);
+            line = Math.max(floorLine, line * shrink);
+            meaning = Math.max(floorMeaning, meaning * shrink);
+        }
     }
 
     /** The same colour with a share of its alpha, for the scrim over the lamp. */
@@ -1304,6 +1408,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         homeLine.setText(line.text);
         homeMeaning.setText(line.meaning);
         homeMeaning.setVisibility(line.meaning.isEmpty() ? View.GONE : View.VISIBLE);
+        // the pair is fitted to the room above the lamp as soon as the layout knows how much it has
+        if (homeTextScroll != null) homeTextScroll.post(this::fitHomeText);
     }
 
     /** More: what the More list held before, now a screen of its own. */
@@ -1672,6 +1778,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         out.putBoolean("counterMode", counterMode);
         out.putInt("tab", tab);
         out.putInt("screen", screen);
+        out.putBoolean("inSection", inSection);
+        out.putInt("scroll", scrollPos[tab]);
     }
 
     private void autosave() {

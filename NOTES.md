@@ -666,3 +666,117 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,998,924 bytes, md5 6884c39682c7f3d48a7bc613be16ebfb,
   sha256 5564e656a1ae318359a59234d12d66eeb5c76363dcd4959fac73e61b7d34958e,
   signer 3274fc81...337d.
+## Build 80 (the sources screen is called Sources and credits, 29 Dec 2026)
+
+- The About button that opens the sources screen is renamed, in all four places at once, in both
+  languages: sources_title (the button, the SourcesActivity screen title and the manifest label all
+  read it), help_s13_body where the sentence about About and updates names it, and help_s14_title
+  with help_s14_body.
+  English: Sources and credits. Malayalam: ഉറവിടങ്ങളും അംഗീകാരങ്ങളും.
+- The verification labels inside the screen are untouched: ver_verified, ver_no_count, ver_order and
+  ver_single_source keep the word ഉറവിടം exactly as they were.
+- A code comment in SandhyaStore.java that named the old title now names the new one; comments do not
+  reach the APK, and classes.dex is byte-identical to build 79.
+- Nothing else changed: no asset, no layout, no other string. Against build 79 the APK differs in
+  AndroidManifest.xml, resources.arsc and the signature files only.
+- Resolved from the APK: Mantras 55, Nitya Namam 35 listed of 38, Recitations 7, Vedas 20,176,
+  Gita 18 chapters and 701 verses, gita chapter-2 sha256 unchanged, check-duplicates.py reporting the
+  same five numbers and "no text is duplicated across the sections".
+- Tree identifiers: from this build only the tarball's own sha256 and the commit hash are reported.
+  The archive content hash is gone: it hashed a sorted file list, and the sort follows the locale of
+  whoever runs it, so it did not reproduce on another machine. Never report a check that was not
+  tried somewhere other than here.
+- build.sh N=80, app/build.gradle 80/80.
+- APK 6,998,924 bytes, md5 70f920b65224bc818f7aa82155a3f531,
+  sha256 452c4229e87301bf688d0bd8931720721c5596b6ad85514aed855b78af230fe7,
+  signer 3274fc81...337d.
+## Build 80 (the audit fixes, the sources screen that credits the scriptures, and the five-flame lamp, 29 Dec 2026)
+
+Every numbered item of the build 80 list, and what was done for it.
+
+A. FIXED
+- A1: the recitation ids are a Set in code (ParayanamStore.IDS), so the Nitya Namam list leaves
+  Daivadasakam and Harivarasanam out from the first open, whichever tab was visited first. Nothing
+  is parsed on the main thread to know them. tools/check-duplicates.py now fails the build if that
+  set and parayanam.json ever disagree, and it prints the match on every run.
+- A2: BackupActivity's restore dialog passes the file's count first, then the count it replaces.
+- A3: Prefs.importLibrary copies every field of every record, so the mantra (and anything a later
+  build adds) survives a restore. exportJson's currentCount stays written and read by nothing: a
+  restore replaces the library and must not change the count in hand.
+- A4: Sources and credits lists the recitations (name, verification, source, declared pages), the
+  four Vedas (counts, recension, the Sanskrit and English sources with their URLs) and the Bhagavad
+  Gita (recension, what each verse carries, then the eighteen chapters). Built off the drawing
+  thread; the two files it needs are 2.5 MB. The lamp's credit line is on the same screen.
+- A7: the About status line and the Feedback status lines are announced, not only drawn.
+- A8: every paging reader says the page after a turn (page number, then the entry's name) through
+  announcePage() in SettingsActivity; the requestFocus() calls on a non-focusable layout are gone,
+  and the Veda reader announces too, which it never did.
+- A9: inSection and the section's scroll are saved and restored, so a rotation or a language change
+  keeps the open folder.
+- A10: the household sequence builds its store once.
+- A11: Test for problems parses the three data files on a background thread; the speech engine check
+  and the report write come back to the UI thread.
+- A12: a chapter that will not load is shown as empty once, not reloaded for ever.
+- A13: the Gita follows the reading language and the script order of every other reader, with both
+  meanings under their own headings, the chosen one first.
+- A14: the counter's mantra line is two lines at most, autosizing down and ellipsizing, so the count
+  button cannot be pushed off the bottom.
+- A15: Home's line and meaning are fitted to the room above the lamp: the lamp band never moves and
+  the two texts shrink together to a floor before anything scrolls.
+- A16: ACCESS_NETWORK_STATE removed; the app uses INTERNET only.
+- A17: res/values-night/themes.xml deleted, so the night mode is the app's own maroon from
+  values/; the welcome placeholder path sets the bar colours too.
+- A18: the Home notice's Download uses Update.download -> Update.install, the same checked path as
+  About, with its own status line; it no longer opens a browser.
+- A19: about_text names the four sections, Scriptures with the Vedas and the Gita, and the line for
+  the day, in both languages, in step with help s4.
+- A20: the mandala list adds its rows in batches of 30 on later frames, so a 398-row kanda opens on
+  its first frame instead of building 400 buttons at once.
+
+B. REMOVED
+- welcome.jpg (unused), the three unused deity strings, the Arabic-Indic numerals option with
+  Numeral.ARABIC_INDIC, the "arabic" mapping in Prefs.numerals(), the "ar" branches in Prefs.wrap
+  and the two locale helpers, SettingsActivity.addTopBack() and its six calls, and
+  MantraStore.hasTraditionalCount() with MantraStore.description().
+- Kept, with reasons: SettingsActivity.announceLine() is now used by announcePage(), and
+  bottomBar() stays as the extension point every screen without a bar relies on (it returns null and
+  the readers override it). The TASBEEH signature block is untouched, as instructed.
+
+C. HELP AND INTERFACE (each mismatch resolved; which side changed)
+- D1 words: the rows say Japa / Read / Japa or read / Chant, so help s5 now names those marks and
+  points to Sources and credits for the long forms.
+- D2 words: help s9 now says Numerals changes the count and the saved numbers only, and that page
+  numbers, verse numbers, the mala target and the build number stay western.
+- D3 fixed in the app by A1; the sentence stays true.
+- D4 words: help s15 now describes the two rows Contact holds, Phone and Email, and what each opens.
+- D5 words: help s8 now says a page number appears only when an entry has more than one page, and
+  that a Veda page counts its own sukta's verses and a Gita page its chapter's.
+- D6 words: help s1 now says the lamp stands under the line and has five flames.
+- D7 fixed in the app by A18; help s13's sentence is true of both routes now.
+- D8 fixed by A4; sources_note is true now.
+- D9 fixed by A19.
+- D10 app: restore_message and restore_done take a plural ("1 saved japa", "3 saved japas"), with
+  one Malayalam form.
+- D11 removed by A13; help_gita_body now says the verse is laid out like every other reading page.
+- D12 words: help s3 now says the 108th fills the ring and the next count clears it.
+
+D. THE RENAME
+- sources_title, help_s13_body, help_s14_title and help_s14_body: Sources and credits /
+  ഉറവിടങ്ങളും അംഗീകാരങ്ങളും. The ver_ labels keep ഉറവിടം. The screen gains the lamp credit:
+  "Photo: Dinuraj K (kdinuraj), CC BY 2.0, via Flickr" with the Flickr page URL, in both languages.
+
+E. THE LAMP
+- home_lamp.png (1080x2156) and home_flame.png (48x73) replaced.
+- HomeLamp draws the flame sprite at five wicks, bottom centre at (0.3167, 0.8922), (0.4277,
+  0.8519), (0.5557, 0.9004), (0.5728, 0.8519) and (0.6477, 0.8676) of the artwork. Each has its own
+  phase offsets and its own deeper-flicker schedule, so the five never pulse together. The sprite is
+  decoded whole (it is 48x73; half size would blur it). The flicker maths, the bounds, the switch
+  and the lighting-up moment are unchanged, and the lamp stays invisible to a screen reader.
+
+NOT in this build, as instructed: A5 (targetSdk 36 and an app bundle), A6 and the other content
+gaps, and the B additions except where an A item covered them.
+
+- Resolved from the APK: Mantras 55, Nitya Namam 35 listed of 38, Recitations 7, Vedas 20,176,
+  Gita 18 chapters and 701 verses, and check-duplicates.py reporting the same five numbers, no
+  duplicate text, and the recitation ids matching the data.
+- build.sh N=80, app/build.gradle 80/80.

@@ -50,7 +50,7 @@ public class ParayanamReaderActivity extends SettingsActivity {
             stopSpeech();
             index++;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -59,7 +59,7 @@ public class ParayanamReaderActivity extends SettingsActivity {
             stopSpeech();
             index--;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -84,7 +84,6 @@ public class ParayanamReaderActivity extends SettingsActivity {
     @Override
     void render() {
         column.removeAllViews();
-        addTopBack(getString(R.string.back_short));
         final String lang = prefs.readingLang();
 
         if (entryId == null) entryId = getIntent().getStringExtra(EXTRA_ID);
@@ -138,6 +137,7 @@ public class ParayanamReaderActivity extends SettingsActivity {
         counter.setTextSize(Ui.textSp(counter.getContext(), 1.1429f));
         counter.setAccessibilityHeading(true);
         column.addView(counter);
+        pageForAnnounce(title, counter);
         // TalkBack keeps a horizontal swipe for itself, so the page moves are offered here too
         Paging.actions(counter, getString(R.string.sandhya_next),
                 getString(R.string.sandhya_previous), this::nextPage, this::previousPage);

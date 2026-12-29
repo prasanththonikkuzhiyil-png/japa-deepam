@@ -209,6 +209,25 @@ def main(argv):
         print('STOP: %d duplicate passage(s) across sections. This build must not ship.' % len(failures))
         return 1
     print('no text is duplicated across the sections')
+
+    # the recitation ids are held in code as well, so the Nitya Namam list can leave those entries
+    # out before any tab is opened. The two must never drift apart.
+    if parayanam:
+        data_ids = sorted(str(e.get('id', '')) for e in parayanam.get('entries', []))
+        code = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'src', 'main',
+                            'java', 'com', 'accesstechhub', 'japadeepam', 'ParayanamStore.java')
+        try:
+            source = open(code, encoding='utf-8').read()
+        except OSError:
+            source = ''
+        block = re.search(r'IDS\s*=[\s\S]*?\)\)\);', source)
+        code_ids = sorted(re.findall(r'"([a-z_]+)"', block.group(0))) if block else []
+        if code_ids != data_ids:
+            print('STOP: the recitation ids in ParayanamStore.java and parayanam.json disagree.')
+            print('  in the code: %s' % ', '.join(code_ids))
+            print('  in the data: %s' % ', '.join(data_ids))
+            return 1
+        print('the recitation ids in the code match the data: %s' % ', '.join(code_ids))
     return 0
 
 

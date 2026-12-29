@@ -51,7 +51,6 @@
     <string name="backup">Back up my counts</string>
     <string name="phone_default">Phone default</string>
     <string name="english">English</string>
-    <string name="numerals_indic">٠ ١ ٢ ٣</string>
     <string name="malayalam">Malayalam</string>
 
     <string name="about_text">Japa Deepam counts your japa with one big button. The count shows in the display above the button as you go.
@@ -59,6 +58,8 @@
 Every press gives a short vibration and a bead dropping into the bowl. Both are on to begin with. Speak the count is off until you turn it on, and then each count is read aloud as well. Press and hold the button, or double-tap and hold with a screen reader, to hear the current count. The volume keys count too, so the phone can stay in your pocket.
 
 It also holds the daily recitations of a Kerala home, from waking to sleep: the morning verses, the noon verses, the dusk namas with the 28-step household sequence, and the verses before sleep. They are for reading, not counting, and nothing in them changes a count or a mala.
+
+Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. Scriptures holds the long texts, and they are read there: the four Vedas, 20,176 verses, and the Bhagavad Gita, 701 verses in eighteen chapters. Home carries one line for the day, a short nama or a verse line with its meaning, the same line all day.
 
 Choose a mantra from the list under Category. The chosen mantra is spoken when japa starts, and every saved japa remembers it.
 
@@ -119,8 +120,12 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="help_back">Back</string>
 
     <string name="restore">Restore</string>
-    <string name="restore_message">This file has %1$d saved japa. Restoring will replace the %2$d saved now. Continue?</string>
-    <string name="restore_done">%1$d saved japa restored</string>
+        <plurals name="saved_japa">
+        <item quantity="one">%1$d saved japa</item>
+        <item quantity="other">%1$d saved japas</item>
+    </plurals>
+<string name="restore_message">This file has %1$s. Restoring will replace %2$s. Continue?</string>
+    <string name="restore_done">%1$s restored</string>
     <string name="restore_failed">That file could not be read</string>
 
     <string name="backup_folder">Backup and restore</string>
@@ -173,8 +178,19 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="mode_both">Read, or start japa</string>
     <string name="mode_chant">Chanted, not counted</string>
     <string name="start_japa">Start japa</string>
-    <string name="sources_title">Sources and verification</string>
+    <string name="sources_title">Sources and credits</string>
     <string name="sources_note">Every text in this app comes from its own data file. Each entry is listed here with how far it is verified and where it comes from, so the text can be checked against its source. No count is stated unless a cited source states one, and a count shown here is information only: it never changes the mala target.</string>
+    <string name="sources_loading">Reading the records of the scriptures...</string>
+    <string name="sources_note_recitations">The long recitations, each with the pages the data declares for it.</string>
+    <string name="sources_note_vedas">The four Vedas, each with its own counts, its recension and the text it was set from.</string>
+    <string name="sources_note_gita">The Bhagavad Gita: its recension, what each verse carries, then the eighteen chapters.</string>
+    <string name="sources_recension">Recension</string>
+    <string name="sources_pages">%1$d pages in the data</string>
+    <string name="sources_verses">%1$d verses</string>
+    <string name="gita_chapter_row">Chapter %1$d, %2$s</string>
+    <string name="sources_credit_title">The lamp</string>
+    <string name="sources_credit">Photo: Dinuraj K (kdinuraj), CC BY 2.0, via Flickr</string>
+    <string name="sources_credit_url">https://www.flickr.com/photos/kdinuraj/4566393174/</string>
     <string name="source_label">Source</string>
     <string name="ver_verified">Verified against its source</string>
     <string name="ver_no_count">Verified, but no source fixes a count</string>
@@ -197,9 +213,6 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="play_label">Play</string>
     <string name="stop_label">Stop</string>
     <string name="speech_unavailable">The speech engine is not available on this phone, so this step cannot be read aloud.</string>
-    <string name="deity_sastha">Sastha</string>
-    <string name="deity_guru">Guru</string>
-    <string name="deity_general">General</string>
     <string name="about_and_updates">About and updates</string>
     <string name="update_available_title">Update available</string>
     <string name="update_check">Check for updates</string>
@@ -226,23 +239,23 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="update_progress">Downloading %1$d%%</string>
     <string name="update_hint">Download it, then Install. It installs over this build, and every count, saved japa and setting stays.</string>
     <string name="help_s1_title">Getting started</string>
-    <string name="help_s1_body">Japa Deepam counts your japa and reads the recitations of a Kerala home. It opens on Home: the app\'s name at the top, and under it one line for the day, a short nama or a verse line with its meaning, the same line all day. At the foot of the screen is a bar of three: Home, Category and More. Category holds the sections, and it is where counting happens. More holds the Library, Settings, Help and feedback, About and updates, and Share, which sends a link to the newest build through the phone\'s own share sheet. Every button has a name, so it works with a screen reader. Every screen except those three opens with Back at the top left. Behind the line stands a nilavilakku, low and centred, with its flame alight and flickering; with Animations off the lamp is still there and its flame stands still.</string>
+    <string name="help_s1_body">Japa Deepam counts your japa and reads the recitations of a Kerala home. It opens on Home: the app\'s name at the top, and under it one line for the day, a short nama or a verse line with its meaning, the same line all day. At the foot of the screen is a bar of three: Home, Category and More. Category holds the sections, and it is where counting happens. More holds the Library, Settings, Help and feedback, About and updates, and Share, which sends a link to the newest build through the phone\'s own share sheet. Every button has a name, so it works with a screen reader. Every screen except those three opens with Back at the top left. Under the line stands a nilavilakku, low and centred, with its five flames alight and flickering; with Animations off the lamp is still there and its flames stand still.</string>
     <string name="help_s2_title">The counter</string>
     <string name="help_s2_body">Tap the big round button once for each repetition. The count goes up by one, with a short vibration and a soft sound if they are on, and the number is spoken if Speak the count is on. Press and hold the button to hear the current count; with a screen reader, double-tap and hold. The volume keys count too, so the phone can stay in your pocket. Reset puts the count back to zero, and Save keeps the japa in the Library.</string>
     <string name="help_s3_title">The mala</string>
-    <string name="help_s3_body">One mala is 108. At 108 the app rings a bell and carries on counting; with Speak the count on it also says how many malas are complete. Mala target in Settings sets where the bell falls, from one mala to nine. The ring of marks around the button fills one mark per count and starts again at 108; it is a picture only and never shows a number. Turn it off with Mala ring in Settings.</string>
+    <string name="help_s3_body">One mala is 108. At 108 the app rings a bell and carries on counting; with Speak the count on it also says how many malas are complete. Mala target in Settings sets where the bell falls, from one mala to nine. The ring of marks around the button fills one mark per count; the 108th fills the ring, and the next count clears it and starts again. It is a picture only and never shows a number. Turn it off with Mala ring in Settings.</string>
     <string name="help_s4_title">The sections</string>
     <string name="help_s4_body">Category opens on a list of four sections: Mantras, Nitya Namam, Recitations and Scriptures. Tap one to open it, and Back at the top left returns to the list. Mantras keeps its entries in folders by deity; tap a folder to open it, and Back returns to the folders. Nitya Namam is the four parts of the day, one group each, with the evening split into its own sub-headings. Recitations lists the long texts as one flat list. Scriptures holds the long scriptures, and they are read there: Vedas first, then the Bhagavad Gita. Vedas opens on the four Vedas, each one a folder: Rigveda, Yajurveda, Samaveda and Atharvaveda. Each Veda names its own levels, so its list and the screens under it use that text\'s own words. Rigveda opens on its ten mandalas, then the suktas of a mandala. Yajurveda opens straight into its forty adhyayas. Samaveda opens on its four kandas, then the dashatis of a kanda. Atharvaveda opens on its twenty kandas, then the suktas of a kanda. A sukta, a dashati or an adhyaya is read one Vedic verse per page, and Next carries on into the next one. The Bhagavad Gita opens on its eighteen chapters, and a chapter is read a verse at a time.</string>
     <string name="help_s5_title">Mantras</string>
-    <string name="help_s5_body">Tap a mantra to count with it, or open it to read it. Each row says beside its name what the entry is for: Counted on the mala, Read only, not counted, Read, or start japa, or Chanted, not counted. Press and hold a mantra to hear it.</string>
+    <string name="help_s5_body">Tap a mantra to count with it, or open it to read it. Each row says beside its name, in one short word, what the entry is for: Japa, Read, Japa or read, or Chant. The long form of each is written out on Sources and credits. Press and hold a mantra to hear it.</string>
     <string name="help_s6_title">Nitya Namam</string>
     <string name="help_s6_body">Nitya Namam holds the daily recitations in four groups: Morning, Noon, Evening and Night. Evening is the longest and is split into its own sub-headings: Dusk nama chants, Household sandhyanamam sequence, Community and temple recitations, Per-deity dusk verses, and Closing shanti verses. Each entry opens a reading screen. The household sequence opens its own screen and goes through its 28 steps, one step at a time. Daivadasakam and Harivarasanam are not listed here: their full pages are under Recitations. An entry whose words are also a mantra is counted under Mantras and is not listed here again.</string>
     <string name="help_s7_title">Recitations</string>
     <string name="help_s7_body">Recitations holds the long ones: Harinama kirtan, Daivadasakam, Harivarasanam, Jnanappana, Ashtapadi, Vishnu Sahasranama and Narayaneeyam. Each opens its own reading screen, and the page number shows how long it is.</string>
     <string name="help_s8_title">The reading screens</string>
-    <string name="help_s8_body">Every reading screen is laid out the same way. Back at the top left. The name of the entry. The page number, written as 10 / 109. Then the text. On a Veda page the verse is in the language you are reading, and under it the meaning in both English and Malayalam, the one you chose first, each under its own small heading; where the data has no meaning for a verse, one short line says so. The Rigveda carries Vallathol\'s Malayalam for every verse. The other three Vedas carry no Malayalam, so on those a Malayalam reading shows the verse itself in Devanagari and one line says the Malayalam meaning is not available. On the other reading pages the text is in every script the data has, the one you chose first and the others under it, then the meanings in both English and Malayalam, the one you chose first, each under its own small heading. At the foot of the screen: Previous, Play and Next; Play reads the page aloud and changes to Stop. Play reads from the top, the verse first and then the meanings in the order they are shown; if the phone\'s speech engine cannot speak that language, the page says so. An entry with a single page, such as a mantra, shows Play alone. Swipe right to left for the next page and left to right for the previous one; with a screen reader running, use two fingers. The page number also offers Next page and Previous page in the screen reader\'s actions menu.</string>
+    <string name="help_s8_body">Every reading screen is laid out the same way. Back at the top left. The name of the entry. Then the page number, written as 10 / 109, when the entry has more than one page; a Veda page counts the verses of its own sukta or adhyaya and a Gita page the verses of its chapter. An entry of a single page, such as a mantra, shows no page number. Then the text. On a Veda page the verse is in the language you are reading, and under it the meaning in both English and Malayalam, the one you chose first, each under its own small heading; where the data has no meaning for a verse, one short line says so. The Rigveda carries Vallathol\'s Malayalam for every verse. The other three Vedas carry no Malayalam, so on those a Malayalam reading shows the verse itself in Devanagari and one line says the Malayalam meaning is not available. On the other reading pages the text is in every script the data has, the one you chose first and the others under it, then the meanings in both English and Malayalam, the one you chose first, each under its own small heading. At the foot of the screen: Previous, Play and Next; Play reads the page aloud and changes to Stop. Play reads from the top, the verse first and then the meanings in the order they are shown; if the phone\'s speech engine cannot speak that language, the page says so. An entry with a single page, such as a mantra, shows Play alone. Swipe right to left for the next page and left to right for the previous one; with a screen reader running, use two fingers. The page number also offers Next page and Previous page in the screen reader\'s actions menu.</string>
     <string name="help_s9_title">Languages</string>
-    <string name="help_s9_body">App language changes the words of the app itself, and the names of the entries in the lists, English or Malayalam. Reading language changes the text you read: Sanskrit, Malayalam or English, and the one you choose comes first on the page. Language, inside Speech, sets what the phone speaks. Numerals sets how numbers are written. It starts as western digits, and a choice you make is kept.</string>
+    <string name="help_s9_body">App language changes the words of the app itself, and the names of the entries in the lists, English or Malayalam. Reading language changes the text you read: Sanskrit, Malayalam or English, and the one you choose comes first on the page. Language, inside Speech, sets what the phone speaks. Numerals sets how the count and the numbers you save are written: western digits or Malayalam digits. It starts as western digits, and a choice you make is kept. Page numbers, verse numbers, the mala target and the build number stay in western digits.</string>
     <string name="help_s10_title">Settings</string>
     <string name="help_s10_body">Settings holds Animations, Vibrate on each count, Sound on each count, Speak the count, Speech, Mala target, App language, Reading language, Numerals, Keep the screen on, Mala ring, and Backup and restore. Every change applies at once. Every tap in the app plays its own sound, on the media stream, so silent and vibrate modes do not mute it; the counter plays a bead dropping into the bowl, once per count, and every other tap plays a softer click. Animations turns movement on or off: the flame as it flickers, the ring of beads, and the words as they change. The lamp and the ring are always drawn; with it off, or with the phone\'s own Remove animations setting on, nothing moves, and it still counts, sounds and speaks as before.</string>
     <string name="help_s11_title">Saving and the Library</string>
@@ -250,11 +263,11 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="help_s12_title">Backup and restore</string>
     <string name="help_s12_body">Backup and restore, in Settings, writes one file with all your saved japas into the Download folder, inside Japa Deepam. Restore reads that file back and replaces what is saved now. Nothing leaves the phone.</string>
     <string name="help_s13_title">About and updates</string>
-    <string name="help_s13_body">About and updates shows the app name, who made it, the version, then what the app does, then Sources and verification; Check for updates is pinned at the foot of that screen, always in reach without scrolling. Check for updates asks the internet whether there is a newer build; if there is, it downloads it and installs it over the app, keeping every count and every setting. The app uses the internet only to check for updates, and for nothing else. On a phone that blocks installing apps, allow Japa Deepam to install apps, then try again. When a newer build is found, the screen shows what changed in its own scrolling area, with Cancel on the left and Download on the right. Download shows the percentage as it comes, every percent, and the screen reader hears the start, every tenth percent and the end. When it finishes, Install appears in place of Download. When the app opens and a newer version is out, a notice also sits at the top of Home: one line saying a newer version is available, a Download button that opens the newest build, and a Close button that hides the notice until the app is opened again. If there is no newer version, or the phone is not online, nothing appears there.</string>
-    <string name="help_s14_title">Sources and verification</string>
-    <string name="help_s14_body">Sources and verification, opened from About, lists where each text came from and how it was checked.</string>
+    <string name="help_s13_body">About and updates shows the app name, who made it, the version, then what the app does, then Sources and credits; Check for updates is pinned at the foot of that screen, always in reach without scrolling. Check for updates asks the internet whether there is a newer build; if there is, it downloads it and installs it over the app, keeping every count and every setting. The app uses the internet only to check for updates, and for nothing else. On a phone that blocks installing apps, allow Japa Deepam to install apps, then try again. When a newer build is found, the screen shows what changed in its own scrolling area, with Cancel on the left and Download on the right. Download shows the percentage as it comes, every percent, and the screen reader hears the start, every tenth percent and the end. When it finishes, Install appears in place of Download. When the app opens and a newer version is out, a notice also sits at the top of Home: one line saying a newer version is available, a Download button that opens the newest build, and a Close button that hides the notice until the app is opened again. If there is no newer version, or the phone is not online, nothing appears there.</string>
+    <string name="help_s14_title">Sources and credits</string>
+    <string name="help_s14_body">Sources and credits, opened from About, lists where each text came from and how it was checked.</string>
     <string name="help_s15_title">Help and feedback</string>
-    <string name="help_s15_body">This guide is Help and feedback. Under it, Contact and Community hold the phone number, the email address, the Telegram channel, the YouTube channel, the WhatsApp group, Instagram and Facebook. Send feedback opens a message to us with the app\'s details already in it. Test for problems checks the app and writes a report into the Download folder, inside Japa Deepam, which you can attach to that message.</string>
+    <string name="help_s15_body">This guide is Help and feedback. Under it, Contact and Community hold two rows, Phone and Email, and the Telegram channel, the YouTube channel, the WhatsApp group, Instagram and Facebook. Phone offers Call, WhatsApp or a Telegram message; Email opens your mail app with our address already in it. Send feedback opens a message to us with the app\'s details already in it. Test for problems checks the app and writes a report into the Download folder, inside Japa Deepam, which you can attach to that message.</string>
     <string name="help_s16_title">Using a screen reader</string>
     <string name="help_s16_body">Everything works with a screen reader. The bar at the foot, the rows and every button are named. On a reading page, two fingers turn the page: right to left for the next page, left to right for the previous one, and the page number offers the same two moves in the actions menu.</string>
     <string name="feedback_title">Send feedback</string>
@@ -308,7 +321,7 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="numbered_name">%1$d. %2$s</string>
     <string name="gita_verse_of">Verse %1$d of %2$d</string>
     <string name="help_gita_title">Bhagavad Gita</string>
-    <string name="help_gita_body">The Bhagavad Gita is inside Scriptures, after the Vedas: eighteen chapters, 701 verses in all, in order. Open a chapter to read it a verse at a time, with Previous, Play and Next at the foot. Each verse carries the Sanskrit in Devanagari, the transliteration, the Malayalam script, and the meaning in the language the app is in. Nothing in the Gita is counted.</string>
+    <string name="help_gita_body">The Bhagavad Gita is inside Scriptures, after the Vedas: eighteen chapters, 701 verses in all, in order. Open a chapter to read it a verse at a time, with Previous, Play and Next at the foot. A verse is laid out like every other reading page: the verse in the script of your reading language first, then the other scripts the data has, then the meaning in both English and Malayalam with the one you chose first, each under its own small heading. Nothing in the Gita is counted.</string>
     <string name="anukramani_line">Rishi %1$s, chandas %2$s, devata %3$s</string>
     <string name="vedas_loading">Opening the Vedas</string>
     <string name="vedas_empty">This text could not be opened.</string>

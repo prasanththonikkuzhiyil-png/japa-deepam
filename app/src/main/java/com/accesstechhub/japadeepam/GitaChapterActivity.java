@@ -13,8 +13,9 @@ import java.util.List;
 
 /**
  * Reads one chapter of the Bhagavad Gita a verse at a time, in the shape the Veda pages use: the
- * chapter name at the top, the verse number under it, then the verse itself in Devanagari, in
- * transliteration and in the Malayalam script, then the meaning in the interface language.
+ * chapter name at the top, the verse number under it, then the verse in the reading language's
+ * script first and the other scripts under it, then the meaning in both languages with the chosen
+ * one first. The Gita used to be the one reader that followed the interface language instead.
  *
  * One verse is one page, so a screen reader hears the verse number before the verse. The page is
  * turned by Previous and Next in the bar at the foot, by a horizontal swipe, or by the two page
@@ -27,6 +28,8 @@ public class GitaChapterActivity extends SettingsActivity {
     private int chapterNumber = 1;
     private GitaStore store;
     private boolean loading;
+    /** The chapter has been asked for once: an empty file is shown as empty, not reloaded for ever. */
+    private boolean loaded;
     private List<GitaStore.Verse> verses = new ArrayList<>();
     private String chapterName = "";
     private int index;
@@ -52,7 +55,7 @@ public class GitaChapterActivity extends SettingsActivity {
             stopSpeech();
             index++;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -61,7 +64,7 @@ public class GitaChapterActivity extends SettingsActivity {
             stopSpeech();
             index--;
             render();
-            column.post(() -> column.requestFocus());
+            column.post(this::announcePage);
         }
     }
 
@@ -88,23 +91,22 @@ public class GitaChapterActivity extends SettingsActivity {
         return sb.toString();
     }
 
-    /** The meaning in the interface language, which is the language the screen around it speaks. */
+    /** The meaning in the reading language, the same rule every other reading page follows. */
     private String meaning(GitaStore.Verse verse) {
-        return "ml".equals(prefs.lang()) && !verse.meaningMl.trim().isEmpty()
-                ? verse.meaningMl : verse.meaningEn;
+        return Reading.meaningOf(prefs.readingLang(), verse.meaningEn, verse.meaningMl);
     }
 
     @Override
     void render() {
         column.removeAllViews();
-        addTopBack(getString(R.string.back_short));
 
         if (store == null) store = new GitaStore(this);
         if (chapterNumber <= 0) {
             chapterNumber = getIntent().getIntExtra(EXTRA_CHAPTER, 1);
         }
-        if (verses.isEmpty() && !loading) {
+        if (verses.isEmpty() && !loading && !loaded) {
             loading = true;
+            loaded = true;
             final int which = chapterNumber;
             // the chapter file is read off the drawing thread, so the screen is never held up
             new Thread(() -> {
@@ -153,15 +155,24 @@ public class GitaChapterActivity extends SettingsActivity {
         Paging.actions(counter, getString(R.string.sandhya_next),
                 getString(R.string.sandhya_previous), this::nextPage, this::previousPage);
 
-        // the verse in the three scripts the data has, in the same order on every page
-        for (String script : new String[]{verse.dev, verse.latin, verse.malayalam}) {
-            if (script != null && !script.trim().isEmpty()) column.addView(body(script));
+        // the verse in the reading language's script first, then the others, as on every other page
+        final String lang = prefs.readingLang();
+        for (String script : Reading.scripts(lang, verse.dev, verse.malayalam, verse.latin)) {
+            column.addView(body(script));
         }
-        String meaning = meaning(verse);
-        if (!meaning.trim().isEmpty()) column.addView(body(meaning));
+        final String englishMissing = getString(R.string.meaning_missing, getString(R.string.english));
+        final String malayalamMissing = getString(R.string.meaning_missing, getString(R.string.malayalam));
+        if ("ml".equals(lang)) {
+            headed(getString(R.string.meaning_ml_heading), verse.meaningMl, malayalamMissing);
+            headed(getString(R.string.meaning_en_heading), verse.meaningEn, englishMissing);
+        } else {
+            headed(getString(R.string.meaning_en_heading), verse.meaningEn, englishMissing);
+            headed(getString(R.string.meaning_ml_heading), verse.meaningMl, malayalamMissing);
+        }
 
         if (speechProblem) column.addView(caption(Tts.problemText(this, voice)));
 
+        pageForAnnounce(title, counter);
         bar(index > 0, index < verses.size() - 1, true);
         applyAnimations();
     }
@@ -255,6 +266,28 @@ public class GitaChapterActivity extends SettingsActivity {
             voice = null;
         }
         super.onDestroy();
+    }
+
+    /** One meaning under its own small heading, or one short line when the data has none. */
+    private void headed(String heading, String text, String missing) {
+        TextView h = new TextView(this);
+        h.setText(heading);
+        h.setTextColor(palette.muted);
+        h.setTextSize(Ui.textSp(h.getContext(), 1.1429f));
+        h.setTypeface(null, Typeface.BOLD);
+        h.setAccessibilityHeading(true);
+        h.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 2));
+        column.addView(h);
+        if (text != null && !text.trim().isEmpty()) {
+            column.addView(body(text));
+            return;
+        }
+        TextView none = new TextView(this);
+        none.setText(missing);
+        none.setTextColor(palette.muted);
+        none.setTextSize(Ui.textSp(none.getContext(), 1.1429f));
+        none.setLineSpacing(Ui.dp(this, 3), 1f);
+        column.addView(none);
     }
 
     private TextView body(String text) {

@@ -184,11 +184,16 @@ public class FeedbackActivity extends Activity {
     }
 
     private void say(int res) {
-        if (status != null) status.setText(res);
+        if (status == null) return;
+        status.setText(res);
+        // the status line is the answer to the button, so it is said out loud as well as drawn
+        status.announceForAccessibility(getString(res));
     }
 
     private void say(String text) {
-        if (status != null) status.setText(text);
+        if (status == null) return;
+        status.setText(text);
+        status.announceForAccessibility(text);
     }
 
     /** The app and phone details that go into every message and every report. */
@@ -229,11 +234,21 @@ public class FeedbackActivity extends Activity {
         }
     }
 
-    /** Runs the checks, then writes one report file into Download, inside Japa Deepam. */
+    /**
+     * Runs the checks off the drawing thread, then writes one report file into Download, inside
+     * Japa Deepam. The three data files are 1.5 MB between them and the string already promises
+     * "a few seconds": doing that on the UI thread froze the screen before the status line was even
+     * drawn. The speech engine stays on the UI thread, which is where it must be built.
+     */
     private void test() {
         if (testing) return;
         testing = true;
         say(R.string.report_testing);
+        new Thread(this::runChecks, "problem-report").start();
+    }
+
+    /** The data checks, on a background thread; the engine check and the report come back to the UI. */
+    private void runChecks() {
         final StringBuilder report = new StringBuilder();
         report.append(getString(R.string.rep_title)).append('\n');
         report.append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date())).append("\n\n");
@@ -248,33 +263,37 @@ public class FeedbackActivity extends Activity {
             for (ParayanamStore.Entry e : store.entries) pages += e.pages.size();
             return getString(R.string.rep_entries_pages, store.entries.size(), pages);
         });
-        check(report, "speech engines", () -> {
-            android.speech.tts.TextToSpeech check = new android.speech.tts.TextToSpeech(this, status -> { });
-            int count = 0;
-            try {
-                count = check.getEngines().size();
-            } catch (Throwable ignored) { }
-            check.shutdown();
-            return getString(R.string.rep_engines, count);
-        });
         check(report, "free space", () -> {
             long free = getCacheDir().getFreeSpace();
             return getString(R.string.rep_cache, (int) (free / (1024 * 1024)));
         });
 
-        report.append('\n').append(getString(R.string.rep_log)).append('\n')
-                .append(ProblemLog.isEmpty() ? getString(R.string.rep_empty) : ProblemLog.text());
-
-        String path = save(report.toString());
-        if (path == null) {
-            say(R.string.report_failed);
-            ProblemLog.add("problem report could not be saved");
-        } else {
-            say(getString(R.string.report_saved, path));
-            ProblemLog.add("problem report saved: " + path);
-        }
-        showLog();
-        testing = false;
+        // the engine is built on the UI thread, where a TextToSpeech belongs
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            check(report, "speech engines", () -> {
+                android.speech.tts.TextToSpeech engine =
+                        new android.speech.tts.TextToSpeech(this, status -> { });
+                int count = 0;
+                try {
+                    count = engine.getEngines().size();
+                } catch (Throwable ignored) { }
+                engine.shutdown();
+                return getString(R.string.rep_engines, count);
+            });
+            report.append('\n').append(getString(R.string.rep_log)).append('\n')
+                    .append(ProblemLog.isEmpty() ? getString(R.string.rep_empty) : ProblemLog.text());
+            String path = save(report.toString());
+            if (path == null) {
+                say(R.string.report_failed);
+                ProblemLog.add("problem report could not be saved");
+            } else {
+                say(getString(R.string.report_saved, path));
+                ProblemLog.add("problem report saved: " + path);
+            }
+            showLog();
+            testing = false;
+        });
     }
 
     private interface Step {
