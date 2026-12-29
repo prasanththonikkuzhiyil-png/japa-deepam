@@ -550,18 +550,6 @@ public final class Prefs {
     }
 
     /** Adds one mantra the user typed and returns its id. */
-    public String addCustomMantra(String text) {
-        JSONArray list = customMantras();
-        String id = "own-" + System.currentTimeMillis();
-        try {
-            JSONObject o = new JSONObject();
-            o.put("id", id);
-            o.put("text", text);
-            list.put(o);
-        } catch (Exception ignored) { }
-        saveCustomMantras(list);
-        return id;
-    }
 
     public void renameCustomMantra(String id, String text) {
         JSONArray list = customMantras();

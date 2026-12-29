@@ -488,3 +488,25 @@ Recorded from the user's instructions relayed through main. Newest first where i
   sha256 e2199a26bb5a606f8aff19d986f5cede168b0a17f4642d879b6a7aca0560e6a6,
   signer 3274fc81...337d. assets/sandhya.json in the APK
   b2f748fea0d438938d4d4f0061ca04a6f6b69f98d089cd2a0c4ffc7008ac2437.
+
+## Build 74 (add your own mantra taken out, 29 Dec 2026)
+- Removed the "Add your own mantra" row at the foot of the Mantras folder list, the add dialog it
+  opened (addDialog, inside MainActivity; the add screen was a dialog, not an activity, so no file
+  was deleted), and Prefs.addCustomMantra, which only that dialog used.
+- Removed the string mantra_add in both languages, the sentence in About ("or add your own"), and the
+  sentence in Help s5 ("At the end of the Mantras list you can add your own mantra; press and hold
+  one you added to rename or delete it"), leaving "Press and hold a mantra to hear it."
+- Kept, on purpose: the "Your own mantras" folder, which appears only when at least one exists, and
+  the rename/delete long-press inside it. A mantra added before this build is stored in the app's
+  preferences, is untouched, still listed there, still countable and readable. Nothing is dropped
+  and nothing is orphaned. If it should go entirely, the folder and rename/delete are a second cut.
+- No data changed: categories and counts as they were (Shiva 5, Vishnu 11, Devi 12, Ganapati 5,
+  Murugan 4, Hanuman 4, Surya 5, Shanti 6, Kerala devotional 3, Mantras 55), Nitya Namam 40 entries,
+  Recitations 7, Vedas 20176.
+- Checked in the APK: no "Add your own mantra" in either language, no addDialog or addCustomMantra in
+  classes.dex, no string/mantra_add resource. Only AndroidManifest, classes.dex and resources.arsc
+  differ from build 73.
+- build.sh N=74, app/build.gradle 74/74.
+- APK 6,747,695 bytes, md5 1f6ac32dc18dea2b2b1e39f96cc914f6,
+  sha256 1925c4bc6975f1a2891dc2a3eccb3e744da462f74de8ec8b069a763a17b7bdb2,
+  signer 3274fc81...337d.

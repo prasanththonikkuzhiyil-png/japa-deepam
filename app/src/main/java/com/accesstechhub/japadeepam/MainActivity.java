@@ -582,7 +582,6 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
                     R.plurals.folder_mantras_count, v -> enterFolder(FOLDER_OWN));
         }
 
-        entryRow(getString(R.string.mantra_add), null, v -> addDialog());
     }
 
     /** The third list: the long recitations, one row each, opened on their own reading screen. */
@@ -1348,24 +1347,6 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         input.setBackground(Ui.buttonBackground(this, palette));
         input.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
         return input;
-    }
-
-    private void addDialog() {
-        final EditText input = mantraField("", getString(R.string.mantra_add_hint));
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.mantra_add)
-                .setView(input)
-                .setPositiveButton(R.string.yes, (d, w) -> {
-                    String text = input.getText().toString().trim();
-                    if (text.isEmpty()) return;
-                    String id = prefs.addCustomMantra(text);
-                    prefs.setMantraId(id, text);
-                    prefs.setJapaStarted(false);
-                    rebuildList();
-                    showCounter();
-                })
-                .setNegativeButton(R.string.no, null)
-                .show();
     }
 
     private void renameDialog(final MantraStore.Mantra m, String current) {
