@@ -275,3 +275,11 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - Harivarasanam refrain NOT changed: Malayalam only, on all 8 pages, absent from the Latin.
   Reported to main with three options.
 - Drive 1gvnoEozD4iahEa0mstKnLDwEI2lfNifk, md5 d6050818..., build 62 trashed.
+
+## Build 64 (Harivarasanam refrain in the transliteration, 29 Dec 2026)
+- parayanam.json harivarasanam: every page's latin field now starts with
+  "Sharanam Ayyappa Swami Sharanam Ayyappa Sharanam Ayyappa Swami Sharanam Ayyappa\n\n"
+  above the verse, matching the Malayalam layout. Meanings untouched, verses unchanged.
+  Verified inside the built APK: 8 of 8 pages.
+- Meanings for the 211 recitation pages that lack one are NOT in this build (text not received).
+- Drive 1HQ4pJPM1260MEt5OLQg63JDrBPYUD8SW, md5 ea4da1f3..., build 63 trashed.
