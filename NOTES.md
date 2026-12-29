@@ -534,3 +534,26 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,743,599 bytes, md5 b2a18879679a21fdc52bc622deab30c7,
   sha256 c32ccaf6106065f855a1c9196ab57a473930119aec44e4f8f78a85f7343b85fd,
   signer 3274fc81...337d.
+
+## Build 76 (the update notice on Home, 29 Dec 2026)
+- assets/sandhya.json replaced with the sender's file, sha256
+  f0613120f768aa9fbc17c4cdd3bcabc185f98036d97f94aa3bfaba7d55fc5830, 179,641 bytes, 38 entries, five
+  evening sub-headings. Only subrahmanya_dusk_nama differs from build 75: चन्दनलेपिताङ्गं in the
+  Devanagari and the transliteration, the printed चन्दनलिप्ताङ्गं recorded in variants, and the
+  Malayalam now carrying the prayer (99 -> 209 characters).
+- Update notice on Home: a row at the top of the Home column, hidden until the background check finds
+  a newer build. Update.check runs once a session off the main thread, started at the end of load()
+  so the first frame and the counter never wait for it. Nothing is shown when the check fails, when
+  there is no network, when the release has no APK, or when the running build is the same or newer.
+- The row: one line (update_notice), a Download button (update_download label,
+  update_notice_download_desc as its name) that opens the newest build's APK, and a Close button
+  (update_notice_close / update_notice_close_desc) that hides it. The row itself is not an
+  accessibility node; it is announced once when it appears and its line and buttons are each named.
+  updateNoticeClosed is static, so a rotation inside the session does not bring it back.
+- Help s13 gained one paragraph in both languages saying the notice appears at the top of Home, what
+  Download does and that Close hides it until the app is opened again.
+- build.sh N=76, app/build.gradle 76/76.
+- APK 6,747,695 bytes, md5 cdcb594096043dd63c21eeb7bb9000f2,
+  sha256 e33a4e6b230c8c6e3bbd5fd488c2e489d2e3fbcf6ac1976a8d5f80efca1c4bee,
+  signer 3274fc81...337d. assets/sandhya.json in the APK f0613120...
+- The live release is build-75 today, so on this build the check finds 75 <= 76 and shows nothing.

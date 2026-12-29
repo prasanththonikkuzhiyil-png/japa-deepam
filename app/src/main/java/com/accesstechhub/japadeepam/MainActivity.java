@@ -71,6 +71,12 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private final java.util.List<TextView> navTexts = new java.util.ArrayList<>();
     private final java.util.List<String> navLabels = new java.util.ArrayList<>();
     private View homeRoot;
+    /** The update notice: one check a session, and once closed it stays closed until the app is opened again. */
+    private static boolean updateNoticeChecked;
+    private static boolean updateNoticeClosed;
+    private static Update.Found updateNoticeFound;
+    private View updateNotice;
+    private String updateNoticeUrl = "";
     private View moreRoot;
     private TextView homeLine;
     private TextView homeMeaning;
@@ -196,7 +202,102 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             JapaApp.writeCrash(this, Thread.currentThread(), error);
             showLoadProblem();
         }
+        startUpdateCheck();
         handleIntent(getIntent());
+    }
+
+    /**
+     * Asks once a session, off the main thread, whether a newer build is out. Nothing on the screen
+     * waits for the answer: the counter and Home work as they always do, and a failed check, a
+     * missing network or an app that is up to date simply leaves the notice off.
+     */
+    private void startUpdateCheck() {
+        if (updateNoticeClosed || updateNotice == null) return;
+        if (updateNoticeChecked) {
+            if (updateNoticeFound != null) showUpdateNotice(updateNoticeFound);
+            return;
+        }
+        updateNoticeChecked = true;
+        Update.check(this, found -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (found == null || found.failed) return;                    // no network: nothing at all
+            if (found.url.isEmpty() || found.build <= Update.installedBuild(this)) return;
+            updateNoticeFound = found;
+            showUpdateNotice(found);
+        });
+    }
+
+    /** Shows the row at the top of Home, and says once that it is there. */
+    private void showUpdateNotice(Update.Found found) {
+        if (updateNotice == null || updateNoticeClosed) return;
+        updateNoticeUrl = found.url;
+        updateNotice.setVisibility(View.VISIBLE);
+        updateNotice.announceForAccessibility(getString(R.string.update_notice));
+    }
+
+    /** Close: gone until the app is next opened, and never back during this session. */
+    private void hideUpdateNotice() {
+        updateNoticeClosed = true;
+        if (updateNotice != null) updateNotice.setVisibility(View.GONE);
+    }
+
+    /** The Download button: opens the newest build's APK, the same file Check for updates fetches. */
+    private void openNewestBuild() {
+        if (updateNoticeUrl.isEmpty()) return;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(updateNoticeUrl)));
+        } catch (Throwable ignored) {
+            // no browser and no download manager: the notice stays and About still offers the update
+        }
+    }
+
+    /**
+     * The row at the top of Home that says a newer build is out: the line, a Download button that
+     * opens the newest build, and a Close button that hides the row until the app is opened again.
+     * The row itself is not a screen reader node; it is announced once when it appears, and the line
+     * and each button are focusable and named on their own.
+     */
+    private View buildUpdateNotice() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setBackground(Ui.buttonBackground(this, palette));
+        row.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
+        row.setVisibility(View.GONE);
+        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+
+        TextView line = new TextView(this);
+        line.setText(R.string.update_notice);
+        line.setTextColor(palette.text);
+        line.setTextSize(Ui.textSp(line.getContext(), 1.2143f));
+        line.setLineSpacing(Ui.dp(this, 3), 1f);
+        row.addView(line, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams buttonsParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        buttonsParams.topMargin = Ui.dp(this, 8);
+
+        Button download = Ui.button(this, palette, getString(R.string.update_download), 0, false);
+        download.setContentDescription(getString(R.string.update_notice_download_desc));
+        download.setOnClickListener(v -> openNewestBuild());
+        Clicks.sound(download);
+
+        Button close = Ui.button(this, palette, getString(R.string.update_notice_close), 0, false);
+        close.setContentDescription(getString(R.string.update_notice_close_desc));
+        close.setOnClickListener(v -> hideUpdateNotice());
+        Clicks.sound(close);
+
+        LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f);
+        LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        closeParams.leftMargin = Ui.dp(this, 8);
+        buttons.addView(download, downloadParams);
+        buttons.addView(close, closeParams);
+        row.addView(buttons, buttonsParams);
+        return row;
     }
 
     /** The list, built where a failure is reported instead of closing the app. */
@@ -1114,6 +1215,10 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 12));
+
+        updateNotice = buildUpdateNotice();
+        column.addView(updateNotice, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         homeLine = new TextView(this);
         homeLine.setTextColor(palette.text);

@@ -853,8 +853,8 @@
       "who": "Kerala households, especially Tamil-influenced homes",
       "when": "At dusk, after Saraswati",
       "form": "A Sanskrit dhyana verse, then a Malayalam verse",
-      "malayalam": "ഷഡാനനം ചന്ദനലിപ്താംഗം മഹോരസം ദിവ്യമയൂരവാഹനം । രുദ്രസ്യ സൂനും സുരലോകനാഥം ബ്രഹ്മണ്യദേവം ശരണം പ്രപദ്യേ",
-      "transliteration": "Shadananam Chandanalpitangam Mahorasam Divyamayuravahanam, Rudrasya Sunum Suralokanatham Brahmanyadevam Sharanam Prapadye",
+      "malayalam": "ഷഡാനനം ചന്ദനലേപിതാംഗം മഹോരസം ദിവ്യമയൂരവാഹനം । രുദ്രസ്യ സൂനും സുരലോകനാഥം ബ്രഹ്മണ്യദേവം ശരണം പ്രപദ്യേ ॥ / അന്തകാന്തക നന്ദന നിൻ പാദം ചിന്ത ചെയ്തു മരുവീടുമെന്നുടെ അന്ധകാരങ്ങൾ നീക്കി രക്ഷിക്കണം താരകാരേ പഴനിവേലായുധാ",
+      "transliteration": "Shadananam Chandanalepitangam Mahorasam Divya Mayura Vahanam, Rudrasya Sunum Sura Lokanatham Brahmanya Devam Sharanam Prapadye",
       "meaning_en": "I take refuge in Subrahmanya: six faces, sandal on his body, great strength, riding a divine peacock, Rudra's son, lord of the gods. O son of the death-destroyer, remove my darkness, Velayudha of Pazhani.",
       "meaning_ml": "ആറു മുഖവും ചന്ദനം പൂശിയ ശരീരവും ദിവ്യമയിലിൽ സഞ്ചരിക്കുന്നവനും രുദ്രന്റെ മകനും ദേവന്മാരുടെ നാഥനുമായ സുബ്രഹ്മണ്യനെ ഞാൻ ശരണം പ്രാപിക്കുന്നു. മൃത്യുവിനെ ജയിച്ചവന്റെ മകനേ, എന്റെ ഇരുട്ട് നീക്കി രക്ഷിക്കണേ, പഴനിവേലായുധാ.",
       "repetition": "Once each",
@@ -864,7 +864,8 @@
       "title_ml": "സുബ്രഹ്മണ്യ വന്ദനം",
       "deity_key": "murugan",
       "evening_subgroup": "g5",
-      "devanagari": "षडाननं चन्दनलिप्ताङ्गं महोरसं दिव्यमयूरवाहनम् । रुद्रस्य सूनुं सुरलोकनाथं ब्रह्मण्यदेवं शरणं प्रपद्ये ॥"
+      "devanagari": "षडाननं चन्दनलेपिताङ्गं महोरसं दिव्यमयूरवाहनम् । रुद्रस्य सूनुं सुरलोकनाथं ब्रह्मण्यदेवं शरणं प्रपद्ये ॥",
+      "variants": "Printed चन्दनलिप्ताङ्गं in some books for चन्दनलेपिताङ्गं. The second verse is a Malayalam prayer, so it has no Devanagari; it is printed with the Sanskrit verse in the Kerala household order."
     },
     {
       "id": "sastha_dusk_nama",

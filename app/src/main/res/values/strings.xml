@@ -206,6 +206,10 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="update_checking">Checking for updates</string>
     <string name="update_build">Build %1$d.</string>
     <string name="update_download">Download</string>
+    <string name="update_notice">A newer version of Japa Deepam is available.</string>
+    <string name="update_notice_download_desc">Download the new version of Japa Deepam</string>
+    <string name="update_notice_close">Close</string>
+    <string name="update_notice_close_desc">Close the notice</string>
     <string name="update_install">Install</string>
     <string name="update_download_complete">Download complete</string>
     <string name="update_installing">Installing update</string>
@@ -246,7 +250,7 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="help_s12_title">Backup and restore</string>
     <string name="help_s12_body">Backup and restore, in Settings, writes one file with all your saved japas into the Download folder, inside Japa Deepam. Restore reads that file back and replaces what is saved now. Nothing leaves the phone.</string>
     <string name="help_s13_title">About and updates</string>
-    <string name="help_s13_body">About and updates shows the app name, who made it, the version, then what the app does, then Sources and verification; Check for updates is pinned at the foot of that screen, always in reach without scrolling. Check for updates asks the internet whether there is a newer build; if there is, it downloads it and installs it over the app, keeping every count and every setting. The app uses the internet only to check for updates, and for nothing else. On a phone that blocks installing apps, allow Japa Deepam to install apps, then try again. When a newer build is found, the screen shows what changed in its own scrolling area, with Cancel on the left and Download on the right. Download shows the percentage as it comes, every percent, and the screen reader hears the start, every tenth percent and the end. When it finishes, Install appears in place of Download.</string>
+    <string name="help_s13_body">About and updates shows the app name, who made it, the version, then what the app does, then Sources and verification; Check for updates is pinned at the foot of that screen, always in reach without scrolling. Check for updates asks the internet whether there is a newer build; if there is, it downloads it and installs it over the app, keeping every count and every setting. The app uses the internet only to check for updates, and for nothing else. On a phone that blocks installing apps, allow Japa Deepam to install apps, then try again. When a newer build is found, the screen shows what changed in its own scrolling area, with Cancel on the left and Download on the right. Download shows the percentage as it comes, every percent, and the screen reader hears the start, every tenth percent and the end. When it finishes, Install appears in place of Download. When the app opens and a newer version is out, a notice also sits at the top of Home: one line saying a newer version is available, a Download button that opens the newest build, and a Close button that hides the notice until the app is opened again. If there is no newer version, or the phone is not online, nothing appears there.</string>
     <string name="help_s14_title">Sources and verification</string>
     <string name="help_s14_body">Sources and verification, opened from About, lists where each text came from and how it was checked.</string>
     <string name="help_s15_title">Help and feedback</string>
