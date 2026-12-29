@@ -129,6 +129,11 @@ public class SourcesActivity extends SettingsActivity {
                         line.append("\n").append(getString(R.string.sources_pages, e.pagesDeclared));
                     }
                     out.add(new Item(Item.BODY, line.toString()));
+                    // the Ashtapadi's meanings carry a permission to seek: the credit is printed
+                    // under the entry, in the words the researcher set, edition details and all
+                    if ("ashtapadi".equals(e.id)) {
+                        out.add(new Item(Item.BODY, getString(R.string.sources_ashtapadi_credit)));
+                    }
                 }
             }
         } catch (Throwable ignored) {

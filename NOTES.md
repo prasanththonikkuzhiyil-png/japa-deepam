@@ -871,3 +871,35 @@ gaps, and the B additions except where an A item covered them.
 - APK 7,007,201 bytes, md5 98c4127bcc643a3ad87ccc0c6d9743b2,
   sha256 4c692de77f81a4ced7f315116ce4c580df5c563199721d501c094d7f7aa29de0,
   signer 3274fc81...337d.
+
+## Build 84 (the Ashtapadi meanings, 29 Dec 2026)
+
+- Two data files arrived from the content agent, both checked against the sha256 main stated and
+  against their own SHA256SUMS: ashtapadi_meanings-e6260a88.json (50fdd4e9..., 24 pages) and
+  parayanam.with_meanings-e5d92e85.json (4bb27a47..., 332 pages). A third,
+  parayanam.with_meanings_short_en-f8cce126.json (a63640b6...), was also checked and not used: it
+  differs from the full file only in the Ashtapadi's English, which it carries short (318 chars
+  average against the full file's 1,189). Both full files use the app's schema
+  (ml, latin, dev, meaning_en, meaning_ml), the same 7 entry ids in the same order.
+- The full file also rewrote the English meaning of 13 Jnanappana pages, which was not part of this
+  build and was not approved. Those 13 were reverted to build 83's text byte for byte before the
+  merge; the restored block hashes to
+  sha256 c2ee874d2124423369553792501a4a7c979bcd5520a55d8e1475bcd60a19803a, the same value it has in
+  build 83's shipped parayanam.json. Reverting the Jnanappana rewrite is a build of its own if it is
+  wanted; it is not in this one.
+- Deltas against build 83's shipped parayanam.json, field by field over all 332 pages: ashtapadi
+  meaning_ml added on 24 pages, ashtapadi meaning_en changed on 24 pages. Nothing else differs -
+  same entry ids, same order, same page counts, same top-level and entry-level fields.
+- The Ashtapadi English is the corrected text the content agent supplied, and it is visibly
+  different from what build 83 showed, so the release notes say so plainly.
+- Sources and credits prints the Ashtapadi credit under its entry, in the words the source sets
+  (sources_ashtapadi_credit, the same bibliographic text in both languages, edition details and
+  all). Help's Sources and credits section now says that where a source sets the words of its own
+  credit, the credit is printed under that entry as given - both languages.
+- Data read back out of the APK: 332 pages, ashtapadi 24 pages with both meanings, no Ashtapadi
+  page left without a meaning (the 209 pages without one are Vishnu Sahasranama 109 and
+  Narayaneeyam 100, unchanged from build 83); Mantras 55, Nitya Namam 35 listed, Recitations 7,
+  Vedas 20,241, Gita 18 chapters / 701 verses; the duplicate check is clean.
+- build.sh N=84, app/build.gradle 84/84.
+- APK 6,994,913 bytes, md5 e1c825a68bf4d03f00b856c42106202d,
+  sha256 49b57afc0aa942def2cf9d31fb7bece3ed4a6cd94679070376483106e05b8dac, signer 3274fc81...337d.

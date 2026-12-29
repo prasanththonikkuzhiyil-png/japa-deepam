@@ -193,6 +193,8 @@ Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. S
     <string name="sources_note_gita">The Bhagavad Gita: its recension, what each verse carries, then the eighteen chapters.</string>
     <string name="sources_english_plain">English: %1$d verses, Griffith\'s translation of the same verse.</string>
     <string name="sources_english_mixed">English: %1$d verses, Griffith\'s translation of the same verse; %2$d taken from a near-identical verse, named on the page.</string>
+    <string name="sources_ashtapadi_title">Ashtapadi</string>
+    <string name="sources_ashtapadi_credit">Malayalam meaning from the "ലീല" commentary - ഗീതഗോവിന്ദം, "ലീല" ഭാഷാവ്യാഖ്യാനം, ടി. പി. പരമേശ്വരൻ നമ്പീശൻ, തൃത്താല; published by പുലിക്കോട്ടിൽ ഉട്ടൂപ്പ്, കുന്നംകുളം, 1950; English after Edwin Arnold, The Indian Song of Songs, Trübner &amp; Co., London, 1875 (public domain).</string>
     <string name="sources_recension">Recension</string>
     <string name="sources_pages">%1$d pages in the data</string>
     <string name="sources_verses">%1$d verses</string>
@@ -280,7 +282,7 @@ Settings holds Animations, Vibrate on each count, Sound on each count, Speak the
     <string name="hs9_title">Updates</string>
     <string name="hs9_body">About and updates shows the app name, who made it, the version, then what the app does, then Sources and credits; Check for updates is pinned at the foot of that screen, always in reach without scrolling. Check for updates asks the internet whether there is a newer build; if there is, it downloads it and installs it over the app, keeping every count and every setting. The app uses the internet only to check for updates, and for nothing else. On a phone that blocks installing apps, allow Japa Deepam to install apps, then try again. When a newer build is found, the screen shows what changed in its own scrolling area, with Cancel on the left and Download on the right. Download shows the percentage as it comes, every percent, and the screen reader hears the start, every tenth percent and the end. When it finishes, Install appears in place of Download. When the app opens and a newer version is out, a notice also sits at the top of Home: one line saying a newer version is available, a Download button that opens the newest build, and a Close button that hides the notice until the app is opened again. If there is no newer version, or the phone is not online, nothing appears there.</string>
     <string name="hs10_title">Sources and credits</string>
-    <string name="hs10_body">Sources and credits, opened from About, lists where each text came from and how it was checked.</string>
+    <string name="hs10_body">Sources and credits, opened from About, lists where each text came from and how it was checked. Where a source sets the words of its own credit, the credit is printed under that entry as it was given.</string>
     <string name="hs11_title">Help and feedback</string>
     <string name="hs11_body">This guide is Help and feedback. Under it, Contact and Community hold two rows, Phone and Email, and the Telegram channel, the YouTube channel, the WhatsApp group, Instagram and Facebook. Phone offers Call, WhatsApp or a Telegram message; Email opens your mail app with our address already in it. Send feedback opens a message to us with the app\'s details already in it. Test for problems checks the app and writes a report into the Download folder, inside Japa Deepam, which you can attach to that message.</string>
     <string name="feedback_title">Send feedback</string>
