@@ -1,1 +1,76 @@
-{"vedas":[{"id":"rigveda","folder":"rigveda","name_en":"Rigveda","name_ml":"ഋഗ്വേദം","mandalas":10,"suktas":1028,"verses":10552}]}
+{
+ "vedas": [
+  {
+   "id": "rigveda",
+   "folder": "rigveda",
+   "name_en": "Rigveda",
+   "name_ml": "ഋഗ്വേദം",
+   "mandalas": 10,
+   "suktas": 1028,
+   "verses": 10552,
+   "structure": "mandala>sukta",
+   "unit_en": "Mandala",
+   "unit_ml": "മണ്ഡലം",
+   "unit_plural_en": "mandalas",
+   "unit_plural_ml": "മണ്ഡലങ്ങൾ",
+   "subunit_en": "Sukta",
+   "subunit_ml": "സൂക്തം",
+   "subunit_plural_en": "suktas",
+   "subunit_plural_ml": "സൂക്തങ്ങൾ"
+  },
+  {
+   "id": "yajurveda",
+   "folder": "yajurveda",
+   "name_en": "Shukla Yajurveda",
+   "name_ml": "യജുർവേദം",
+   "mandalas": 40,
+   "suktas": 40,
+   "verses": 1975,
+   "structure": "adhyaya",
+   "unit_en": "Adhyaya",
+   "unit_ml": "അധ്യായം",
+   "unit_plural_en": "adhyayas",
+   "unit_plural_ml": "അധ്യായങ്ങൾ",
+   "subunit_en": "",
+   "subunit_ml": "",
+   "subunit_plural_en": "",
+   "subunit_plural_ml": ""
+  },
+  {
+   "id": "samaveda",
+   "folder": "samaveda",
+   "name_en": "Samaveda",
+   "name_ml": "സാമവേദം",
+   "mandalas": 4,
+   "suktas": 458,
+   "verses": 1810,
+   "structure": "kanda>dashati",
+   "unit_en": "Kanda",
+   "unit_ml": "കാണ്ഡം",
+   "unit_plural_en": "kandas",
+   "unit_plural_ml": "കാണ്ഡങ്ങൾ",
+   "subunit_en": "Dashati",
+   "subunit_ml": "ദശതി",
+   "subunit_plural_en": "dashatis",
+   "subunit_plural_ml": "ദശതികൾ"
+  },
+  {
+   "id": "atharvaveda",
+   "folder": "atharvaveda",
+   "name_en": "Atharvaveda",
+   "name_ml": "അഥർവവേദം",
+   "mandalas": 20,
+   "suktas": 731,
+   "verses": 5839,
+   "structure": "kanda>sukta",
+   "unit_en": "Kanda",
+   "unit_ml": "കാണ്ഡം",
+   "unit_plural_en": "kandas",
+   "unit_plural_ml": "കാണ്ഡങ്ങൾ",
+   "subunit_en": "Sukta",
+   "subunit_ml": "സൂക്തം",
+   "subunit_plural_en": "suktas",
+   "subunit_plural_ml": "സൂക്തങ്ങൾ"
+  }
+ ]
+}

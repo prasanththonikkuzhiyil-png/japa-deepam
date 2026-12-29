@@ -24,6 +24,13 @@ public class VedasStore {
     public static class Veda {
         public final String id, folder, nameEn, nameMl;
         public final int mandalas, suktas, verses;
+        /**
+         * What this text calls its own levels, in both languages: the Rigveda mandala then sukta,
+         * the Yajurveda adhyaya, the Samaveda kanda then dashati, the Atharvaveda kanda then
+         * sukta. A Veda with no subunit is read at one level, straight from its own list.
+         */
+        public final String structure, unitEn, unitMl, unitPlEn, unitPlMl,
+                subEn, subMl, subPlEn, subPlMl;
 
         Veda(JSONObject o) {
             id = o.optString("id", "");
@@ -33,11 +40,46 @@ public class VedasStore {
             mandalas = o.optInt("mandalas", 0);
             suktas = o.optInt("suktas", 0);
             verses = o.optInt("verses", 0);
+            structure = o.optString("structure", "");
+            unitEn = o.optString("unit_en", "");
+            unitMl = o.optString("unit_ml", "");
+            unitPlEn = o.optString("unit_plural_en", unitEn);
+            unitPlMl = o.optString("unit_plural_ml", unitMl);
+            subEn = o.optString("subunit_en", "");
+            subMl = o.optString("subunit_ml", "");
+            subPlEn = o.optString("subunit_plural_en", subEn);
+            subPlMl = o.optString("subunit_plural_ml", subMl);
         }
 
         /** The name follows the app language. */
         public String name(String appLang) {
-            return "ml".equals(appLang) && !nameMl.isEmpty() ? nameMl : nameEn;
+            return pick(appLang, nameMl, nameEn);
+        }
+
+        /** One word of a text's own structure, in the app language, falling back to English. */
+        private static String pick(String appLang, String ml, String en) {
+            return "ml".equals(appLang) && !ml.isEmpty() ? ml : en;
+        }
+
+        public String unit(String appLang) {
+            return pick(appLang, unitMl, unitEn);
+        }
+
+        public String unitPlural(String appLang) {
+            return pick(appLang, unitPlMl, unitPlEn);
+        }
+
+        public String sub(String appLang) {
+            return pick(appLang, subMl, subEn);
+        }
+
+        public String subPlural(String appLang) {
+            return pick(appLang, subPlMl, subPlEn);
+        }
+
+        /** A text read at one level only, such as the Yajurveda's adhyayas, has no subunit. */
+        public boolean hasSub() {
+            return !subEn.isEmpty() || !subMl.isEmpty();
         }
     }
 
@@ -92,6 +134,9 @@ public class VedasStore {
     public static class Sukta {
         public final int mandala, sukta, verseCount;
         public final String id, rishi, chandas, devata, anukramani;
+        /** The Samaveda numbers its dashatis 1.1.1.1 rather than counting them, so the data
+         *  carries the number it uses; empty where the subunit is a plain count. */
+        public final String dashati;
         public final List<String> englishBlocks = new ArrayList<>();
         public final List<Verse> verses = new ArrayList<>();
 
@@ -102,6 +147,7 @@ public class VedasStore {
             sukta = o.optInt("sukta", 0);
             verseCount = o.optInt("verse_count", 0);
             id = o.optString("id", "");
+            dashati = text(o, "dashati");
             rishi = text(o, "rishi");
             chandas = text(o, "chandas");
             devata = text(o, "devata");
@@ -190,6 +236,21 @@ public class VedasStore {
         if (id == null) return null;
         for (Veda v : vedas()) if (id.equals(v.id)) return v;
         return null;
+    }
+
+    /**
+     * What one Veda holds, in that text's own words: "10 mandalas, 1028 suktas, 10552 verses" for
+     * the Rigveda, "40 adhyayas, 1975 verses" for the Yajurveda.
+     */
+    public String counts(Veda v, String appLang) {
+        if (v == null) return "";
+        String units = context.getString(R.string.count_named, v.mandalas, v.unitPlural(appLang));
+        String verses = context.getString(R.string.count_verses, v.verses);
+        if (v.hasSub()) {
+            String subs = context.getString(R.string.count_named, v.suktas, v.subPlural(appLang));
+            units = context.getString(R.string.count_pair, units, subs);
+        }
+        return context.getString(R.string.count_pair, units, verses);
     }
 
     private String folderOf(String vedaId) {

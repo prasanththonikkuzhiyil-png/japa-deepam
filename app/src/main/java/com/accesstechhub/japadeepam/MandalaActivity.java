@@ -13,8 +13,9 @@ import android.widget.TextView;
 
 import java.util.List;
 
-/** The suktas of one mandala. A mandala file is a couple of megabytes, so it is read off the
- *  drawing thread and the screen says it is opening until the list is ready. */
+/** The second level of one Veda: the suktas of a mandala, the dashatis of a kanda, the suktas of
+ *  a kanda. A mandala file is a couple of megabytes, so it is read off the drawing thread and the
+ *  screen says it is opening until the list is ready. */
 public class MandalaActivity extends Activity {
 
     public static final String EXTRA_VEDA = "veda";
@@ -79,7 +80,10 @@ public class MandalaActivity extends Activity {
         column.removeAllViews();
 
         TextView title = new TextView(this);
-        title.setText(getString(R.string.mandala_title, mandala));
+        VedasStore.Veda vedaInfo = store.veda(veda);
+        String unit = vedaInfo == null ? "" : vedaInfo.unit(prefs.lang());
+        title.setText(unit.isEmpty()
+                ? String.valueOf(mandala) : getString(R.string.mandala_title, unit, mandala));
         title.setTextColor(palette.text);
         title.setTextSize(Ui.textSp(title.getContext(), 1.7143f));
         title.setTypeface(null, Typeface.BOLD);
@@ -97,12 +101,16 @@ public class MandalaActivity extends Activity {
         }
 
         for (int i = 0; i < suktas.size(); i++) {
-            column.addView(suktaRow(suktas.get(i), i));
+            column.addView(suktaRow(suktas.get(i), i, vedaInfo));
         }
     }
 
-    private android.view.View suktaRow(final VedasStore.Sukta s, final int position) {
-        String label = getString(R.string.sukta_row, s.sukta, s.verses.size());
+    private android.view.View suktaRow(final VedasStore.Sukta s, final int position,
+                                       final VedasStore.Veda vedaInfo) {
+        final String lang = prefs.lang();
+        final String sub = vedaInfo == null ? "" : vedaInfo.sub(lang);
+        final String number = s.dashati.isEmpty() ? String.valueOf(s.sukta) : s.dashati;
+        String label = getString(R.string.sukta_row, sub, number, s.verses.size());
         Button b = Ui.button(this, palette, label, 0, true);
         StringBuilder description = new StringBuilder(label);
         if (!s.rishi.isEmpty()) {

@@ -296,3 +296,154 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - Duplicate check inside build.sh: "no text is duplicated across the sections".
   Listed entries: Mantras 55, Recitations 7, Sandhya Namam 12, Vedas 10552.
 - Drive 1piESxCylh_VV6G4giNkcRlLlt17tg8Vp, md5 a66ec8ae..., build 64 trashed.
+
+## Build 66 (the three remaining Vedas, and labels that follow each text, 29 Dec 2026)
+- app/src/main/assets/vedas/yajurveda, samaveda, atharvaveda added beside rigveda, exactly as the
+  data arrived (67 files: 41 + 5 + 21). Counts checked from the files themselves, not the sender's
+  summary: yajurveda 40 adhyayas, 1975 verses (42 with no English); samaveda 4 kandas, 458
+  dashatis, 1810 verses (295); atharvaveda 20 kandas, 731 suktas, 5839 verses (83). 9624 verses,
+  420 with no English, every verse with Devanagari and Latin, no english_blocks.
+- vedas/index.json extended to four Vedas in the order Rigveda, Yajurveda, Samaveda, Atharvaveda,
+  each with the counts read from its own index.json and with its own structure words in both
+  languages: unit and subunit names plus their plural forms (the counts line needs a plural noun,
+  and a Malayalam plural cannot be derived in code without inventing grammar). The sender's top
+  index left subunit_ml empty for samaveda and atharvaveda; both are filled from those Vedas' own
+  index.json (ദശതി, സൂക്തം).
+- Labels now come from the data, not from hardcoded strings:
+  mandala_title "%1$s %2$d", sukta_row "%1$s %2$s, %3$d verses", verse_title
+  "%1$s %2$s, %3$s %4$d", plus count_named/count_pair/count_verses. veda_row, vedas_counts and
+  mandala_row are gone; vedas_empty is now "This text could not be opened." Rigveda reads exactly
+  as before (Mandala 1 / Sukta 1, verse 1).
+- Yajurveda has one level: its adhyaya row opens straight into the reading instead of a list of
+  one row. Samaveda: kanda list, then dashatis numbered as the data numbers them (1.1.1.1).
+  Atharvaveda: kanda list, then suktas.
+- The three new Vedas carry no Malayalam at all, and the reading default is Malayalam: without a
+  change, a Malayalam reading showed no verse and the line "Vallathol's Malayalam of this verse is
+  on the page before", which is false for these texts. Now, where a verse has no Malayalam, the
+  page shows the verse itself in Devanagari and the Malayalam line says no Malayalam meaning is
+  available; where the verse does have Vallathol's stanza on the page before (Rigveda), the old
+  line stays. Speech follows the page. Help s8 says so in both languages.
+- Help s4 rewritten for the four Vedas and their own levels, in both languages.
+- build.sh N=66, app/build.gradle 66/66.
+- Duplicate check: "no text is duplicated across the sections"; listed entries Mantras 55,
+  Recitations 7, Sandhya Namam 12, Vedas 20176.
+- APK 6,714,927 bytes, md5 ee337519ddea794eac946140a08dba91,
+  sha256 75bbed496059cbf40fd6f0596d2421d26dcd36b235085122da072ec081b9fcf4,
+  signer 3274fc81...337d.
+- Against build 65 the APK differs in: AndroidManifest (version), the three signature files,
+  classes.dex, resources.arsc, assets/vedas/index.json, and the 67 new files under assets/vedas.
+  No other asset changed.
+
+## Build 67 (Nitya Namam: the whole day, and labels that follow the data, 29 Dec 2026)
+- app/src/main/assets/sandhya.json replaced with the sender's nitya-namam.json,
+  sha256 0bea04f1ca255165407456c81b6556fe299edafda692a2427ddf755cb9c75865, 41 entries, four groups.
+  Counts read back from the file: n1 Morning 5, n2 Noon 6, n3 Evening 29, n4 Night 2.
+- The section is renamed Nitya Namam / നിത്യ നാമം: sandhya_section (Category row and the Sources
+  heading), sandhya_note, Help s4, Help s6 title and body, About. The duplicate checker's own
+  section label is renamed too, so the build log reads "Nitya Namam 33".
+- The list is the file's structure, not folders by deity: the four groups in the file's order, each
+  under its own title as the file carries it (English with the Malayalam in brackets). The evening
+  keeps its own sub-headings, from evening_subgroups, each standing where its run of entries
+  begins; the lamp verse stands first under Evening, and the eight evening entries with no
+  evening_subgroup (the three svasti verses, garuda vandana, venkatesha mangalam, tripurasundari
+  dhyana, durga sharana, agajanana) are listed in their own place with no heading of their own,
+  because the file gives them none. Groups and sub-headings with nothing to open are not shown.
+- Rows shown: Morning 5, Noon 6, Evening 21, Night 2. Eight of the 41 are not listed, by the rules
+  the app already had: om_namah_shivaya_sandhya, narayana_nama, swamiye_saranam and
+  hanuman_dusk_nama carry the same words as a mantra and are counted under Mantras; daivadasakam
+  and harivarasanam have their full pages under Recitations; harinama_kirtan has no fixed text, so
+  it stays in Sources; sandhya_namaskaram_christian is out of scope, a naming record.
+- Reading page: the verse in every script the data has, the chosen reading language first, then the
+  meanings in both languages under their own small bold headings, the chosen one first, and one
+  short line where a meaning is missing. Play reads the verse and then both meanings. This matches
+  the Veda page; Help s8 says so in both languages.
+- Nine entries carry no Devanagari (Malayalam and Tamil compositions): no empty script and no
+  switch, the page shows the Malayalam and the Latin line, and the file's script_note is shown
+  under the name in the data's own words.
+- References kept as they were: household_sequence opens the 28-step screen; sree_rama_sandhya_namam
+  reads its 27 stanzas (the refrain is the first line of stanza 1 as printed, so no separate page);
+  sree_rama_sandhya_namam_printed reads its 101 printed blocks and the closing verses as a 102nd
+  page; daivadasakam 10 verses and harivarasanam 8 verses are read under Recitations.
+- SandhyaStore reads devanagari, script_note, evening_subgroup, evening_subgroups; the old
+  deity-folder machinery for this section and its four unused group-title strings are gone.
+- build.sh N=67, app/build.gradle 67/67.
+- Duplicate check: "no text is duplicated across the sections"; listed entries Mantras 55,
+  Nitya Namam 33, Recitations 7, Vedas 20176.
+- APK 6,727,215 bytes, md5 116fa25d031c2075110899f4ae78c0fb,
+  sha256 fd34f545e30ea6b288fb7c667ac6ab69713d911bd98459dbee3c07b5355749c7,
+  signer 3274fc81...337d.
+- Against build 66 the APK differs in: AndroidManifest (version), the three signature files,
+  classes.dex, resources.arsc and assets/sandhya.json. No other asset changed.
+
+## Build 68 (group headings in the interface language, 29 Dec 2026)
+- assets/sandhya.json replaced with the sender's corrected nitya-namam.json,
+  sha256 fcba7c364a9561ac7fecae126e8ff6ba3e41b18bd8da6be23a0096acf17e3608. Against build 67's file
+  the only differences are the added title_en and title_ml on the four groups and the five evening
+  subgroups, plus one research note; entries and texts are identical.
+- The four group headings now come from title_en / title_ml: Morning, Noon, Evening, Night in
+  English and പ്രഭാതം, മധ്യാഹ്നം, സന്ധ്യ, രാത്രി in Malayalam. The combined title is the fallback
+  only when both fields are missing.
+- The five evening sub-headings use the same rule, but the file carries the English title in both
+  fields (title_ml equals title_en), so those five still read in English in Malayalam. Reported;
+  a Malayalam title_ml on those five is all it takes.
+- Nothing else changed: resources.arsc is byte identical to build 67.
+- build.sh N=68, app/build.gradle 68/68.
+- Duplicate check: "no text is duplicated across the sections"; Mantras 55, Nitya Namam 33,
+  Recitations 7, Vedas 20176.
+- APK 6,727,215 bytes, md5 79eee0af7612a3b18977f70270448b05,
+  sha256 0b189c7a0f55f9dce7f71346b080a01633cf39a273860932041748e269e91850,
+  signer 3274fc81...337d.
+
+## Build 69 (the five evening sub-headings in Malayalam, 29 Dec 2026)
+- assets/sandhya.json replaced with the sender's file, sha256
+  a7db6017e2bc19489a528c21ded282a7df66f3c60f4d30a7c5706d3af3132ac5. The five evening subgroups now
+  carry plain English titles and Malayalam title_ml; g1's title_en lost its bracketed Malayalam.
+  Entries and texts identical to build 68; one research note also differs.
+- Resolved from the APK's own data: n1 Morning / പ്രഭാതം, n2 Noon / മധ്യാഹ്നം, n3 Evening / സന്ധ്യ,
+  n4 Night / രാത്രി; g1 Dusk nama chants / നാമം, g2 Household sandhyanamam sequence / വീട്ടിലെ ക്രമം,
+  g3 Community and temple recitations / ക്ഷേത്രവും സമൂഹവും, g4 Naming caution, not a Hindu
+  recitation / പേരിനെക്കുറിച്ചുള്ള മുന്നറിയിപ്പ്, g5 Per-deity dusk namas /
+  ദേവത അനുസരിച്ചുള്ള സന്ധ്യാനാമങ്ങൾ.
+- Nothing else changed: classes.dex and resources.arsc are byte identical to build 68.
+- build.sh N=69, app/build.gradle 69/69.
+- Duplicate check: "no text is duplicated across the sections"; Mantras 55, Nitya Namam 33,
+  Recitations 7, Vedas 20176.
+- APK 6,727,215 bytes, md5 d1b542e5c83b6a6b7d13418b75c0b79f,
+  sha256 843cec72fccb2062669fb9187493c8c6a45a729c243ed1fc69788f71eb4ffb57,
+  signer 3274fc81...337d.
+
+## Build 70 (the Vedas data corrected, 29 Dec 2026)
+- Applied the two patch zips in the order given: veda-fixes-build69.zip, then veda-fixes-2-build69.zip
+  on top. 27 + 18 files, 37 of them distinct, all under assets/vedas/ and all at paths that exist.
+- Every written file's sha256 checked against the hash lists at the top of the two change logs:
+  19 files match the first log (the zip-2 files supersede 8 of the first log's names), 18 match the
+  second. No mismatches.
+- Nothing else in assets/vedas/ moved: 79 files before and after, the set of changed files is exactly
+  the delivered set, nothing added or removed.
+- Counts after applying, from the tree and again from the APK: rigveda 10 files 1028 suktas 10552
+  verses; yajurveda 40/40/1975; samaveda 4/458/1810; atharvaveda 20/731/5839; Vedas 20176.
+  Mantras 55, Nitya Namam 41 entries (33 listed by the checker), Recitations 7.
+- No code, string, layout or Help change: classes.dex and resources.arsc are byte identical to
+  build 69; only the 37 Vedas assets and the manifest's version differ.
+- build.sh N=70, app/build.gradle 70/70.
+- APK 6,735,407 bytes, md5 94d0de834be81205b0417dff55329162,
+  sha256 d85a2ba72d1556b651bb7cc3fc20b4c860f56184b89c47e1407f318dffd993a9,
+  signer 3274fc81...337d.
+
+## Build 71 (the Rigveda corrected, 29 Dec 2026)
+- Third patch applied on top of build 70's tree: veda-fixes-3-rigveda.zip, 10 files, all under
+  assets/vedas/rigveda/. Every sha256 matches changelog3. Exactly 10 files changed and nothing else
+  in the tree moved: 82 asset files before and after, nothing added or removed.
+- Counts unchanged: rigveda 10 files 1028 suktas 10552 verses; yajurveda 40/40/1975;
+  samaveda 4/458/1810; atharvaveda 20/731/5839; Vedas 20176. Mantras 55, Nitya Namam 41 entries,
+  Recitations 7.
+- Effect on the text: the Rigveda now carries English on all 10,552 verses; the 286 that showed the
+  no-meaning line are filled.
+- Side effect of the earlier Samaveda renumbering, noted for the record: Samaveda verses without
+  English went 295 -> 308, 12 verses that had an English line before the renumbering now have none
+  (one more shift from the verse_count fix). Not part of this patch; reported to main.
+- No code, string, layout or Help change: classes.dex and resources.arsc byte identical to build 70.
+- build.sh N=71, app/build.gradle 71/71.
+- APK 6,751,791 bytes, md5 73cbb612b86d09ed91bc7b83fd2d7888,
+  sha256 ab70694394cf7ce9c0fbca1a14adca65f0a862c76c20ff64f3b749f0eff432c0,
+  signer 3274fc81...337d.

@@ -12,40 +12,63 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Kerala sandhya (dusk) recitations, read from assets/sandhya.json, unchanged.
+ * The daily recitations of a Kerala home, read from assets/sandhya.json, unchanged.
  *
- * These are recitations to read, never japa counts: nothing here is ever chosen as the
- * counting mantra, and no bead count or duration is shown anywhere, because none is verified.
- * Every entry and step keeps its verification tag and its source, and its own 'mode' flag.
+ * The section is Nitya Namam: the whole day in four groups, morning, noon, evening and night. The
+ * evening is the dusk survey the app has always carried and keeps its own sub-headings. These are
+ * recitations to read, never japa counts: nothing here is ever chosen as the counting mantra, and
+ * no bead count or duration is shown anywhere, because none is verified.
  *
- * The flag is read, not assumed: 'recited' opens the reading screen, 'counted' would go
- * through the counter like a mantra. Every entry in the data says 'recited' today, so a new
- * entry only needs its flag set.
+ * Every entry and step keeps its verification tag and its source, and its own 'mode' flag. The flag
+ * is read, not assumed: 'recited' opens the reading screen, 'counted' would go through the counter
+ * like a mantra. Every entry in the data says 'recited' today.
  */
 public class SandhyaStore {
 
     public static class Group {
-        public final String id, title, description, mode;
+        /** title is the combined form the file also carries; the heading comes from the two fields. */
+        public final String id, title, titleEn, titleMl, description, mode;
         public final List<String> entryIds = new ArrayList<>();
 
         Group(JSONObject o) {
             id = o.optString("id", "");
             mode = o.optString("recitation_mode", "recited_whole");
             title = o.optString("title", "");
+            titleEn = o.optString("title_en", "");
+            titleMl = o.optString("title_ml", "");
             description = o.optString("description", "");
             JSONArray ids = o.optJSONArray("entry_ids");
             if (ids != null) for (int i = 0; i < ids.length(); i++) entryIds.add(ids.optString(i, ""));
         }
+
+        /** The heading in the interface language, the combined title only when both fields are absent. */
+        public String heading(String lang) {
+            return headingIn(lang, titleEn, titleMl, title);
+        }
+    }
+
+    /** One heading in the interface language, falling back to the other language, then to the file's own. */
+    static String headingIn(String lang, String en, String ml, String combined) {
+        String e = en == null ? "" : en;
+        String m = ml == null ? "" : ml;
+        if ("ml".equals(lang)) {
+            if (!m.isEmpty()) return m;
+            if (!e.isEmpty()) return e;
+        } else {
+            if (!e.isEmpty()) return e;
+            if (!m.isEmpty()) return m;
+        }
+        return combined == null ? "" : combined;
     }
 
     public static class Entry {
         public final String id, mode, group, deityKey, nameEn, nameMl, titleMl, who, when, form, repetition, textNote,
-                firstStanza, ml, transliteration, meaningEn, meaningMl, source, verification,
-                stepsRef, versesRef, variantOf, differences;
+                firstStanza, dev, ml, transliteration, meaningEn, meaningMl, source, verification,
+                stepsRef, versesRef, variantOf, differences, scriptNote, eveningSubgroup;
 
         Entry(JSONObject o) {
             id = o.optString("id", "");
-            // a sandhya entry is read unless its data says otherwise
+            // a recitation is read unless its data says otherwise
             mode = o.optString("recitation_mode", "recited_whole");
             group = o.optString("group", "");
             deityKey = o.optString("deity_key", "");
@@ -58,7 +81,9 @@ public class SandhyaStore {
             repetition = o.optString("repetition", "");
             textNote = o.optString("text_note", "");
             firstStanza = o.optString("first_stanza_malayalam", "");
-            // the short namas keep their words here, with no verse list and no first stanza
+            // the Sanskrit verses carry their Devanagari; the Malayalam and Tamil compositions
+            // carry none, and their script_note says why
+            dev = o.optString("devanagari", "");
             ml = o.optString("malayalam", "");
             transliteration = o.optString("transliteration", "");
             meaningEn = o.optString("meaning_en", "");
@@ -69,6 +94,8 @@ public class SandhyaStore {
             versesRef = o.optString("verses_ref", "");
             variantOf = o.optString("variant_of", "");
             differences = o.optString("differences", "");
+            scriptNote = o.optString("script_note", "");
+            eveningSubgroup = o.optString("evening_subgroup", "");
             // deliberately not read: "duration". No time or bead count is shown for these.
         }
 
@@ -85,6 +112,27 @@ public class SandhyaStore {
         /** True only when the data flags this entry as counted; the app then counts it. */
         public boolean counted() {
             return "counted_japa".equals(mode) || "both".equals(mode);
+        }
+    }
+
+    /** One sub-heading of the evening group: the dusk namas, the household order, the rest. */
+    public static class Subgroup {
+        public final String id, title, titleEn, titleMl, description;
+        public final List<String> entryIds = new ArrayList<>();
+
+        Subgroup(JSONObject o) {
+            id = o.optString("id", "");
+            title = o.optString("title", "");
+            titleEn = o.optString("title_en", "");
+            titleMl = o.optString("title_ml", "");
+            description = o.optString("description", "");
+            JSONArray ids = o.optJSONArray("entry_ids");
+            if (ids != null) for (int i = 0; i < ids.length(); i++) entryIds.add(ids.optString(i, ""));
+        }
+
+        /** The sub-heading in the interface language, the combined title only when both fields are absent. */
+        public String heading(String lang) {
+            return headingIn(lang, titleEn, titleMl, title);
         }
     }
 
@@ -138,6 +186,7 @@ public class SandhyaStore {
     }
 
     public final List<Group> groups = new ArrayList<>();
+    public final List<Subgroup> eveningSubgroups = new ArrayList<>();
     public final List<Entry> entries = new ArrayList<>();
     public final Map<String, List<String>> stanzas = new LinkedHashMap<>();
     public final Map<String, List<Verse>> verses = new LinkedHashMap<>();
@@ -168,6 +217,11 @@ public class SandhyaStore {
             if (es != null) for (int i = 0; i < es.length(); i++) {
                 JSONObject o = es.optJSONObject(i);
                 if (o != null && !o.optString("id", "").isEmpty()) entries.add(new Entry(o));
+            }
+            JSONArray sg = root.optJSONArray("evening_subgroups");
+            if (sg != null) for (int i = 0; i < sg.length(); i++) {
+                JSONObject o = sg.optJSONObject(i);
+                if (o != null && !o.optString("id", "").isEmpty()) eveningSubgroups.add(new Subgroup(o));
             }
 
             JSONObject texts = root.optJSONObject("texts");
@@ -258,11 +312,18 @@ public class SandhyaStore {
             List<Verse> verseList = this.verses.get(e.versesRef);
             if (verseList != null && !verseList.isEmpty()) return true;
         }
-        return !e.firstStanza.trim().isEmpty() || !e.transliteration.trim().isEmpty();
+        return !e.firstStanza.trim().isEmpty() || !e.transliteration.trim().isEmpty()
+                || !e.ml.trim().isEmpty() || !e.dev.trim().isEmpty();
     }
 
     public Entry byId(String id) {
         for (Entry e : entries) if (e.id.equals(id)) return e;
+        return null;
+    }
+
+    public Subgroup subgroup(String id) {
+        if (id == null || id.isEmpty()) return null;
+        for (Subgroup s : eveningSubgroups) if (s.id.equals(id)) return s;
         return null;
     }
 

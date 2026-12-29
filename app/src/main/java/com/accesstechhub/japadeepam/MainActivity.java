@@ -33,8 +33,8 @@ import java.util.Map;
 /**
  * Home, which is the list, and the counter, which is where counting happens.
  *
- * Home carries two tabs, Mantras and Sandhya namam, and the grouped list for the open tab:
- * the japa mantras by deity, the recitations by their own groups. Tapping a counted entry
+ * Home carries the sections of Category, and the grouped list for the open section: the japa
+ * mantras by deity, the daily recitations under the four parts of the day. Tapping a counted entry
  * switches to the counter with the name, the count, the round button and its mala ring, Save
  * and Reset; Back returns to the list, on the same tab and the same scroll position. A recited
  * entry opens the reading screen, and nothing in the Sandhya tab ever counts.
@@ -99,11 +99,6 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     /** The folder open on the current tab, or null while the folders themselves are showing. */
     private String openFolder;
     private static final String FOLDER_OWN = "__own";
-    /** Sandhya folders are keyed apart from the mantra ones, which use the bare deity name. */
-    private static final String SANDHYA_FOLDER = "d:";
-    private static final String[] SANDHYA_DEITIES = {
-            "shiva", "vishnu", "devi", "ganapati", "murugan", "hanuman", "sastha", "guru", "general"
-    };
     private boolean counterMode;
     private boolean restoreCounter;
     private int restoreScreen = SCREEN_HOME;
@@ -604,38 +599,60 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         }
     }
 
+    /**
+     * Nitya Namam: the four day groups in the data's order, each under its own title from the file.
+     * The evening carries the dusk survey and keeps its own sub-headings: a sub-heading stands
+     * where its run of entries begins, and the evening entries outside every sub-heading are listed
+     * in their own place, so nothing is dropped.
+     */
     private void buildSandhyaList(String lang) {
         if (sandhya == null || sandhya.isEmpty()) {
             listColumn.addView(note(getString(R.string.sandhya_not_counted)));
             return;
         }
 
-        if (openFolder != null) {
-            String key = openFolder.startsWith(SANDHYA_FOLDER)
-                    ? openFolder.substring(SANDHYA_FOLDER.length()) : "";
-            folderHeader();
-            listColumn.addView(subHeading(getString(sandhyaDeityRes(key))));
-            List<SandhyaStore.Entry> rows = sandhyaByDeity(key);
-            java.util.Map<String, Integer> seen = new java.util.HashMap<>();
-            for (SandhyaStore.Entry e : rows) {
-                String n = rowName(e.rowTitle(lang));
-                Integer was = seen.get(n);
-                seen.put(n, was == null ? 1 : was + 1);
-            }
-            for (SandhyaStore.Entry e : rows) {
-                addSandhyaRow(e, lang, e.id, seen.get(rowName(e.rowTitle(lang))) > 1);
-            }
-            return;
-        }
-
-        // one folder per deity, in the same order as the mantras, and General last
-        for (String key : SANDHYA_DEITIES) {
-            List<SandhyaStore.Entry> rows = sandhyaByDeity(key);
+        for (SandhyaStore.Group g : sandhya.groups) {
+            List<SandhyaStore.Entry> rows = readableRows(g.entryIds);
             if (rows.isEmpty()) continue;
-            final String k = key;
-            folderRow(getString(sandhyaDeityRes(key)), rows.size(),
-                    R.plurals.folder_sandhya_count, v -> enterFolder(SANDHYA_FOLDER + k));
+            listColumn.addView(subHeading(g.heading(lang)));
+            String openSubgroup = null;
+            for (String id : g.entryIds) {
+                SandhyaStore.Entry e = sandhya.byId(id);
+                if (!listed(e)) continue;
+                String sub = e.eveningSubgroup == null ? "" : e.eveningSubgroup;
+                if (!sub.equals(openSubgroup)) {
+                    openSubgroup = sub;
+                    SandhyaStore.Subgroup sg = sandhya.subgroup(sub);
+                    if (sg != null) listColumn.addView(subgroupHeading(sg.heading(lang)));
+                }
+                addSandhyaRow(e, lang, e.id, false);
+            }
         }
+    }
+
+    /** The entries of a group that can actually be read, in the group's own order. */
+    private List<SandhyaStore.Entry> readableRows(List<String> ids) {
+        List<SandhyaStore.Entry> out = new java.util.ArrayList<>();
+        if (sandhya == null || ids == null) return out;
+        for (String id : ids) {
+            SandhyaStore.Entry e = sandhya.byId(id);
+            if (listed(e)) out.add(e);
+        }
+        return out;
+    }
+
+    /**
+     * Whether an entry belongs in the list: something to read, not the naming record, not a text
+     * whose full pages live in Recitations, and not the same words as a mantra, which is counted
+     * under Mantras.
+     */
+    private boolean listed(SandhyaStore.Entry e) {
+        if (e == null || sandhya == null) return false;
+        if ("verified-but-out-of-scope".equals(e.verification)) return false;   // the naming record
+        if (!sandhya.hasText(e)) return false;   // nothing to read: it stays in Sources only
+        if (parayanam != null && parayanam.byId(e.id) != null) return false;
+        String words = flat(e.ml);
+        return words.isEmpty() || !mantraWords().contains(words);
     }
 
     /**
@@ -670,39 +687,6 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             }
         }
         return mantraWords;
-    }
-
-    /** The recitations of one deity, in the data's own order, the naming record left out. */
-    private List<SandhyaStore.Entry> sandhyaByDeity(String key) {
-        List<SandhyaStore.Entry> out = new java.util.ArrayList<>();
-        if (sandhya == null) return out;
-        for (SandhyaStore.Entry e : sandhya.entries) {
-            if ("verified-but-out-of-scope".equals(e.verification)) continue;   // the naming record
-            if (!sandhya.hasText(e)) continue;   // nothing to read: it stays in Sources only
-            // a text whose full pages live in Recitations is read there, and is not listed twice
-            if (parayanam != null && parayanam.byId(e.id) != null) continue;
-            // the same words as a mantra belong to Mantras, where they are counted, and are not listed twice
-            String words = flat(e.ml);
-            if (!words.isEmpty() && mantraWords().contains(words)) continue;
-            String k = e.deityKey == null || e.deityKey.isEmpty() ? "general" : e.deityKey;
-            if (k.equals(key)) out.add(e);
-        }
-        return out;
-    }
-
-    /** The folder name for a deity, in the interface language. */
-    private int sandhyaDeityRes(String key) {
-        switch (key == null ? "" : key) {
-            case "shiva": return R.string.deity_shiva;
-            case "vishnu": return R.string.deity_vishnu;
-            case "devi": return R.string.deity_devi;
-            case "ganapati": return R.string.deity_ganapati;
-            case "murugan": return R.string.deity_murugan;
-            case "hanuman": return R.string.deity_hanuman;
-            case "sastha": return R.string.deity_sastha;
-            case "guru": return R.string.deity_guru;
-            default: return R.string.deity_general;
-        }
     }
 
     /** One sandhya row: the name alone, with the description and the record inside the entry. */
@@ -751,32 +735,11 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         listColumn.addView(row, params);
     }
 
-    /** A group heading in the app's language, falling back to the data's own title. */
-    private String sandhyaGroupTitle(SandhyaStore.Group g) {
-        switch (g.id == null ? "" : g.id) {
-            case "g1": return getString(R.string.sandhya_group_dusk_namas);
-            case "g2": return getString(R.string.sandhya_group_household);
-            case "g3": return getString(R.string.sandhya_group_community);
-            case "g5": return getString(R.string.sandhya_group_per_deity);
-            default: return g.title;
-        }
-    }
-
     /** The row label: the name alone, with a parenthetical description left inside the entry. */
     private static String rowName(String name) {
         if (name == null) return "";
         String s = name.replaceAll("\\s*\\([^()]*\\)\\s*$", "").trim();
         return s.isEmpty() ? name : s;
-    }
-
-    /** A group whose entries the data marks out of scope is the naming caution, not a prayer. */
-    private static boolean isNamingCaution(SandhyaStore store, SandhyaStore.Group g) {
-        if (g.entryIds.isEmpty()) return true;
-        for (String id : g.entryIds) {
-            SandhyaStore.Entry e = store.byId(id);
-            if (e != null && !"verified-but-out-of-scope".equals(e.verification)) return false;
-        }
-        return true;
     }
 
     /** The heading a deity key is shown under. */
@@ -866,6 +829,18 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         t.setTypeface(null, Typeface.BOLD);
         t.setAccessibilityHeading(true);
         t.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 4));
+        return t;
+    }
+
+    /** A sub-heading inside a group: smaller than the group, so the two levels read apart. */
+    private TextView subgroupHeading(String text) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextColor(palette.muted);
+        t.setTextSize(Ui.textSp(t.getContext(), 1.1429f));
+        t.setTypeface(null, Typeface.BOLD);
+        t.setAccessibilityHeading(true);
+        t.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 2));
         return t;
     }
 

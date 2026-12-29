@@ -13,7 +13,12 @@ import android.widget.TextView;
 
 import java.util.List;
 
-/** One Veda folder: its name, what it holds, and its mandalas. */
+/**
+ * One Veda folder: its name, what it holds, and its first level under that text's own word for it.
+ * A text read at one level, such as the Yajurveda's adhyayas, opens straight into the reading;
+ * a text with two levels, such as the Samaveda's kandas and dashatis, lists the first here and
+ * the second on the next screen.
+ */
 public class VedaActivity extends Activity {
 
     public static final String EXTRA_VEDA = "veda";
@@ -76,7 +81,7 @@ public class VedaActivity extends Activity {
 
         if (veda != null) {
             TextView counts = new TextView(this);
-            counts.setText(getString(R.string.vedas_counts, veda.suktas, veda.verses));
+            counts.setText(store.counts(veda, prefs.lang()));
             counts.setTextColor(palette.muted);
             counts.setTextSize(Ui.textSp(counts.getContext(), 1.1429f));
             counts.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 6));
@@ -85,18 +90,36 @@ public class VedaActivity extends Activity {
 
         List<VedasStore.MandalaInfo> mandalas = store.mandalas(vedaId);
         for (VedasStore.MandalaInfo m : mandalas) {
-            column.addView(mandalaRow(m));
+            column.addView(mandalaRow(m, veda));
         }
     }
 
-    private android.view.View mandalaRow(final VedasStore.MandalaInfo m) {
-        Button b = Ui.button(this, palette,
-                getString(R.string.mandala_row, m.mandala, m.suktas), 0, true);
-        b.setContentDescription(getString(R.string.mandala_row, m.mandala, m.suktas) + ", "
-                + getString(R.string.vedas_counts, m.suktas, m.verses));
-        b.setOnClickListener(v -> startActivity(new Intent(this, MandalaActivity.class)
-                .putExtra(MandalaActivity.EXTRA_VEDA, vedaId)
-                .putExtra(MandalaActivity.EXTRA_MANDALA, m.mandala)));
+    private android.view.View mandalaRow(final VedasStore.MandalaInfo m, final VedasStore.Veda veda) {
+        final String lang = prefs.lang();
+        final String unit = veda == null ? "" : veda.unit(lang);
+        final String label = unit.isEmpty()
+                ? String.valueOf(m.mandala) : getString(R.string.mandala_title, unit, m.mandala);
+        Button b = Ui.button(this, palette, label, 0, true);
+        StringBuilder description = new StringBuilder(label);
+        if (veda != null && veda.hasSub()) {
+            description.append(", ").append(getString(R.string.count_named, m.suktas,
+                    veda.subPlural(lang)));
+        }
+        description.append(", ").append(getString(R.string.count_verses, m.verses));
+        b.setContentDescription(description.toString());
+        // a text with one level only opens straight into its reading, with no list of one row
+        b.setOnClickListener(v -> {
+            if (veda != null && !veda.hasSub()) {
+                startActivity(new Intent(this, SuktaReaderActivity.class)
+                        .putExtra(SuktaReaderActivity.EXTRA_VEDA, vedaId)
+                        .putExtra(SuktaReaderActivity.EXTRA_MANDALA, m.mandala)
+                        .putExtra(SuktaReaderActivity.EXTRA_SUKTA, 0));
+                return;
+            }
+            startActivity(new Intent(this, MandalaActivity.class)
+                    .putExtra(MandalaActivity.EXTRA_VEDA, vedaId)
+                    .putExtra(MandalaActivity.EXTRA_MANDALA, m.mandala));
+        });
         Clicks.sound(b);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

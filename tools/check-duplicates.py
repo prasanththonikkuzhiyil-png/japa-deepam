@@ -119,7 +119,7 @@ def main(argv):
                     if one not in u:
                         u.append(one)
             if u:
-                items.append(('Sandhya Namam', e.get('id', ''), u))
+                items.append(('Nitya Namam', e.get('id', ''), u))
     if vedas:
         for e in vedas.get('entries', []) or vedas.get('suktas', []):
             u = units(e.get('malayalam') or e.get('ml') or '')

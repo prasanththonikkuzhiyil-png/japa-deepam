@@ -14,9 +14,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Reads one sandhya recitation, one page at a time. A page carries the name at the top, then the
- * text in every script the data has (the chosen reading language first), then the meaning in the
- * chosen language, then the page number. Reading only: nothing here is counted.
+ * Reads one Nitya Namam recitation, one page at a time. A page carries the name at the top, then
+ * the text in every script the data has (the chosen reading language first), then the meaning in
+ * the chosen language, then the page number. Reading only: nothing here is counted.
+ *
+ * Where the text is a Malayalam or Tamil composition the data carries no Devanagari, and its own
+ * script_note says why; the page then shows the Malayalam and the Latin line, with the note under
+ * the name, and no empty script.
  *
  * The page is turned by Previous and Next in the bar at the foot, by a horizontal swipe, or by the
  * two page actions a screen reader offers. The bar also carries Play, which reads the page aloud.
@@ -37,12 +41,16 @@ public class SandhyaReaderActivity extends SettingsActivity {
             this.meaningMl = meaningMl == null ? "" : meaningMl;
         }
 
-        /** What is spoken: the page in the chosen language, then its meaning. */
+        /** What is spoken: the page in the chosen language, then both meanings, chosen first. */
         String spoken(String lang) {
             List<String> scripts = Reading.scripts(lang, dev, ml, latin);
             StringBuilder sb = new StringBuilder(Reading.plain(scripts.isEmpty() ? "" : scripts.get(0)));
-            String meaning = Reading.meaningOf(lang, meaningEn, meaningMl);
-            if (!meaning.isEmpty()) sb.append(sb.length() > 0 ? ". " : "").append(Reading.plain(meaning));
+            boolean ml = "ml".equals(lang);
+            for (String meaning : new String[]{ml ? meaningMl : meaningEn, ml ? meaningEn : meaningMl}) {
+                if (meaning == null || meaning.trim().isEmpty()) continue;
+                if (sb.length() > 0) sb.append(". ");
+                sb.append(Reading.plain(meaning));
+            }
             return sb.toString();
         }
     }
@@ -118,6 +126,9 @@ public class SandhyaReaderActivity extends SettingsActivity {
         title.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 6));
         column.addView(title);
 
+        // why this text has no Devanagari, in the data's own words, where the reader wonders
+        if (!e.scriptNote.trim().isEmpty()) column.addView(caption(e.scriptNote));
+
         // the household sequence has its own screen, which steps through all 28
         if (!e.stepsRef.isEmpty() || "household_sequence".equals(e.id)) {
             pages = new ArrayList<>();
@@ -156,12 +167,19 @@ public class SandhyaReaderActivity extends SettingsActivity {
                     getString(R.string.sandhya_previous), this::nextPage, this::previousPage);
         }
 
-        // then the text in the chosen order, then the meaning
+        // then the text in the chosen order, then the meanings under their own headings
         for (String script : Reading.scripts(lang, page.dev, page.ml, page.latin)) {
             column.addView(body(script));
         }
-        String meaning = Reading.meaningOf(lang, page.meaningEn, page.meaningMl);
-        if (!meaning.isEmpty()) column.addView(body(meaning));
+        final String englishMissing = getString(R.string.meaning_missing, getString(R.string.english));
+        final String malayalamMissing = getString(R.string.meaning_missing, getString(R.string.malayalam));
+        if ("ml".equals(lang)) {
+            headed(getString(R.string.meaning_ml_heading), page.meaningMl, malayalamMissing);
+            headed(getString(R.string.meaning_en_heading), page.meaningEn, englishMissing);
+        } else {
+            headed(getString(R.string.meaning_en_heading), page.meaningEn, englishMissing);
+            headed(getString(R.string.meaning_ml_heading), page.meaningMl, malayalamMissing);
+        }
 
         if (speechProblem) column.addView(caption(Tts.problemText(this, voice)));
 
@@ -250,9 +268,9 @@ public class SandhyaReaderActivity extends SettingsActivity {
             }
             return out;
         }
-        // the short namas: Malayalam words with a Latin line, and no verse list
+        // the short namas and the single-verse entries: the verse itself, in the scripts the data has
         String ml = e.ml.isEmpty() ? e.firstStanza : e.ml;
-        out.add(new Page("", ml, e.transliteration, e.meaningEn, e.meaningMl));
+        out.add(new Page(e.dev, ml, e.transliteration, e.meaningEn, e.meaningMl));
         return out;
     }
 
@@ -311,6 +329,32 @@ public class SandhyaReaderActivity extends SettingsActivity {
             voice = null;
         }
         super.onDestroy();
+    }
+
+    /**
+     * One meaning under its own small heading, so a screen reader says which language is coming
+     * before it reads it. Where the data has no meaning, one short line stands in its place
+     * instead of a blank gap.
+     */
+    private void headed(String heading, String text, String missing) {
+        TextView h = new TextView(this);
+        h.setText(heading);
+        h.setTextColor(palette.muted);
+        h.setTextSize(Ui.textSp(h.getContext(), 1.1429f));
+        h.setTypeface(null, Typeface.BOLD);
+        h.setAccessibilityHeading(true);
+        h.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 2));
+        column.addView(h);
+        if (text != null && !text.trim().isEmpty()) {
+            column.addView(body(text));
+            return;
+        }
+        TextView none = new TextView(this);
+        none.setText(missing);
+        none.setTextColor(palette.muted);
+        none.setTextSize(Ui.textSp(none.getContext(), 1.1429f));
+        none.setLineSpacing(Ui.dp(this, 3), 1f);
+        column.addView(none);
     }
 
     private TextView body(String text) {

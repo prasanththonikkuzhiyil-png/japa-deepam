@@ -14,9 +14,10 @@ import android.widget.TextView;
 import java.util.List;
 
 /**
- * The Vedas section. It opens on the Vedas as folders: Rigveda today, and the other three as
- * their own folders when their texts are added. A Veda with no texts is not listed at all, so
- * nothing here is a placeholder. Opening a folder shows that Veda's mandalas.
+ * The Vedas section. It opens on the Vedas as folders, in the order of the top index: Rigveda,
+ * Yajurveda, Samaveda, Atharvaveda. A Veda with no texts is not listed at all, so nothing here
+ * is a placeholder. Opening a folder shows that Veda's own first level, under that text's own
+ * name for it: mandalas, adhyayas or kandas.
  */
 public class VedasActivity extends Activity {
 
@@ -81,7 +82,7 @@ public class VedasActivity extends Activity {
 
     private android.view.View vedaRow(final VedasStore.Veda veda, String lang) {
         String label = veda.name(lang);
-        String description = getString(R.string.veda_row, veda.mandalas, veda.suktas, veda.verses);
+        String description = store.counts(veda, lang);
         Button b = Ui.button(this, palette, label, 0, true);
         b.setContentDescription(label + ", " + description);
         b.setOnClickListener(v -> startActivity(new Intent(this, VedaActivity.class)

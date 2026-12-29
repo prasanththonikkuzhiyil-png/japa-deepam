@@ -11,9 +11,11 @@ import android.widget.TextView;
 import java.util.List;
 
 /**
- * Reads a Rigveda sukta one Vedic verse per page, in the same page shape as the rest of the app:
- * the name at the top, the page number under it, the text in the scripts the data has (the chosen
- * reading language first), then the meaning in the chosen language.
+ * Reads one sukta of a Veda one Vedic verse per page, in the same page shape as the rest of the
+ * app: the name at the top, the page number under it, the text in the scripts the data has (the
+ * chosen reading language first), then the meaning in the chosen language. The name uses the
+ * text's own words for its levels: sukta and verse for the Rigveda, dashati and verse for the
+ * Samaveda, adhyaya and verse for the Yajurveda.
  *
  * The rishi, chandas and devata of the sukta sit under the name. Next carries on past the last
  * verse of a sukta into the next sukta, and past the last sukta into the next mandala, so the
@@ -186,6 +188,8 @@ public class SuktaReaderActivity extends SettingsActivity {
         VedasStore.Verse verse = s.verses.get(index);
         StringBuilder sb = new StringBuilder();
         if ("ml".equals(lang)) {
+            // a text with no Malayalam of its own is read from the verse itself, as the page shows it
+            if (verse.malayalam.isEmpty()) say(sb, verse.dev.isEmpty() ? verse.latin : verse.dev);
             say(sb, verse.malayalamHere());
             say(sb, s.englishFor(verse));
         } else {
@@ -237,8 +241,21 @@ public class SuktaReaderActivity extends SettingsActivity {
         VedasStore.Verse verse = sukta.verses.get(verseIndex);
 
         TextView title = new TextView(this);
-        // the name follows the app language; the text and meaning follow the reading language
-        title.setText(getString(R.string.verse_title, sukta.sukta, verse.v));
+        // the name follows the app language, in the Veda's own words for its levels; the text and
+        // meaning follow the reading language
+        VedasStore.Veda vedaInfo = store.veda(veda);
+        final String appLang = prefs.lang();
+        String labelWord;
+        String labelNumber;
+        if (vedaInfo != null && vedaInfo.hasSub()) {
+            labelWord = vedaInfo.sub(appLang);
+            labelNumber = sukta.dashati.isEmpty() ? String.valueOf(sukta.sukta) : sukta.dashati;
+        } else {
+            labelWord = vedaInfo == null ? getString(R.string.vedas_section) : vedaInfo.unit(appLang);
+            labelNumber = String.valueOf(mandala);
+        }
+        title.setText(getString(R.string.verse_title, labelWord, labelNumber,
+                getString(R.string.verse_word), verse.v));
         title.setTextColor(palette.text);
         title.setTextSize(Ui.textSp(title.getContext(), 1.7143f));
         title.setTypeface(null, Typeface.BOLD);
@@ -271,12 +288,22 @@ public class SuktaReaderActivity extends SettingsActivity {
         // Griffith are translations, so a Malayalam reading is the Malayalam stanza itself.
         final String englishText = sukta.englishFor(verse);
         final String malayalamText = verse.malayalamHere();
+        // The Rigveda carries Vallathol's Malayalam on every verse. The three Vedas added after
+        // it carry none at all, so there a Malayalam reading shows the verse itself and the line
+        // says the meaning is absent, rather than that Vallathol wrote it on the page before.
+        final boolean malayalamAbsent = verse.malayalam.isEmpty();
         final String englishHeading = getString(R.string.meaning_en_heading);
         final String malayalamHeading = getString(R.string.meaning_ml_heading);
         final String englishMissing = getString(R.string.meaning_missing, getString(R.string.english));
-        final String malayalamMissing = getString(R.string.meaning_ml_elsewhere);
+        final String malayalamMissing = malayalamAbsent
+                ? getString(R.string.meaning_missing, getString(R.string.malayalam))
+                : getString(R.string.meaning_ml_elsewhere);
 
         if ("ml".equals(lang)) {
+            if (malayalamAbsent) {
+                String own = verse.dev.isEmpty() ? verse.latin : verse.dev;
+                if (own != null && !own.trim().isEmpty()) column.addView(body(own));
+            }
             headed(malayalamHeading, malayalamText, malayalamMissing);
             headed(englishHeading, englishText, englishMissing);
         } else {
