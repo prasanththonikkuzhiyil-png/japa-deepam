@@ -283,3 +283,16 @@ Recorded from the user's instructions relayed through main. Newest first where i
   Verified inside the built APK: 8 of 8 pages.
 - Meanings for the 211 recitation pages that lack one are NOT in this build (text not received).
 - Drive 1HQ4pJPM1260MEt5OLQg63JDrBPYUD8SW, md5 ea4da1f3..., build 63 trashed.
+
+## Build 65 (the prepared meanings files, nothing else, 29 Dec 2026)
+- app/src/main/assets/sandhya.json replaced (sha256 fa43bc72dd0310975208ed94f24899fe8f59da751874cf388c7f6f441a0f45e2).
+  Five entries gained meanings: household_sequence, daivadasakam, harivarasanam, harinama_kirtan
+  gained meaning_en + meaning_ml; sandhya_namaskaram_christian gained meaning_ml. No key removed.
+- app/src/main/assets/parayanam.json replaced (sha256 10665ff5ba620408208935d7297382bbba384c735302a992fc0c113ea5800264).
+  Thirteen pages changed, all Jnanappana: meaning_en + meaning_ml on each.
+- Nothing else touched: every file inside the build 64 and build 65 APKs compared; the only
+  content that differs is those two assets. Manifest differs only in versionCode/versionName;
+  signature files differ because signing is not byte-reproducible.
+- Duplicate check inside build.sh: "no text is duplicated across the sections".
+  Listed entries: Mantras 55, Recitations 7, Sandhya Namam 12, Vedas 10552.
+- Drive 1piESxCylh_VV6G4giNkcRlLlt17tg8Vp, md5 a66ec8ae..., build 64 trashed.

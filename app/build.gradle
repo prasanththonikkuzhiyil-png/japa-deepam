@@ -8,8 +8,8 @@ android {
         applicationId "com.accesstechhub.japadeepam"
         minSdk 29
         targetSdk 34
-        versionCode 64
-        versionName "64"
+        versionCode 65
+        versionName "65"
         resConfigs "en", "ml"
     }
 
