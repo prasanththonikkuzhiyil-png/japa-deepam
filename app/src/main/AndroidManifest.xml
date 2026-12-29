@@ -76,6 +76,8 @@
             android:label="@string/sandhya_section" android:parentActivityName=".MainActivity" />
         <activity android:name=".BackupActivity" android:exported="false" android:label="@string/backup_folder"
             android:parentActivityName=".SettingsActivity" />
+        <activity android:name=".ScripturesActivity" android:exported="false"
+            android:label="@string/scriptures_section" android:parentActivityName=".MainActivity" />
         <activity android:name=".GitaActivity" android:exported="false"
             android:label="@string/gita_section" android:parentActivityName=".MainActivity" />
         <activity android:name=".GitaChapterActivity" android:exported="false"

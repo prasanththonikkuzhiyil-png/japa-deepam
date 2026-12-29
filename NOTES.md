@@ -587,3 +587,34 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,994,828 bytes, md5 e268846ea5f2fd4c4057ee90be6958e9,
   sha256 aacdd1cbed2ebf779bc1d42e1e364f693c1bbda60bc46b174e98c4f09d8da6b2,
   signer 3274fc81...337d.
+## Build 78 (the scriptures under one folder in Category, 29 Dec 2026)
+
+- Category is four rows now, in this order: Mantras, Nitya Namam, Recitations, Scriptures
+  (ഗ്രന്ഥങ്ങൾ). The Vedas row and the Gita row are gone from Category; one Scriptures row replaces
+  both, so the list is no longer five rows.
+- ScripturesActivity is new: Back at the top left, the heading Scriptures / ഗ്രന്ഥങ്ങൾ, and two rows
+  in this order: Vedas (വേദങ്ങൾ), Bhagavad Gita (ഭഗവദ്ഗീത). Vedas opens VedasActivity, the Gita opens
+  GitaActivity. A text gets a row only when its data is in the app, so Ramayana and Bhagavata have
+  no row.
+- The screen reader reads the Scriptures row as one item with its own name, like any other section
+  row; inside the folder the two rows are read as they are today. The heading is a heading.
+- MainActivity: TAB_VEDAS (3) and TAB_GITA (4) are replaced by TAB_SCRIPTURES (3); the two
+  sectionRow calls become one, and sectionRow's two branches become one, opening ScripturesActivity
+  with openingChild = true, the same pattern the Vedas and the Gita used.
+- Nothing about reading changed: VedasActivity, GitaActivity, GitaChapterActivity, GitaStore and
+  the vedas/ and gita/ assets are byte-identical to build 77. A chapter or a verse reads exactly as
+  it did.
+- Help and Guide, both languages: help_s4_body rewritten for four rows and the folder (the Vedas and
+  the Gita are read inside ഗ്രന്ഥങ്ങൾ). help_gita_body's first sentence now says the Gita is inside
+  Scriptures after the Vedas instead of "the last section of Category". Nothing else in Help changed.
+- Strings: scriptures_section added in both languages (Scriptures / ഗ്രന്ഥങ്ങൾ).
+- Resolved from the APK's own data: Mantras 55, Nitya Namam 35 listed of 38 entries with
+  count_by_group 8/6/22/2 and five evening sub-headings, Recitations 7, Vedas 20,176,
+  Gita 18 chapters and 701 verses; check-duplicates.py reports the same five numbers and "no text is
+  duplicated across the sections".
+- Nothing else changed: no asset touched, the counter, ring, notice and Settings are untouched.
+  Against build 77 the APK differs in AndroidManifest.xml, classes.dex and resources.arsc only.
+- build.sh N=78, app/build.gradle 78/78.
+- APK 6,998,924 bytes, md5 c8296bae4ae8592915dc0bf6e71a5640,
+  sha256 7339446bd65f0e2666e5663ba467372a0c8c267b1f5fcfd15b1ecd64a531c858,
+  signer 3274fc81...337d.

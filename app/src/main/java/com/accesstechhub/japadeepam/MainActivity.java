@@ -48,9 +48,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private static final int TAB_MANTRAS = 0;
     private static final int TAB_SANDHYA = 1;
     private static final int TAB_PARAYANAM = 2;
-    private static final int TAB_VEDAS = 3;
-    /** The Gita has its own screens like the Vedas, so it never becomes the list's own tab. */
-    private static final int TAB_GITA = 4;
+    /** Scriptures has its own screens, so it never becomes the list's own tab. */
+    private static final int TAB_SCRIPTURES = 3;
 
     private Prefs prefs;
     private Palette palette;
@@ -576,23 +575,16 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         listColumn.addView(sectionRow(TAB_MANTRAS, getString(R.string.tab_mantras)));
         listColumn.addView(sectionRow(TAB_SANDHYA, getString(R.string.sandhya_section)));
         listColumn.addView(sectionRow(TAB_PARAYANAM, getString(R.string.parayanam_tab)));
-        listColumn.addView(sectionRow(TAB_VEDAS, getString(R.string.vedas_section)));
-        listColumn.addView(sectionRow(TAB_GITA, getString(R.string.gita_section)));
+        listColumn.addView(sectionRow(TAB_SCRIPTURES, getString(R.string.scriptures_section)));
     }
 
     private View sectionRow(final int which, String label) {
         Button b = Ui.button(this, palette, label, 0, true);
         b.setOnClickListener(v -> {
-            if (which == TAB_VEDAS) {
-                // the Vedas have their own screens: mandalas, suktas, then the verse pages
+            if (which == TAB_SCRIPTURES) {
+                // the scriptures have their own screens: Vedas, then the Bhagavad Gita
                 openingChild = true;
-                startActivity(new Intent(this, VedasActivity.class));
-                return;
-            }
-            if (which == TAB_GITA) {
-                // the Gita has its own screens too: the eighteen chapters, then the verses
-                openingChild = true;
-                startActivity(new Intent(this, GitaActivity.class));
+                startActivity(new Intent(this, ScripturesActivity.class));
                 return;
             }
             inSection = true;
