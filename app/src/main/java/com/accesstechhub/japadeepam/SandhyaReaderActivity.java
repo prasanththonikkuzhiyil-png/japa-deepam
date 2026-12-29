@@ -132,6 +132,7 @@ public class SandhyaReaderActivity extends SettingsActivity {
             column.addView(open, params);
             String meaning = Reading.meaningOf(lang, e.meaningEn, e.meaningMl);
             if (!meaning.isEmpty()) column.addView(body(meaning));
+        else column.addView(caption(getString(R.string.meaning_missing_page)));
             bar(false, false, false);
             applyAnimations();
             return;

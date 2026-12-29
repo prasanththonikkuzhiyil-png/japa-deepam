@@ -148,6 +148,7 @@ public class ParayanamReaderActivity extends SettingsActivity {
         }
         String meaning = Reading.meaningOf(lang, page.meaningEn, page.meaningMl);
         if (!meaning.isEmpty()) column.addView(body(meaning));
+        else column.addView(caption(getString(R.string.meaning_missing_page)));
 
         if (speechProblem) column.addView(caption(Tts.problemText(this, voice)));
 

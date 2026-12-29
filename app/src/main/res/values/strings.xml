@@ -319,8 +319,8 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="animations_switch">Animations</string>
     <string name="animations_desc">Everything that moves: the flame as it breathes, the ring of beads, and the words as they change. The lamp and the ring are always drawn; off leaves everything still.</string>
     <string name="share_row">Share</string>
-    <string name="share_desc">Share Japa Deepam: sends a link to the newest build.</string>
     <string name="share_chooser">Share Japa Deepam</string>
     <string name="share_text">%1$s
 %2$s</string>
+    <string name="meaning_missing_page">No meaning is available for this page.</string>
 </resources>

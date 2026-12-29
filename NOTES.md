@@ -258,3 +258,20 @@ Recorded from the user's instructions relayed through main. Newest first where i
   off-thread, HomeLamp inSampleSize 2, 48dp foot cells, field content descriptions, theme
   #3B1410, 5 help/about text fixes, 16 unused strings + ic_more removed (287 strings each).
 - Drive 11EEyE0ROl6G7diL6yhzr-kF_jXYahpKm, md5 60fe53ea..., build 61 trashed.
+
+## Build 63 (Share row name only + content repairs, 29 Dec 2026)
+- Share row: content description removed; share_desc deleted from both languages. Other More
+  rows already had none.
+- Rigveda mandala-1: 21 Malayalam verses had the scanner's running head ("ഋ?ഗ്വദം [അ. n: അ. m]"
+  plus a page number) cut through a word. Removed, words rejoined when the digits were glued to
+  the preceding letter, single space otherwise. 0 replacement chars left in the file and in the APK.
+  Verses: 1.94.10, 1.95.9, 1.100.12, 1.105.19, 1.112.10, 1.113.19, 1.116.13, 1.117.12, 1.121.11,
+  1.122.9, 1.123.9, 1.129.8, 1.135.8, 1.140.9, 1.142.9, 1.161.12, 1.164.12, 1.164.34, 1.166.9,
+  1.173.12, 1.186.9
+- parayanam.json: 2 <sup> markers removed, 40 Devanagari digits -> Latin (verse numbers), 9 stray
+  " |" removed from Vishnu Sahasranama in all three scripts.
+- meaning_missing_page added and shown in ParayanamReaderActivity + SandhyaReaderActivity
+  (211/332 recitation pages and 4/20 sandhya entries have no meaning).
+- Harivarasanam refrain NOT changed: Malayalam only, on all 8 pages, absent from the Latin.
+  Reported to main with three options.
+- Drive 1gvnoEozD4iahEa0mstKnLDwEI2lfNifk, md5 d6050818..., build 62 trashed.

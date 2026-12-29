@@ -1250,7 +1250,6 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
      */
     private View shareRow() {
         Button b = Ui.button(this, palette, getString(R.string.share_row), 0, true);
-        b.setContentDescription(getString(R.string.share_desc));
         b.setOnClickListener(v -> shareApp());
         Clicks.sound(b);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
