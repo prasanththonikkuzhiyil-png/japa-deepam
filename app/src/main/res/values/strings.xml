@@ -303,6 +303,11 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="count_named">%1$d %2$s</string>
     <string name="count_pair">%1$s, %2$s</string>
     <string name="count_verses">%1$d verses</string>
+    <string name="gita_section">Bhagavad Gita</string>
+    <string name="numbered_name">%1$d. %2$s</string>
+    <string name="gita_verse_of">Verse %1$d of %2$d</string>
+    <string name="help_gita_title">Bhagavad Gita</string>
+    <string name="help_gita_body">The Bhagavad Gita is the last section of Category: eighteen chapters, 701 verses in all, in order. Open a chapter to read it a verse at a time, with Previous, Play and Next at the foot. Each verse carries the Sanskrit in Devanagari, the transliteration, the Malayalam script, and the meaning in the language the app is in. Nothing in the Gita is counted.</string>
     <string name="anukramani_line">Rishi %1$s, chandas %2$s, devata %3$s</string>
     <string name="vedas_loading">Opening the Vedas</string>
     <string name="vedas_empty">This text could not be opened.</string>

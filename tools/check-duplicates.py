@@ -157,6 +157,20 @@ def main(argv):
                         if u:
                             items.append(('Vedas', '%s.%d' % (sukta.get('id', ''), verse.get('v', 0)), u))
 
+    # the Bhagavad Gita is a section of its own: one file per chapter, one entry per verse
+    gita_root = os.path.join(assets, 'gita')
+    if os.path.isdir(gita_root):
+        for name in sorted(os.listdir(gita_root)):
+            if not (name.startswith('chapter-') and name.endswith('.json')):
+                continue
+            with open(os.path.join(gita_root, name), encoding='utf-8') as fh:
+                chapter = json.load(fh)
+            for verse in chapter.get('verses', []):
+                u = units(verse.get('malayalam') or verse.get('dev') or '')
+                if u:
+                    items.append(('Bhagavad Gita', 'BG %s.%s' % (chapter.get('chapter', 0),
+                                                                  verse.get('v', 0)), u))
+
     counts = {}
     for s, i, u in items:
         counts[s] = counts.get(s, 0) + 1

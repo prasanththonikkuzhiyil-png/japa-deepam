@@ -301,6 +301,11 @@
     <string name="count_named">%1$d %2$s</string>
     <string name="count_pair">%1$s, %2$s</string>
     <string name="count_verses">%1$d മന്ത്രങ്ങൾ</string>
+    <string name="gita_section">ഭഗവദ്ഗീത</string>
+    <string name="numbered_name">%1$d. %2$s</string>
+    <string name="gita_verse_of">ശ്ലോകം %1$d / %2$d</string>
+    <string name="help_gita_title">ഭഗവദ്ഗീത</string>
+    <string name="help_gita_body">വിഭാഗത്തിലെ അവസാന സെക്ഷനാണ് ഭഗവദ്ഗീത: പതിനെട്ട് അധ്യായങ്ങൾ, ആകെ 701 ശ്ലോകങ്ങൾ, ക്രമത്തിൽ. ഒരു അധ്യായം തുറന്നാൽ ഓരോ ശ്ലോകവും ഓരോ പേജായി വായിക്കാം; അടിയിൽ മുൻപ്, പ്ലേ, അടുത്തത് എന്നിവ ഉണ്ട്. ഓരോ ശ്ലോകത്തിലും ദേവനാഗരിയിലെ സംസ്കൃതം, ലിപ്യന്തരണം, മലയാള ലിപി, ആപ്പിന്റെ ഭാഷയിലുള്ള അർത്ഥം എന്നിവ ഉണ്ട്. ഗീതയിൽ ഒന്നും എണ്ണുന്നില്ല.</string>
     <string name="anukramani_line">ഋഷി %1$s, ഛന്ദസ്സ് %2$s, ദേവത %3$s</string>
     <string name="vedas_loading">വേദങ്ങൾ തുറക്കുന്നു</string>
     <string name="vedas_empty">ഈ പാഠം തുറക്കാനായില്ല.</string>

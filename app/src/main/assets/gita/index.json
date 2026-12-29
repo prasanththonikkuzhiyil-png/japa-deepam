@@ -1,0 +1,183 @@
+{
+ "id": "gita",
+ "folder": "gita",
+ "name_sa": "भगवद्गीता",
+ "name_en": "Bhagavad Gita",
+ "name_ml": "ഭഗവദ്ഗീത",
+ "structure": "chapter",
+ "chapters": 18,
+ "verses": 701,
+ "unit_en": "Chapter",
+ "unit_ml": "അധ്യായം",
+ "unit_plural_en": "chapters",
+ "unit_plural_ml": "അധ്യായങ്ങൾ",
+ "subunit_en": "Verse",
+ "subunit_ml": "ശ്ലോകം",
+ "subunit_plural_en": "verses",
+ "subunit_plural_ml": "ശ്ലോകങ്ങൾ",
+ "recension": "701-verse recension; chapter 13 has 35 verses (Arjuna's question is a separate 13.1). The familiar 700 count comes from treating 13.1 and 13.2 as one verse.",
+ "chapter_list": [
+  {
+   "chapter": 1,
+   "name_sa": "अर्जुनविषादयोग",
+   "name_en": "Arjuna Vishada Yoga",
+   "name_ml": "അർജുനവിഷാദയോഗം",
+   "meaning_en": "Arjuna's despair",
+   "verses": 47,
+   "file": "chapter-1.json"
+  },
+  {
+   "chapter": 2,
+   "name_sa": "साङ्ख्ययोग",
+   "name_en": "Sankhya Yoga",
+   "name_ml": "സാംഖ്യയോഗം",
+   "meaning_en": "The yoga of knowledge",
+   "verses": 72,
+   "file": "chapter-2.json"
+  },
+  {
+   "chapter": 3,
+   "name_sa": "कर्मयोग",
+   "name_en": "Karma Yoga",
+   "name_ml": "കർമ്മയോഗം",
+   "meaning_en": "The yoga of action",
+   "verses": 43,
+   "file": "chapter-3.json"
+  },
+  {
+   "chapter": 4,
+   "name_sa": "ज्ञानकर्मसंन्यासयोग",
+   "name_en": "Jnana Karma Sannyasa Yoga",
+   "name_ml": "ജ്ഞാനകർമ്മസന്ന്യാസയോഗം",
+   "meaning_en": "Knowledge, action and renunciation",
+   "verses": 42,
+   "file": "chapter-4.json"
+  },
+  {
+   "chapter": 5,
+   "name_sa": "कर्मसंन्यासयोग",
+   "name_en": "Karma Sannyasa Yoga",
+   "name_ml": "കർമ്മസന്ന്യാസയോഗം",
+   "meaning_en": "Renunciation of action",
+   "verses": 29,
+   "file": "chapter-5.json"
+  },
+  {
+   "chapter": 6,
+   "name_sa": "आत्मसंयमयोग",
+   "name_en": "Atma Samyama Yoga",
+   "name_ml": "ആത്മസംയമയോഗം",
+   "meaning_en": "The yoga of meditation",
+   "verses": 47,
+   "file": "chapter-6.json"
+  },
+  {
+   "chapter": 7,
+   "name_sa": "ज्ञानविज्ञानयोग",
+   "name_en": "Jnana Vijnana Yoga",
+   "name_ml": "ജ്ഞാനവിജ്ഞാനയോഗം",
+   "meaning_en": "Knowledge and wisdom",
+   "verses": 30,
+   "file": "chapter-7.json"
+  },
+  {
+   "chapter": 8,
+   "name_sa": "अक्षरब्रह्मयोग",
+   "name_en": "Akshara Brahma Yoga",
+   "name_ml": "അക്ഷരബ്രഹ്മയോഗം",
+   "meaning_en": "The imperishable Brahman",
+   "verses": 28,
+   "file": "chapter-8.json"
+  },
+  {
+   "chapter": 9,
+   "name_sa": "राजविद्याराजगुह्ययोग",
+   "name_en": "Raja Vidya Raja Guhya Yoga",
+   "name_ml": "രാജവിദ്യാരാജഗുഹ്യയോഗം",
+   "meaning_en": "The king of knowledge and secret",
+   "verses": 34,
+   "file": "chapter-9.json"
+  },
+  {
+   "chapter": 10,
+   "name_sa": "विभूतियोग",
+   "name_en": "Vibhuti Yoga",
+   "name_ml": "വിഭൂതിയോഗം",
+   "meaning_en": "The divine glories",
+   "verses": 42,
+   "file": "chapter-10.json"
+  },
+  {
+   "chapter": 11,
+   "name_sa": "विश्वरूपदर्शनयोग",
+   "name_en": "Vishvarupa Darshana Yoga",
+   "name_ml": "വിശ്വരൂപദർശനയോഗം",
+   "meaning_en": "The vision of the universal form",
+   "verses": 55,
+   "file": "chapter-11.json"
+  },
+  {
+   "chapter": 12,
+   "name_sa": "भक्तियोग",
+   "name_en": "Bhakti Yoga",
+   "name_ml": "ഭക്തിയോഗം",
+   "meaning_en": "The yoga of devotion",
+   "verses": 20,
+   "file": "chapter-12.json"
+  },
+  {
+   "chapter": 13,
+   "name_sa": "क्षेत्रक्षेत्रज्ञविभागयोग",
+   "name_en": "Kshetra Kshetrajna Vibhaga Yoga",
+   "name_ml": "ക്ഷേത്രക്ഷേത്രജ്ഞവിഭാഗയോഗം",
+   "meaning_en": "The field and the knower of the field",
+   "verses": 35,
+   "file": "chapter-13.json"
+  },
+  {
+   "chapter": 14,
+   "name_sa": "गुणत्रयविभागयोग",
+   "name_en": "Gunatraya Vibhaga Yoga",
+   "name_ml": "ഗുണത്രയവിഭാഗയോഗം",
+   "meaning_en": "The three gunas",
+   "verses": 27,
+   "file": "chapter-14.json"
+  },
+  {
+   "chapter": 15,
+   "name_sa": "पुरुषोत्तमयोग",
+   "name_en": "Purushottama Yoga",
+   "name_ml": "പുരുഷോത്തമയോഗം",
+   "meaning_en": "The supreme person",
+   "verses": 20,
+   "file": "chapter-15.json"
+  },
+  {
+   "chapter": 16,
+   "name_sa": "दैवासुरसम्पद्विभागयोग",
+   "name_en": "Daivasura Sampad Vibhaga Yoga",
+   "name_ml": "ദൈവാസുരസമ്പദ്വിഭാഗയോഗം",
+   "meaning_en": "The divine and the demonic",
+   "verses": 24,
+   "file": "chapter-16.json"
+  },
+  {
+   "chapter": 17,
+   "name_sa": "श्रद्धात्रयविभागयोग",
+   "name_en": "Shraddhatraya Vibhaga Yoga",
+   "name_ml": "ശ്രദ്ധാത്രയവിഭാഗയോഗം",
+   "meaning_en": "The three kinds of faith",
+   "verses": 28,
+   "file": "chapter-17.json"
+  },
+  {
+   "chapter": 18,
+   "name_sa": "मोक्षसंन्यासयोग",
+   "name_en": "Moksha Sannyasa Yoga",
+   "name_ml": "മോക്ഷസന്ന്യാസയോഗം",
+   "meaning_en": "Liberation through renunciation",
+   "verses": 78,
+   "file": "chapter-18.json"
+  }
+ ]
+}

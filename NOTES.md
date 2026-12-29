@@ -557,3 +557,33 @@ Recorded from the user's instructions relayed through main. Newest first where i
   sha256 e33a4e6b230c8c6e3bbd5fd488c2e489d2e3fbcf6ac1976a8d5f80efca1c4bee,
   signer 3274fc81...337d. assets/sandhya.json in the APK f0613120...
 - The live release is build-75 today, so on this build the check finds 75 <= 76 and shows nothing.
+
+## Build 77 (the Bhagavad Gita, 29 Dec 2026)
+- app/src/main/assets/gita/ added: index.json plus chapter-1 to chapter-18, the sender's files
+  unchanged. Read back from the APK: 18 chapters, 701 verses, every verse carrying dev, latin,
+  malayalam, meaning_ml and english, none empty. index.json sha256
+  c67e7e881199ea901b82efd22ae1e2874f0c0490fa6aa85a3a2eb6a72933c657, chapter-2.json
+  681ee9c4f7c1d38e81aad37686d65fab5fa89c60004647c9fdbda020810341f6.
+- New section in Category, after Vedas: Bhagavad Gita / ഭഗവദ്ഗീത, opening its own screen the way the
+  Vedas row does. The four existing sections keep their order and the Gita is appended, because it
+  is a new scripture and interleaving it would move rows the user already knows.
+- GitaStore reads the index (chapter list plus the text's own words for its levels, so counts read
+  "18 chapters, 701 verses" and "47 verses" in either interface language), and one chapter file on
+  demand, off the drawing thread.
+- GitaActivity: the eighteen chapters in order, each row "1. Arjuna Vishada Yoga, 47 verses", the
+  row's accessible name the same text. GitaChapterActivity: one verse per page in the Veda shape,
+  chapter name, then the verse number ("Verse 1 of 72" / "ശ്ലോകം 1 / 72") before the text, then
+  Devanagari, transliteration, Malayalam script, then the meaning in the interface language;
+  Previous, Play and Next at the foot; Play speaks the verse in the reading language's script and
+  the meaning shown.
+- Help: a new section "Bhagavad Gita" / "ഭഗവദ്ഗീത" placed after Recitations in HelpActivity's list,
+  with help_gita_title and help_gita_body in both languages.
+- tools/check-duplicates.py now treats the Gita as its own section: "Bhagavad Gita 701" in the
+  build log, and "no text is duplicated across the sections".
+- Nothing else changed: no other asset, no other string, the counter, ring, notice and Settings are
+  untouched. Against build 76 the APK differs in AndroidManifest.xml, classes.dex, resources.arsc
+  and the 19 new gita files.
+- build.sh N=77, app/build.gradle 77/77.
+- APK 6,994,828 bytes, md5 e268846ea5f2fd4c4057ee90be6958e9,
+  sha256 aacdd1cbed2ebf779bc1d42e1e364f693c1bbda60bc46b174e98c4f09d8da6b2,
+  signer 3274fc81...337d.

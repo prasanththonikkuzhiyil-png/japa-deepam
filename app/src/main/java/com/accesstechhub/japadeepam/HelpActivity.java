@@ -63,6 +63,7 @@ public class HelpActivity extends Activity {
                 {R.string.help_s5_title, R.string.help_s5_body},
                 {R.string.help_s6_title, R.string.help_s6_body},
                 {R.string.help_s7_title, R.string.help_s7_body},
+                {R.string.help_gita_title, R.string.help_gita_body},
                 {R.string.help_s8_title, R.string.help_s8_body},
                 {R.string.help_s9_title, R.string.help_s9_body},
                 {R.string.help_s10_title, R.string.help_s10_body},
