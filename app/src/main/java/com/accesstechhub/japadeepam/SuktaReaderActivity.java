@@ -33,6 +33,8 @@ public class SuktaReaderActivity extends SettingsActivity {
     private boolean started;
     private boolean loading;
     private int pendingVerse;
+    private int pendingSukta;
+    private boolean restored;
     private List<VedasStore.Sukta> suktas;
 
     private Button prevButton;
@@ -44,6 +46,14 @@ public class SuktaReaderActivity extends SettingsActivity {
 
     @Override
     protected void onCreate(Bundle saved) {
+        // restored before the frame is built, so the first frame is the page he was on
+        // a turn of the phone must not lose the place
+        if (saved != null) {
+            restored = true;
+            mandala = saved.getInt("mandala", mandala);
+            suktaIndex = saved.getInt("suktaIndex", 0);
+            verseIndex = saved.getInt("verseIndex", 0);
+        }
         super.onCreate(saved);
         Paging.swipes(scroller, this, this::nextPage, this::previousPage);
     }
@@ -54,10 +64,13 @@ public class SuktaReaderActivity extends SettingsActivity {
         store = new VedasStore(this);
         String sentVeda = getIntent().getStringExtra(EXTRA_VEDA);
         if (sentVeda != null && !sentVeda.isEmpty()) veda = sentVeda;
-        mandala = getIntent().getIntExtra(EXTRA_MANDALA, 1);
-        suktaIndex = getIntent().getIntExtra(EXTRA_SUKTA, 0);
-        verseIndex = 0;
-        load(mandala, 0);
+        if (!restored) {
+            mandala = getIntent().getIntExtra(EXTRA_MANDALA, 1);
+            suktaIndex = getIntent().getIntExtra(EXTRA_SUKTA, 0);
+            verseIndex = 0;
+        }
+        pendingSukta = suktaIndex;
+        load(mandala, verseIndex);
     }
 
     private void load(final int which, final int verseToShow) {
@@ -71,14 +84,15 @@ public class SuktaReaderActivity extends SettingsActivity {
                 loading = false;
                 mandala = which;
                 suktas = loaded;
-                suktaIndex = 0;
+                suktaIndex = Math.max(0, Math.min(pendingSukta, Math.max(0, suktas.size() - 1)));
+                pendingSukta = 0;
                 verseIndex = pendingVerse < 0 ? 0 : pendingVerse;
                 if (suktas.isEmpty()) {
                     // never close silently: a missing mandala says so on the screen
                     render();
                     return;
                 }
-                if (verseIndex >= suktas.get(0).verses.size()) verseIndex = 0;
+                if (verseIndex >= suktas.get(suktaIndex).verses.size()) verseIndex = 0;
                 render();
             });
         }, "vedas-sukta").start();
@@ -279,10 +293,10 @@ public class SuktaReaderActivity extends SettingsActivity {
     }
 
     private void bar(boolean back, boolean on, boolean read) {
-        if (prevButton != null) prevButton.setEnabled(back);
-        if (nextButton != null) nextButton.setEnabled(on);
+        Ui.enabled(prevButton, back);
+        Ui.enabled(nextButton, on);
         if (playButton != null) {
-            playButton.setEnabled(read);
+            Ui.enabled(playButton, read);
             playButton.setText(getString(playing ? R.string.stop_label : R.string.play_label));
             playButton.setContentDescription(
                     getString(playing ? R.string.stop_label : R.string.play_label));
@@ -380,5 +394,13 @@ public class SuktaReaderActivity extends SettingsActivity {
         t.setLineSpacing(Ui.dp(this, 3), 1f);
         t.setPadding(0, Ui.dp(this, 4), 0, 0);
         return t;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("mandala", mandala);
+        out.putInt("suktaIndex", suktaIndex);
+        out.putInt("verseIndex", verseIndex);
     }
 }

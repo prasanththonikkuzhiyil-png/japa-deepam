@@ -25,6 +25,7 @@ public class ParayanamReaderActivity extends SettingsActivity {
 
     private String entryId;
     private ParayanamStore store;
+    private boolean loading;
     private List<ParayanamStore.Page> pages = new ArrayList<>();
     private int index;
     private Button prevButton;
@@ -36,6 +37,9 @@ public class ParayanamReaderActivity extends SettingsActivity {
 
     @Override
     protected void onCreate(Bundle saved) {
+        // restored before the frame is built, so the first frame is the page he was on
+        // a turn of the phone must not lose the page
+        if (saved != null) index = saved.getInt("index", 0);
         super.onCreate(saved);
         // a swipe right to left turns forward, a swipe left to right turns back
         Paging.swipes(scroller, this, this::nextPage, this::previousPage);
@@ -84,8 +88,29 @@ public class ParayanamReaderActivity extends SettingsActivity {
         final String lang = prefs.readingLang();
 
         if (entryId == null) entryId = getIntent().getStringExtra(EXTRA_ID);
-        // the file is read once for the screen, not once per page turn
-        if (store == null) store = new ParayanamStore(this);
+        // the file is read once for the screen, on its own thread, and the page is drawn when it
+        // lands; a big recitation must never hold up the first frame
+        if (store == null) {
+            if (!loading) {
+                loading = true;
+                new Thread(() -> {
+                    final ParayanamStore loaded = new ParayanamStore(this);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        store = loaded;
+                        loading = false;
+                        render();
+                    });
+                }, "parayanam-load").start();
+            }
+            TextView wait = new TextView(this);
+            wait.setText(R.string.vedas_loading);
+            wait.setTextColor(palette.muted);
+            wait.setTextSize(Ui.textSp(wait.getContext(), 1.1429f));
+            column.addView(wait);
+            bar(false, false, false);
+            return;
+        }
         ParayanamStore.Entry entry = store.byId(entryId == null ? "" : entryId);
         if (entry == null || entry.pages.isEmpty()) {
             finish();
@@ -131,10 +156,10 @@ public class ParayanamReaderActivity extends SettingsActivity {
     }
 
     private void bar(boolean back, boolean on, boolean read) {
-        if (prevButton != null) prevButton.setEnabled(back);
-        if (nextButton != null) nextButton.setEnabled(on);
+        Ui.enabled(prevButton, back);
+        Ui.enabled(nextButton, on);
         if (playButton != null) {
-            playButton.setEnabled(read);
+            Ui.enabled(playButton, read);
             playButton.setText(getString(playing ? R.string.stop_label : R.string.play_label));
             playButton.setContentDescription(
                     getString(playing ? R.string.stop_label : R.string.play_label));
@@ -232,5 +257,11 @@ public class ParayanamReaderActivity extends SettingsActivity {
         t.setLineSpacing(Ui.dp(this, 3), 1f);
         t.setPadding(0, Ui.dp(this, 4), 0, 0);
         return t;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("index", index);
     }
 }

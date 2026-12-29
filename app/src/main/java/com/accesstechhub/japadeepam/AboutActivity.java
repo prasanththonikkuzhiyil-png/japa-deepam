@@ -391,4 +391,13 @@ public class AboutActivity extends Activity {
             say(message);
         }
     }
+
+    @Override
+    public void onBackPressed() {
+        if (updatePanel != null && updatePanel.getVisibility() == View.VISIBLE) {
+            closeUpdate();
+            return;
+        }
+        super.onBackPressed();
+    }
 }

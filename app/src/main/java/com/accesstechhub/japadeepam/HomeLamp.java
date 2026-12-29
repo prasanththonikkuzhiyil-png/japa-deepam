@@ -47,6 +47,9 @@ public class HomeLamp extends View {
     private boolean rich;
     private boolean background = true;
 
+    /** Half resolution: the artwork is drawn at screen size, and half of it is still sharp. */
+    private static final int SAMPLE = 2;
+
     private android.animation.ValueAnimator breath;
     private android.animation.ValueAnimator lightUp;
     /** 0 while the flame is being lit, 1 once it is burning. */
@@ -161,9 +164,11 @@ public class HomeLamp extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (bg == null) bg = decode(R.drawable.home_bg, 1);
-        if (rich && lamp == null) lamp = decode(R.drawable.home_lamp, 1);
-        if (rich && flame == null) flame = decode(R.drawable.home_flame, 2);
+        // these are full-screen pictures; half size is plenty and keeps a low-RAM phone safe
+        final int sample = SAMPLE;
+        if (bg == null) bg = decode(R.drawable.home_bg, sample);
+        if (rich && lamp == null) lamp = decode(R.drawable.home_lamp, sample);
+        if (rich && flame == null) flame = decode(R.drawable.home_flame, SAMPLE);
     }
 
     @Override

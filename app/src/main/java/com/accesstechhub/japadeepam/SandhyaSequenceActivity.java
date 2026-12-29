@@ -29,6 +29,9 @@ public class SandhyaSequenceActivity extends SettingsActivity {
 
     @Override
     protected void onCreate(Bundle saved) {
+        // restored before the frame is built, so the first frame is the page he was on
+        // a turn of the phone must not lose the step
+        if (saved != null) index = saved.getInt("index", 0);
         super.onCreate(saved);
         // a swipe right to left turns forward, a swipe left to right turns back
         Paging.swipes(scroller, this, this::nextPage, this::previousPage);
@@ -123,10 +126,10 @@ public class SandhyaSequenceActivity extends SettingsActivity {
 
     /** What the three bar buttons do on this step: back a step, on a step, read the step. */
     private void bar(boolean back, boolean on, boolean read) {
-        if (prevButton != null) prevButton.setEnabled(back);
-        if (nextButton != null) nextButton.setEnabled(on);
+        Ui.enabled(prevButton, back);
+        Ui.enabled(nextButton, on);
         if (playButton != null) {
-            playButton.setEnabled(read);
+            Ui.enabled(playButton, read);
             playButton.setText(getString(playing ? R.string.stop_label : R.string.play_label));
             playButton.setContentDescription(
                     getString(playing ? R.string.stop_label : R.string.play_label));
@@ -225,5 +228,11 @@ public class SandhyaSequenceActivity extends SettingsActivity {
         t.setLineSpacing(Ui.dp(this, 3), 1f);
         t.setPadding(0, Ui.dp(this, 4), 0, 0);
         return t;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("index", index);
     }
 }

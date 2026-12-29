@@ -51,16 +51,24 @@ public class VedasStore {
         }
     }
 
+    /** A JSON string, or an empty string when the field is missing or holds a JSON null. */
+    private static String text(JSONObject o, String name) {
+        if (o.isNull(name)) return "";
+        String v = o.optString(name, "");
+        return "null".equals(v) ? "" : v;
+    }
+
     public static class Verse {
         public final int v;
         public final String dev, latin, english, malayalam, mlVerses;
 
         Verse(JSONObject o) {
             v = o.optInt("v", 0);
-            dev = o.optString("dev", "");
-            latin = o.optString("latin", "");
-            english = o.optString("english", "");
-            malayalam = o.optString("malayalam", "");
+            // optString answers "null" for a JSON null, so the nulls are checked by hand
+            dev = text(o, "dev");
+            latin = text(o, "latin");
+            english = text(o, "english");
+            malayalam = text(o, "malayalam");
             mlVerses = o.optString("ml_verses", "");
         }
 
@@ -94,9 +102,9 @@ public class VedasStore {
             sukta = o.optInt("sukta", 0);
             verseCount = o.optInt("verse_count", 0);
             id = o.optString("id", "");
-            rishi = o.optString("rishi", "");
-            chandas = o.optString("chandas", "");
-            devata = o.optString("devata", "");
+            rishi = text(o, "rishi");
+            chandas = text(o, "chandas");
+            devata = text(o, "devata");
             anukramani = o.optString("anukramani_ml", "");
             JSONArray blocks = o.optJSONArray("english_blocks");
             if (blocks != null) {

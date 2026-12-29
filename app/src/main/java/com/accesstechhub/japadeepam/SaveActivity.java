@@ -70,6 +70,7 @@ public class SaveActivity extends Activity {
 
         EditText input = new EditText(this);
         input.setHint(R.string.name_hint);
+        input.setContentDescription(getString(R.string.name_hint));
         input.setText(name != null ? name : "");
         input.setSelectAllOnFocus(true);
         input.setTextSize(Ui.textSp(input.getContext(), 1.4286f));

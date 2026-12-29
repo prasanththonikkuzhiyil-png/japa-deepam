@@ -90,6 +90,7 @@ public class FeedbackActivity extends Activity {
 
         message = new EditText(this);
         message.setHint(R.string.feedback_hint);
+        message.setContentDescription(getString(R.string.feedback_hint));
         message.setTextColor(p.text);
         message.setHintTextColor(p.muted);
         message.setTextSize(Ui.textSp(message.getContext(), 1.3571f));

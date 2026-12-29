@@ -62,6 +62,10 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
 
     /** The three screens of the bar at the foot: Home, Category, More. */
     private static final int SCREEN_HOME = 0, SCREEN_CATEGORY = 1, SCREEN_MORE = 2;
+
+    /** The release address that always downloads the newest build. */
+    private static final String SHARE_LINK =
+            "https://github.com/prasanththonikkuzhiyil-png/japa-deepam/releases/latest/download/Japa.Deepam.apk";
     private int screen = SCREEN_HOME;
     private LinearLayout navBar;
     private final java.util.List<TextView> navTexts = new java.util.ArrayList<>();
@@ -101,6 +105,8 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             "shiva", "vishnu", "devi", "ganapati", "murugan", "hanuman", "sastha", "guru", "general"
     };
     private boolean counterMode;
+    private boolean restoreCounter;
+    private int restoreScreen = SCREEN_HOME;
     private final int[] scrollPos = new int[4];
 
     private int count;
@@ -123,7 +129,12 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         // the folder he was reading stays open, even if Android closed this screen meanwhile
-        if (saved != null) openFolder = saved.getString("openFolder");
+        if (saved != null) {
+            openFolder = saved.getString("openFolder");
+            restoreCounter = saved.getBoolean("counterMode", false);
+            tab = saved.getInt("tab", TAB_MANTRAS);
+            restoreScreen = saved.getInt("screen", SCREEN_HOME);
+        }
         try {
             start();
         } catch (Throwable error) {
@@ -143,7 +154,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private void start() {
         prefs = new Prefs(this);
         prefs.migrateNamesOnce(this);
-        engineFix = prefs.migrateEngineOnce(this);
+        prefs.migrateEngineOnce(this, fix -> { });
         palette = Palette.of(this);
         count = prefs.count();
         shownLang = prefs.lang();
@@ -165,16 +176,27 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     /** Everything that reads data, storage or a service, after the first frame is on screen. */
     private void load() {
         try {
-            engineFix = prefs.migrateEngineOnce(this);
+            prefs.migrateEngineOnce(this, fix -> {
+                engineFix = fix;
+                if (fix == 2) {
+                    getWindow().getDecorView().postDelayed(() -> getWindow().getDecorView()
+                            .announceForAccessibility(getString(R.string.engine_cleared)), 800);
+                }
+            });
             mantras = new MantraStore(this, prefs);
             sandhya = new SandhyaStore(this);
             rebuildListSafely();
             refreshHome();
             refreshTexts();
-            if (engineFix == 2) {
-                getWindow().getDecorView().postDelayed(() -> getWindow().getDecorView()
-                        .announceForAccessibility(getString(R.string.engine_cleared)), 800);
+            // the screen he was on before the turn comes back, once the data is ready
+            final String folder = openFolder;
+            if (restoreScreen != SCREEN_HOME) showScreen(restoreScreen, false);
+            if (folder != null) {
+                // showScreen clears the folder on the way in, so it is put back and the list rebuilt
+                openFolder = folder;
+                rebuildListSafely();
             }
+            if (restoreCounter) showCounter();
         } catch (Throwable error) {
             JapaApp.writeCrash(this, Thread.currentThread(), error);
             showLoadProblem();
@@ -322,12 +344,19 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
                 insetLeft = insets.getSystemWindowInsetLeft();
                 insetRight = insets.getSystemWindowInsetRight();
             }
-            topBar.setPadding(insetLeft + Ui.dp(this, 16), insetTop + Ui.dp(this, 8),
-                    insetRight + Ui.dp(this, 16), Ui.dp(this, 4));
-            bottomRow.setPadding(insetLeft + Ui.dp(this, 16), Ui.dp(this, 4),
-                    insetRight + Ui.dp(this, 16), insetBottom + Ui.dp(this, 8));
-            listColumn.setPadding(insetLeft + Ui.dp(this, 16), Ui.dp(this, 4),
-                    insetRight + Ui.dp(this, 16), Ui.dp(this, 8));
+            // the recovery path can run before these exist, so never assume them
+            if (topBar != null) {
+                topBar.setPadding(insetLeft + Ui.dp(this, 16), insetTop + Ui.dp(this, 8),
+                        insetRight + Ui.dp(this, 16), Ui.dp(this, 4));
+            }
+            if (bottomRow != null) {
+                bottomRow.setPadding(insetLeft + Ui.dp(this, 16), Ui.dp(this, 4),
+                        insetRight + Ui.dp(this, 16), insetBottom + Ui.dp(this, 8));
+            }
+            if (listColumn != null) {
+                listColumn.setPadding(insetLeft + Ui.dp(this, 16), Ui.dp(this, 4),
+                        insetRight + Ui.dp(this, 16), Ui.dp(this, 8));
+            }
             if (navBar != null) {
                 navBar.setPadding(insetLeft + Ui.dp(this, 4), Ui.dp(this, 6),
                         insetRight + Ui.dp(this, 4), insetBottom + Ui.dp(this, 6));
@@ -1011,6 +1040,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         cell.setClickable(true);
         cell.setSelected(selected);
         cell.setPadding(Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4), 0);
+        cell.setMinimumHeight(Ui.dp(this, 48));      // a foot bar cell is never a sliver
         cell.setContentDescription(label
                 + (selected ? ", " + getString(R.string.tab_selected) : "")
                 + ", " + getString(R.string.tab_position, which + 1, 3));
@@ -1208,9 +1238,38 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         column.addView(moreRow(getString(R.string.settings), SettingsActivity.class));
         column.addView(moreRow(getString(R.string.help_title), HelpActivity.class));
         column.addView(moreRow(getString(R.string.about), AboutActivity.class));
+        column.addView(shareRow());
         scroll.addView(column, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return scroll;
+    }
+
+    /**
+     * Share sends a link to the newest build through the phone's own share sheet. The link is the
+     * fixed release address, so it keeps working for every build after this one.
+     */
+    private View shareRow() {
+        Button b = Ui.button(this, palette, getString(R.string.share_row), 0, true);
+        b.setContentDescription(getString(R.string.share_desc));
+        b.setOnClickListener(v -> shareApp());
+        Clicks.sound(b);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = Ui.dp(this, 10);
+        b.setLayoutParams(params);
+        return b;
+    }
+
+    private void shareApp() {
+        try {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            send.putExtra(Intent.EXTRA_TEXT,
+                    getString(R.string.share_text, getString(R.string.app_name), SHARE_LINK));
+            startActivity(Intent.createChooser(send, getString(R.string.share_chooser)));
+        } catch (Throwable ignored) {
+            // a phone with nothing to share to must not close the app
+        }
     }
 
     private View moreRow(String label, final Class<?> screenClass) {
@@ -1303,6 +1362,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
 
     private EditText mantraField(String initial, String hint) {
         EditText input = new EditText(this);
+        input.setContentDescription(hint);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         input.setText(initial == null ? "" : initial);
         input.setHint(hint);
@@ -1382,7 +1442,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         // the number lives in the line above the buttons, not on the button
         circle.setLabel("");
         circle.setDescription(getString(R.string.count_button_desc));
-        circle.setMalaRing(prefs.malaRing() && prefs.animations());
+        circle.setMalaRing(prefs.malaRing());          // the ring is drawn whatever the switch says
         circle.setMalaProgress(count);
         countLine.setText(countText);
         countLine.setContentDescription(getString(R.string.status_short, countText));
@@ -1414,7 +1474,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         if (malaDone) {
             // the end of a mala: the bell always, and the words when speech is on
             final int malas = count / target;
-            feedback.bell();
+            if (prefs.soundOn()) feedback.bell();
             if (prefs.vibrateEach()) feedback.vibrate(120);
             if (prefs.speakCount()) {
                 speak(malas == 1 ? getString(R.string.mala_one) : getString(R.string.mala_many, malas));
@@ -1534,14 +1594,25 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            // the volume keys count only where counting happens
-            if (event.getRepeatCount() == 0 && !dialogShowing && counterMode) onCount();
+            // the volume keys count only where counting happens; everywhere else they are the
+            // phone's own volume keys, so they must not be swallowed here
+            if (!counterMode) return super.onKeyDown(keyCode, event);
+            if (event.getRepeatCount() == 0 && !dialogShowing) onCount();
             return true;
         }
         return super.onKeyDown(keyCode, event);
     }
 
     /** Puts a running count into the library so it is never lost when the app is left. */
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("openFolder", openFolder);
+        out.putBoolean("counterMode", counterMode);
+        out.putInt("tab", tab);
+        out.putInt("screen", screen);
+    }
+
     private void autosave() {
         if (count <= 0) return;
         String id = prefs.activeId();
@@ -1556,12 +1627,6 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             prefs.setActive(id, name);
         }
         prefs.saveRecord(id, name, count);
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle out) {
-        super.onSaveInstanceState(out);
-        out.putString("openFolder", openFolder);
     }
 
     @Override
@@ -1606,6 +1671,9 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     protected void onResume() {
         super.onResume();
         openingChild = false;
+        // the count may have been changed outside this screen, by Library Continue or Restore
+        count = prefs.count();
+        if (circle != null) refreshTextsNow();
         if (homeLamp != null) {
             homeLamp.setRich(true);          // the lamp is always drawn; the switch governs movement only
             homeLamp.setAnimating(prefs.animations()

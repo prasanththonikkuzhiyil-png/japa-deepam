@@ -27,6 +27,7 @@ public class MantraReadingActivity extends SettingsActivity {
     private Button playButton;
     private Button nextButton;
     private Tts voice;
+    private MantraStore store;
     private boolean playing;
     private boolean speechProblem;
     private String spoken = "";
@@ -36,7 +37,8 @@ public class MantraReadingActivity extends SettingsActivity {
         column.removeAllViews();
         addTopBack(getString(R.string.back_short));
         final String id = getIntent().getStringExtra(EXTRA_ID);
-        MantraStore store = new MantraStore(this, prefs);
+        // parsed once for the screen: a page turn must not re-read the whole file
+        if (store == null) store = new MantraStore(this, prefs);
         final MantraStore.Mantra entry = store.byId(id);
         if (entry == null) {
             finish();
@@ -86,7 +88,7 @@ public class MantraReadingActivity extends SettingsActivity {
         if (prevButton != null) prevButton.setVisibility(View.GONE);
         if (nextButton != null) nextButton.setVisibility(View.GONE);
         if (playButton != null) {
-            playButton.setEnabled(read);
+            Ui.enabled(playButton, read);
             playButton.setText(getString(playing ? R.string.stop_label : R.string.play_label));
             playButton.setContentDescription(
                     getString(playing ? R.string.stop_label : R.string.play_label));

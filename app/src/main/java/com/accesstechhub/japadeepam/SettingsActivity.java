@@ -46,6 +46,10 @@ public class SettingsActivity extends Activity {
         super.onCreate(saved);
         prefs = new Prefs(this);
         palette = Palette.of(this);
+        if (prefs.keepScreenOn()) {
+            // reading screens are built on this frame too, so the setting holds there as well
+            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
         getWindow().setStatusBarColor(palette.bg);
         getWindow().setNavigationBarColor(palette.bg);
 

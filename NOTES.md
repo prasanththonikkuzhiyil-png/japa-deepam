@@ -245,3 +245,16 @@ Recorded from the user's instructions relayed through main. Newest first where i
   Animations = movement only.
 - build.sh N=61, build.gradle 61/61. Drive 1TF3ayxtFXq11N11KjFA_9vOgwrzDTWUr, md5 878a3dcb...,
   build 60 trashed (it had been published as 60, so this one is 61).
+
+## Build 62 (Share row + 20 audit fixes, 29 Dec 2026)
+- Share row in More below About: ACTION_SEND text/plain in createChooser, app name + fixed
+  releases/latest/download link, content description + tap sound. Help s1 names it.
+- Audit fixes 1-20 as in the commit message; notable: ring gate removed from refreshTexts,
+  count re-read in onResume, volume keys only in counter mode, bell follows soundOn,
+  KEEP_SCREEN_ON in SettingsActivity, rotation state in 4 readers + MainActivity
+  (restoreScreen/restoreCounter applied after load), About Back closes the panel, Ui.enabled
+  dims disabled buttons, readingLangChosen migration guard, migrateEngineOnce callback,
+  VedasStore.text() null helper, inset null checks, Tts.shutdown token bump, ParayanamStore
+  off-thread, HomeLamp inSampleSize 2, 48dp foot cells, field content descriptions, theme
+  #3B1410, 5 help/about text fixes, 16 unused strings + ic_more removed (287 strings each).
+- Drive 11EEyE0ROl6G7diL6yhzr-kF_jXYahpKm, md5 60fe53ea..., build 61 trashed.

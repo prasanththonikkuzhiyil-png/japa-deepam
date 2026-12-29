@@ -53,11 +53,15 @@ public class SandhyaReaderActivity extends SettingsActivity {
     private Button nextButton;
     private List<Page> pages = new ArrayList<>();
     private Tts voice;
+    private SandhyaStore store;
     private boolean playing;
     private boolean speechProblem;
 
     @Override
     protected void onCreate(Bundle saved) {
+        // restored before the frame is built, so the first frame is the page he was on
+        // a turn of the phone must not lose the page
+        if (saved != null) index = saved.getInt("index", 0);
         super.onCreate(saved);
         // a swipe right to left turns forward, a swipe left to right turns back
         Paging.swipes(scroller, this, this::nextPage, this::previousPage);
@@ -95,7 +99,8 @@ public class SandhyaReaderActivity extends SettingsActivity {
         addTopBack(getString(R.string.back_short));
 
         String id = getIntent().getStringExtra(EXTRA_ID);
-        SandhyaStore store = new SandhyaStore(this);
+        // parsed once for the screen: a page turn must not re-read the whole file
+        if (store == null) store = new SandhyaStore(this);
         SandhyaStore.Entry e = store.byId(id == null ? "" : id);
         if (e == null) {
             finish();
@@ -165,10 +170,10 @@ public class SandhyaReaderActivity extends SettingsActivity {
 
     /** What the three bar buttons do on this page: back a page, on a page, read the page. */
     private void bar(boolean back, boolean on, boolean read) {
-        if (prevButton != null) prevButton.setEnabled(back);
-        if (nextButton != null) nextButton.setEnabled(on);
+        Ui.enabled(prevButton, back);
+        Ui.enabled(nextButton, on);
         if (playButton != null) {
-            playButton.setEnabled(read);
+            Ui.enabled(playButton, read);
             playButton.setText(getString(playing ? R.string.stop_label : R.string.play_label));
             playButton.setContentDescription(
                     getString(playing ? R.string.stop_label : R.string.play_label));
@@ -340,5 +345,11 @@ public class SandhyaReaderActivity extends SettingsActivity {
             case "verified-text-single-source-for-the-malayalam-verse": return R.string.ver_single_source;
             default: return R.string.ver_unverified;
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("index", index);
     }
 }

@@ -129,6 +129,16 @@ public final class Ui {
     }
 
     /** A button for the bar at the foot: one line, and the text shrinks rather than wrapping. */
+    /**
+     * A button that cannot be used right now is dimmed as well as disabled, so it is not mistaken
+     * for a live one; enabled puts it back to full strength.
+     */
+    public static void enabled(Button b, boolean on) {
+        if (b == null) return;
+        b.setEnabled(on);
+        b.setAlpha(on ? 1f : 0.38f);
+    }
+
     public static Button barButton(Context c, Palette p, CharSequence label) {
         Button b = button(c, p, label, 0, false);
         b.setSingleLine(true);

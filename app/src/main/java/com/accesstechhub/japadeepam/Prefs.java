@@ -31,7 +31,9 @@ public final class Prefs {
         if (!sp.getBoolean("readingLangMlOnce", false)) {
             // the reading language used to start as Sanskrit. It starts as Malayalam now, so an
             // install that never chose one is moved over once, and a chosen language is kept.
-            if ("sa".equals(sp.getString("readingLang", "ml"))) {
+            if (!sp.getBoolean("readingLangChosen", false)
+                    && "sa".equals(sp.getString("readingLang", "ml"))) {
+                // only an install that never chose one is moved; a chosen Sanskrit stays chosen
                 sp.edit().putString("readingLang", "ml").apply();
             }
             sp.edit().putBoolean("readingLangMlOnce", true).apply();
@@ -99,11 +101,16 @@ public final class Prefs {
      * name belongs. Resolve it once: label -> that engine's internal name, unknown -> the
      * phone default. Returns 0 when nothing changed, 1 when resolved, 2 when cleared.
      */
-    public int migrateEngineOnce(Context c) {
-        if (sp.getBoolean("engineMigrated1", false)) return 0;
+    /**
+     * Asks the phone which engines it has, once, and answers when the engine has replied: 0 for
+     * nothing to do, 1 for a stored name that was fixed, 2 for an engine that is gone. It answers
+     * from the callback, because that is the only place the real outcome is known.
+     */
+    public void migrateEngineOnce(Context c, java.util.function.IntConsumer answer) {
+        if (sp.getBoolean("engineMigrated1", false)) { answer.accept(0); return; }
         final String stored = engine();
         sp.edit().putBoolean("engineMigrated1", true).apply();
-        if (stored == null) return 0;
+        if (stored == null) { answer.accept(0); return; }
         final int[] outcome = {0};
         try {
             final android.speech.tts.TextToSpeech[] holder = new android.speech.tts.TextToSpeech[1];
@@ -139,9 +146,11 @@ public final class Prefs {
                 try {
                     holder[0].shutdown();
                 } catch (Throwable ignored) { }
+                answer.accept(outcome[0]);
             });
-        } catch (Throwable ignored) { }
-        return outcome[0];
+        } catch (Throwable ignored) {
+            answer.accept(0);
+        }
     }
 
     public String voiceName() { return sp.getString("voiceName", null); }
@@ -158,7 +167,9 @@ public final class Prefs {
     /** The language the entry itself is read in: "sa", "ml" or "en". */
     public String readingLang() { return sp.getString("readingLang", "ml"); }
 
-    public void setReadingLang(String l) { sp.edit().putString("readingLang", l).apply(); }
+    public void setReadingLang(String l) {
+        sp.edit().putString("readingLang", l).putBoolean("readingLangChosen", true).apply();
+    }
 
     /**
      * The language the count is spoken in. Separate from the app's own language; it is

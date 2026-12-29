@@ -457,6 +457,9 @@ public class Tts {
     }
 
     public void shutdown() {
+        // a new token first, so the 3 second watchdog cannot speak for a screen that has closed
+        token++;
+        ready = false;
         try {
             if (tts != null) {
                 tts.stop();
