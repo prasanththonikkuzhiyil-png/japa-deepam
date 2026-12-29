@@ -16,16 +16,20 @@ import android.view.View;
  * It is decoration. It carries no content description, cannot take focus and announces nothing, so
  * a screen reader never sees it.
  *
- * The flame breathes with one animator on two properties: its alpha eases between 0.75 and 1.0 and
- * its size between 0.985 and 1.0 of full, and it sways a pixel or two, so it reads as a living
- * flame. The animator runs only while Home is on screen with graphics on, and it is never started
- * when graphics is off or the phone has Remove animations on.
+ * The flame flickers. Each frame its height, its width and its brightness move by a few percent,
+ * the tip sways and the base stays put, and now and then it dips deeper for a moment - three
+ * components at rates that do not line up, so the eye never finds a cycle to lock on to. It stays
+ * inside the artwork it is drawn in, so nothing else on the screen moves or reflows. The animator
+ * runs only while Home is on screen with graphics on, and it is never started when graphics is off
+ * or the phone has Remove animations on; then the flame is drawn still at its own size.
  */
 public class HomeLamp extends View {
 
-    private static final long BREATH_MS = 1600;
-    private static final float FLAME_ALPHA_LOW = 0.75f;
-    private static final float FLAME_SCALE_LOW = 0.985f;
+    private static final double TAU = Math.PI * 2;
+    /** How far the flame may move: a few percent, so it stays inside its own artwork. */
+    private static final float HEIGHT_LOW = 0.94f, HEIGHT_HIGH = 1.035f;
+    private static final float WIDTH_LOW = 0.95f, WIDTH_HIGH = 1.03f;
+    private static final float BRIGHT_LOW = 0.80f;
     /** Where the flame sits in the layer, as a share of the height: the lamp's bowl. */
     private static final float FLAME_Y = 0.83f;
     /** The two images are drawn for this width, and the glow starts this far down the height. */
@@ -50,12 +54,16 @@ public class HomeLamp extends View {
     /** Half resolution: the artwork is drawn at screen size, and half of it is still sharp. */
     private static final int SAMPLE = 2;
 
-    private android.animation.ValueAnimator breath;
+    private android.animation.ValueAnimator flicker;
     private android.animation.ValueAnimator lightUp;
     /** 0 while the flame is being lit, 1 once it is burning. */
     private float lit = 1f;
-    private float t = 0.5f;                 // 0 = smallest and dimmest, 1 = full
-    private float swayPx = 1.5f;
+    /** This frame's flame: height, width, brightness, and how far the tip is leaning. */
+    private float heightS = 1f, widthS = 1f, bright = 1f, tipSway = 0f;
+    private long flickerStartNs;
+    private final java.util.Random random = new java.util.Random();
+    /** When the next deeper flicker is due, how long it lasts and how deep it goes, in seconds. */
+    private double nextDeepAt = 0.6, deepUntil = 0, deepLength = 0, deepStrength = 0;
 
     public HomeLamp(Context c) {
         super(c);
@@ -64,7 +72,6 @@ public class HomeLamp extends View {
         setClickable(false);
         setLongClickable(false);
         setSoundEffectsEnabled(false);
-        swayPx = Math.max(1f, getResources().getDisplayMetrics().density * 1.5f);
         paint.setAlpha(255);
     }
 
@@ -105,7 +112,7 @@ public class HomeLamp extends View {
 
     /**
      * The flame comes in as if the lamp were being lit: it grows from nothing to full in about
-     * two thirds of a second, then settles into the same breath it has on Home.
+     * two thirds of a second, then settles into the same flicker it has on Home.
      */
     public void lightUp() {
         if (lightUp != null) lightUp.cancel();
@@ -121,7 +128,7 @@ public class HomeLamp extends View {
         setAnimating(true);
     }
 
-    /** On starts the breath; off stops it dead and leaves the flame at its still size. */
+    /** On starts the flicker; off stops it dead and leaves the flame still at its drawn size. */
     public void setAnimating(boolean on) {
         if (!on && lightUp != null) {
             lightUp.cancel();
@@ -129,25 +136,69 @@ public class HomeLamp extends View {
             lit = 1f;
         }
         if (on) {
-            if (breath != null) return;
-            breath = android.animation.ValueAnimator.ofFloat(0f, 1f);
-            breath.setDuration(BREATH_MS);
-            breath.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            breath.setRepeatMode(android.animation.ValueAnimator.REVERSE);
-            breath.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-            breath.addUpdateListener(a -> {
-                t = (float) a.getAnimatedValue();
-                invalidate();
-            });
-            breath.start();
+            if (flicker != null) return;
+            flickerStartNs = System.nanoTime();
+            nextDeepAt = 0.6;
+            deepUntil = 0;
+            flicker = android.animation.ValueAnimator.ofFloat(0f, 1f);
+            flicker.setDuration(20000);
+            flicker.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            flicker.setRepeatMode(android.animation.ValueAnimator.RESTART);
+            // one tick per frame; what the flame does is worked out from the clock, not from this
+            flicker.addUpdateListener(a -> tick());
+            flicker.start();
         } else {
-            if (breath != null) {
-                breath.cancel();
-                breath = null;
+            if (flicker != null) {
+                flicker.cancel();
+                flicker = null;
             }
-            t = 0.5f;
+            heightS = 1f;
+            widthS = 1f;
+            bright = 1f;
+            tipSway = 0f;
             invalidate();
         }
+    }
+
+    /**
+     * Works out this frame of the flame. Three components at rates that do not line up give several
+     * small changes a second with no cycle to see, and a deeper dip now and then, a fifth of a
+     * second long, the way a wick flame moves. Everything stays within a few percent of full.
+     */
+    private void tick() {
+        double s = (System.nanoTime() - flickerStartNs) / 1e9;
+        if (s >= nextDeepAt) {
+            deepLength = 0.10 + random.nextDouble() * 0.12;
+            deepUntil = s + deepLength;
+            deepStrength = 0.55 + random.nextDouble() * 0.45;
+            nextDeepAt = deepUntil + 1.1 + random.nextDouble() * 1.9;
+        }
+        double h = 1 + 0.030 * Math.sin(TAU * 4.7 * s)
+                + 0.018 * Math.sin(TAU * 7.9 * s + 1.3)
+                + 0.010 * Math.sin(TAU * 12.7 * s + 2.9);
+        double w = 1 + 0.024 * Math.sin(TAU * 5.3 * s + 0.7)
+                + 0.015 * Math.sin(TAU * 9.1 * s + 2.1);
+        double b = 1 - 0.055 * (0.5 + 0.5 * Math.sin(TAU * 6.1 * s + 0.4))
+                - 0.045 * (0.5 + 0.5 * Math.sin(TAU * 11.3 * s + 1.9));
+        double sway = 0.62 * Math.sin(TAU * 2.9 * s + 0.2)
+                + 0.38 * Math.sin(TAU * 5.1 * s + 1.6);
+        if (s < deepUntil) {
+            double p = 1 - (deepUntil - s) / deepLength;    // 0 to 1 across the dip
+            double k = Math.sin(Math.PI * p) * deepStrength;
+            h -= 0.045 * k;
+            w -= 0.030 * k;
+            b -= 0.15 * k;
+            sway += 0.70 * k;
+        }
+        heightS = clamp(h, HEIGHT_LOW, HEIGHT_HIGH);
+        widthS = clamp(w, WIDTH_LOW, WIDTH_HIGH);
+        bright = clamp(b, BRIGHT_LOW, 1.0f);
+        tipSway = (float) (sway * 0.028);   // a lean of the tip, about two percent of its height
+        invalidate();
+    }
+
+    private static float clamp(double v, float low, float high) {
+        return (float) Math.max(low, Math.min(high, v));
     }
 
     private Bitmap decode(int res, int sampleSize) {
@@ -211,18 +262,19 @@ public class HomeLamp extends View {
             canvas.drawBitmap(lamp, null, art, paint);
         }
         if (flame != null) {
-            float ease = t * t * (3f - 2f * t);                  // smooth in and out
-            int alpha = Math.round(255f * (FLAME_ALPHA_LOW + (1f - FLAME_ALPHA_LOW) * ease)
-                    * Math.max(0f, Math.min(1f, lit)));
-            float grow = (FLAME_SCALE_LOW + (1f - FLAME_SCALE_LOW) * ease)
-                    * (0.85f + 0.15f * Math.max(0f, Math.min(1f, lit)));
+            float litNow = Math.max(0f, Math.min(1f, lit));
+            int alpha = Math.round(255f * bright * litNow);
+            float grow = 0.85f + 0.15f * litNow;                 // the lighting-up moment
             float cx = w / 2f;
             float cy = art.top + art.height() * FLAME_Y;
-            float dx = swayPx * (ease * 2f - 1f);                // a pixel or two, left and right
+            // it grows and shrinks from its own base, and the tip leans; the base never moves, so the
+            // flame stays where the wick is and inside the artwork it is drawn in
+            float baseY = cy + art.height() * 0.06f;
             int saved = canvas.save();
-            canvas.translate(cx + dx, cy);
-            canvas.scale(grow, grow);
-            canvas.translate(-cx, -cy);
+            canvas.translate(cx, baseY);
+            canvas.scale(widthS * grow, heightS * grow);
+            canvas.skew(tipSway, 0f);
+            canvas.translate(-cx, -baseY);
             paint.setAlpha(alpha);
             canvas.drawBitmap(flame, null, art, paint);
             canvas.restoreToCount(saved);

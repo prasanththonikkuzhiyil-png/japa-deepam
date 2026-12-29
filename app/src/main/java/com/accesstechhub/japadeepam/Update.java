@@ -28,6 +28,12 @@ import java.net.URL;
  * check it really is this app, then hand it to the system installer so it installs over the old
  * one and every count and setting stays.
  *
+ * The newest release is read from the small version.json every release carries, because that is a
+ * plain file with no rate limit. GitHub's API allows sixty calls an hour per address, and on a
+ * carrier's shared address that runs out while nothing is wrong, which is what happened to the
+ * owner on build 77. The API is still asked when that file cannot be read, so an older release with
+ * no version.json still works.
+ *
  * Nothing is published into the repository until the owner says so, so a repository with no
  * releases yet answers "up to date" rather than an error.
  */
@@ -35,6 +41,14 @@ final class Update {
 
     /** The public repository that will hold the releases. */
     static final String REPO = "prasanththonikkuzhiyil-png/japa-deepam";
+    /**
+     * The file the release carries: {"build":78,"version":"78","apk":"Japa.Deepam.apk","url":"...",
+     * "notes":"Build 78"}. The same address for every release, so nothing here changes when a build
+     * is published, and no rate limit.
+     */
+    private static final String VERSION_JSON =
+            "https://github.com/" + REPO + "/releases/latest/download/version.json";
+    /** The fallback: the API, for a release that carries no version.json. */
     private static final String LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
     private static final String APK = "JapaDeepam-update.apk";
 
@@ -106,7 +120,49 @@ final class Update {
         }, "update-check").start();
     }
 
-    private static Found ask() throws Exception {
+    /**
+     * version.json first, the API only if that file cannot be read. Only a real answer from the file
+     * counts: anything less falls through, and if the API fails too the check is a failure.
+     */
+    private static Found ask() {
+        try {
+            Found fromFile = askVersionFile();
+            if (fromFile != null) return fromFile;
+        } catch (Throwable ignored) {
+            // the file is not there, or not readable: the API may still answer
+        }
+        try {
+            return askApi();
+        } catch (Throwable t) {
+            return new Found(0, "", "", true);
+        }
+    }
+
+    /**
+     * The release's own version.json: build and url are all it needs. Answers null when the file is
+     * not there or does not carry a build and an apk address, so the API is asked instead.
+     */
+    private static Found askVersionFile() throws Exception {
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(VERSION_JSON).openConnection();
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(15000);
+            conn.setRequestProperty("User-Agent", "JapaDeepam");
+            conn.setInstanceFollowRedirects(true);
+            if (conn.getResponseCode() != 200) return null;
+            JSONObject file = new JSONObject(read(conn.getInputStream()));
+            int build = file.optInt("build", 0);
+            String url = file.optString("url", "").trim();
+            if (build <= 0 || url.isEmpty()) return null;
+            return new Found(build, url, file.optString("notes", ""), false);
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    /** The older way: GitHub's API, for a release that carries no version.json. */
+    private static Found askApi() throws Exception {
         HttpURLConnection conn = null;
         try {
             conn = (HttpURLConnection) new URL(LATEST).openConnection();

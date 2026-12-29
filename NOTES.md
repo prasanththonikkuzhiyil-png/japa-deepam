@@ -618,3 +618,51 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,998,924 bytes, md5 c8296bae4ae8592915dc0bf6e71a5640,
   sha256 7339446bd65f0e2666e5663ba467372a0c8c267b1f5fcfd15b1ecd64a531c858,
   signer 3274fc81...337d.
+- Housekeeping, from the release of this build: the source tarball must keep the archive root layout
+  builds 61-77 had - the tree itself at the archive root (./NOTES.md, ./app/...), not nested inside a
+  JapaMala/ folder. Build 78 was first packed nested and had to be stripped before it could be
+  pushed; it is repacked at the root now. Pack with:
+  tar --exclude=.git --exclude=build --exclude=out --exclude=release --exclude='*.apk'
+  --exclude='*.jks' -czf japa-deepam-build<N>-source.tar.gz -C /workspace/JapaMala .
+- The git tree hash (git rev-parse HEAD^{tree}) is not a check on the archive: it hashes git's own
+  object layout, so comparing it with an unpacked tarball can never close. It is no longer reported
+  as one. The comparable check is the archive content hash: extract the tarball, then
+  find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum.
+## Build 79 (the Gita's Malayalam in Kerala orthography, a burning flame, and an update check that works, 29 Dec 2026)
+
+- Gita data: assets/gita/ replaced with the 19 files main sent. Checked against build 78's own files
+  verse by verse: 701 verses, the malayalam field changed in 403 of them, and dev, latin, english,
+  meaning_ml, source, verification, the verse keys and every chapter-level field are identical.
+  index.json is byte-identical. No verse has an empty malayalam. Counts unchanged: 18 chapters,
+  701 verses.
+- The flame burns now instead of breathing. HomeLamp.tick() works out every frame from the clock:
+  three height components (4.7, 7.9 and 12.7 a second), two width components, two brightness
+  components, and a two-component tip lean, at rates that do not line up so the eye never finds a
+  cycle. Every 1.1 to 3.0 seconds a deeper flicker of 0.10 to 0.22 seconds dips it further. Height
+  stays inside 0.940-1.035, width inside 0.950-1.030, brightness 0.80-1.00, and the tip leans by at
+  most about 0.04 of its height, so the flame moves by about 27 px up and 34 px sideways inside a
+  full-size artwork that has 1377 px of room above the flame: nothing else on the screen moves or
+  reflows. It is drawn from its base, so the wick end stays put.
+- The flicker lives in HomeLamp, not in a screen, so Home and the welcome screen both get it and
+  neither can drift: WelcomeActivity already builds its own HomeLamp and calls lightUp. Both stay
+  under the same switches - Animations off, or the phone's Remove animations setting on, means a
+  still flame on both, drawn at its own size. The lighting-up moment is unchanged (650 ms, then the
+  flicker carries on).
+- Update check: Update.askVersionFile() reads
+  https://github.com/prasanththonikkuzhiyil-png/japa-deepam/releases/latest/download/version.json
+  and takes build and url from it (also notes), with no content-type check because GitHub serves it
+  as application/octet-stream on the final hop. A file that is missing, unreadable, or carries no
+  build or no url falls through to the API call, which is unchanged. Both failing is a failure:
+  About's Check for updates then says "Could not reach the server. Try again in a moment." /
+  "സെർവറിലേക്ക് എത്താനായില്ല. അൽപ്പസമയത്തിനു ശേഷം വീണ്ടും ശ്രമിക്കുക." instead of claiming the app is up
+  to date. Home stays silent on failure, and the row, Download, Close, the once-a-session rule and
+  the only-when-older rule are untouched.
+- Words: help_s1_body, help_s10_body and animations_desc in both languages now say the flame
+  flickers / തിരി ഇളകി കത്തുന്നു instead of breathing.
+- Resolved from the APK: Mantras 55, Nitya Namam 35 listed of 38, Recitations 7, Vedas 20,176,
+  Gita 18 chapters and 701 verses with 403 Malayalam changes present, check-duplicates.py reporting
+  the same five numbers and "no text is duplicated across the sections".
+- build.sh N=79, app/build.gradle 79/79.
+- APK 6,998,924 bytes, md5 6884c39682c7f3d48a7bc613be16ebfb,
+  sha256 5564e656a1ae318359a59234d12d66eeb5c76363dcd4959fac73e61b7d34958e,
+  signer 3274fc81...337d.
