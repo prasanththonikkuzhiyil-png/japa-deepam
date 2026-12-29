@@ -188,8 +188,7 @@
    "verses_ref": "rama_namam",
    "title_ml": "ശ്രീരാമ സന്ധ്യാനാമം",
    "deity_key": "vishnu",
-   "evening_subgroup": "g1",
-   "script_note": "Malayalam composition, so there is no Devanagari form. The Malayalam is the original; the Latin line is its transliteration."
+   "evening_subgroup": "g1"
   },
   {
    "id": "rama_nama_short",
@@ -272,8 +271,7 @@
    "verification": "verified",
    "title_ml": "അമ്മേ നാരായണ",
    "deity_key": "devi",
-   "evening_subgroup": "g1",
-   "script_note": "Malayalam chant, not Sanskrit, so there is no Devanagari form. The Malayalam is the original."
+   "evening_subgroup": "g1"
   },
   {
    "id": "swamiye_saranam",
@@ -293,8 +291,7 @@
    "verification": "verified",
    "title_ml": "സ്വാമിയേ ശരണമയ്യപ്പാ",
    "deity_key": "sastha",
-   "evening_subgroup": "g1",
-   "script_note": "Malayalam chant, not Sanskrit, so there is no Devanagari form. The Malayalam is the original."
+   "evening_subgroup": "g1"
   },
   {
    "id": "sree_rama_sandhya_namam_printed",
@@ -318,8 +315,7 @@
    "verses_ref": "rama_namam_printed",
    "title_ml": "ശ്രീരാമ സന്ധ്യാനാമം (അച്ചടി പാഠം)",
    "deity_key": "vishnu",
-   "evening_subgroup": "g1",
-   "script_note": "Malayalam composition, so there is no Devanagari form. The Malayalam is the original."
+   "evening_subgroup": "g1"
   },
   {
    "id": "household_sequence",
@@ -337,7 +333,7 @@
    "title_ml": "സന്ധ്യാനാമം (ശ്ലോകക്രമം)",
    "deity_key": "general",
    "evening_subgroup": "g2",
-   "script_note": "All 28 steps already carry their own Devanagari; the sequence entry itself needs none."
+   "no_meaning_expected": true
   },
   {
    "id": "daivadasakam",
@@ -356,7 +352,7 @@
    "title_ml": "ദൈവദശകം",
    "deity_key": "general",
    "evening_subgroup": "g3",
-   "script_note": "Malayalam composition by Sree Narayana Guru, so there is no Devanagari form. The Malayalam is the original."
+   "no_meaning_expected": true
   },
   {
    "id": "harivarasanam",
@@ -374,7 +370,7 @@
    "title_ml": "ഹരിവരാസനം",
    "deity_key": "sastha",
    "evening_subgroup": "g3",
-   "script_note": "Malayalam composition, so there is no Devanagari form. The Malayalam is the original."
+   "no_meaning_expected": true
   },
   {
    "id": "harinama_kirtan",
@@ -391,7 +387,7 @@
    "title_ml": "ഹരിനാമകീർത്തനം",
    "deity_key": "vishnu",
    "evening_subgroup": "g3",
-   "script_note": "Malayalam nama singing with no fixed text, so there is no Devanagari form."
+   "no_meaning_expected": true
   },
   {
    "id": "ganapati_dusk_nama",

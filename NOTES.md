@@ -467,3 +467,24 @@ Recorded from the user's instructions relayed through main. Newest first where i
 - APK 6,751,791 bytes, md5 4984ebcbd2070bf551585be99cb3e539,
   sha256 8817b75e36b6c86f6b6300b753b4222bf18f9573fe0f6b70ee292542a837da18,
   signer 3274fc81...337d. assets/sandhya.json in the APK eaf9440de513f988b7bdf6482d3cea056d58bb44bee34eb35f5845e69806bc03.
+
+## Build 73 (bookkeeping off the page, 29 Dec 2026)
+- script_note removed from the data: it was on eight entries (sree_rama_sandhya_namam, amme_narayana,
+  swamiye_saranam, sree_rama_sandhya_namam_printed, household_sequence, daivadasakam, harivarasanam,
+  harinama_kirtan). The word now appears only inside research_notes prose, which the app never reads.
+- SandhyaStore.Entry lost scriptNote; SandhyaReaderActivity stopped rendering it as a caption under
+  the name. The class comment no longer mentions it.
+- New data flag no_meaning_expected on the four pointer entries (household_sequence, daivadasakam,
+  harivarasanam, harinama_kirtan). SandhyaReaderActivity's pointer branch now skips the
+  "No meaning is available for this page." line when the flag is set; every other page keeps the
+  line exactly as it was.
+- The other three pointers are read in Recitations, where every one of their pages carries both
+  meanings, so the line never showed there; the flag is in place for them all the same.
+- Confirmed: entries 40, evening subgroups 4, no entry carries script_note, the flag on exactly the
+  four pointer ids, Mantras 55, Recitations 7, Vedas 20176.
+- No other data, string, Help text or layout change. Assets changed: sandhya.json only.
+- build.sh N=73, app/build.gradle 73/73.
+- APK 6,751,791 bytes, md5 ec99b6fa81acedce14a524b9ddab7866,
+  sha256 e2199a26bb5a606f8aff19d986f5cede168b0a17f4642d879b6a7aca0560e6a6,
+  signer 3274fc81...337d. assets/sandhya.json in the APK
+  b2f748fea0d438938d4d4f0061ca04a6f6b69f98d089cd2a0c4ffc7008ac2437.

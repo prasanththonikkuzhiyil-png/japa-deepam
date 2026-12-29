@@ -18,9 +18,8 @@ import java.util.Map;
  * the text in every script the data has (the chosen reading language first), then the meaning in
  * the chosen language, then the page number. Reading only: nothing here is counted.
  *
- * Where the text is a Malayalam or Tamil composition the data carries no Devanagari, and its own
- * script_note says why; the page then shows the Malayalam and the Latin line, with the note under
- * the name, and no empty script.
+ * Where the text is a Malayalam or Tamil composition the data carries no Devanagari; the page then
+ * shows the Malayalam and the Latin line, and no empty script.
  *
  * The page is turned by Previous and Next in the bar at the foot, by a horizontal swipe, or by the
  * two page actions a screen reader offers. The bar also carries Play, which reads the page aloud.
@@ -126,9 +125,6 @@ public class SandhyaReaderActivity extends SettingsActivity {
         title.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 6));
         column.addView(title);
 
-        // why this text has no Devanagari, in the data's own words, where the reader wonders
-        if (!e.scriptNote.trim().isEmpty()) column.addView(caption(e.scriptNote));
-
         // the household sequence has its own screen, which steps through all 28
         if (!e.stepsRef.isEmpty() || "household_sequence".equals(e.id)) {
             pages = new ArrayList<>();
@@ -142,8 +138,9 @@ public class SandhyaReaderActivity extends SettingsActivity {
             params.topMargin = Ui.dp(this, 10);
             column.addView(open, params);
             String meaning = Reading.meaningOf(lang, e.meaningEn, e.meaningMl);
+            // a pointer into a longer text carries no meaning of its own by design: no line about it
             if (!meaning.isEmpty()) column.addView(body(meaning));
-        else column.addView(caption(getString(R.string.meaning_missing_page)));
+            else if (!e.noMeaningExpected) column.addView(caption(getString(R.string.meaning_missing_page)));
             bar(false, false, false);
             applyAnimations();
             return;

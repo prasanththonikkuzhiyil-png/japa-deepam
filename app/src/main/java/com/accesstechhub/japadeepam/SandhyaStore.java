@@ -64,7 +64,12 @@ public class SandhyaStore {
     public static class Entry {
         public final String id, mode, group, deityKey, nameEn, nameMl, titleMl, who, when, form, repetition, textNote,
                 firstStanza, dev, ml, transliteration, meaningEn, meaningMl, source, verification,
-                stepsRef, versesRef, variantOf, differences, scriptNote, eveningSubgroup;
+                stepsRef, versesRef, variantOf, differences, eveningSubgroup;
+        /**
+         * True where the entry is a pointer into a longer text and carries no meaning of its own by
+         * design, so the page does not tell the reader a meaning is missing.
+         */
+        public final boolean noMeaningExpected;
 
         Entry(JSONObject o) {
             id = o.optString("id", "");
@@ -82,7 +87,7 @@ public class SandhyaStore {
             textNote = o.optString("text_note", "");
             firstStanza = o.optString("first_stanza_malayalam", "");
             // the Sanskrit verses carry their Devanagari; the Malayalam and Tamil compositions
-            // carry none, and their script_note says why
+            // carry none, so the page shows the Malayalam and the Latin line and no empty script
             dev = o.optString("devanagari", "");
             ml = o.optString("malayalam", "");
             transliteration = o.optString("transliteration", "");
@@ -94,8 +99,8 @@ public class SandhyaStore {
             versesRef = o.optString("verses_ref", "");
             variantOf = o.optString("variant_of", "");
             differences = o.optString("differences", "");
-            scriptNote = o.optString("script_note", "");
             eveningSubgroup = o.optString("evening_subgroup", "");
+            noMeaningExpected = o.optBoolean("no_meaning_expected", false);
             // deliberately not read: "duration". No time or bead count is shown for these.
         }
 
