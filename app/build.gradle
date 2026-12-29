@@ -16,9 +16,9 @@ android {
     signingConfigs {
         release {
             storeFile file("../keystore/tasbeeh-release.jks")
-            storePassword "tasbeeh2026"
+            storePassword System.getenv("KS_PASS") ?: ""
             keyAlias "tasbeeh"
-            keyPassword "tasbeeh2026"
+            keyPassword System.getenv("KS_PASS") ?: ""
         }
     }
 

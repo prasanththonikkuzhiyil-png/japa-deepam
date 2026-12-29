@@ -10,6 +10,7 @@ JDK=/tmp/tc/tools/jdk-17.0.12+7
 export JAVA_HOME=$JDK
 export PATH=$JDK/bin:$PATH
 KS=/workspace/TasbeehApp/keystore/tasbeeh-release.jks
+: "${KS_PASS:?KS_PASS must be set}"
 N=58
 OUT="/workspace/out/Japa Deepam $N.apk"
 
@@ -46,7 +47,7 @@ cp build/base.apk build/unsigned.apk
 echo "== align + sign"
 $BT/zipalign -p -f 4 build/unsigned.apk build/aligned.apk
 mkdir -p /workspace/out
-$BT/apksigner sign --ks "$KS" --ks-pass pass:tasbeeh2026 --key-pass pass:tasbeeh2026 \
+$BT/apksigner sign --ks "$KS" --ks-pass env:KS_PASS --key-pass env:KS_PASS \
   --ks-key-alias tasbeeh --out "$OUT" build/aligned.apk
 
 echo "== result"

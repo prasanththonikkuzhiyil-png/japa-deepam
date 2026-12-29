@@ -88,7 +88,7 @@ Recorded from the user's instructions relayed through main. Newest first where i
 ## Build environment
 
 - `bash build.sh` (sets N). aapt2/javac/d8/zipalign/apksigner under /tmp/bt/android-14; platform /workspace/sdk/platforms/android-34; JDK /tmp/tc/tools/jdk-17.0.12+7.
-- Keystore /workspace/TasbeehApp/keystore/tasbeeh-release.jks, alias tasbeeh, pass tasbeeh2026.
+- Keystore /workspace/TasbeehApp/keystore/tasbeeh-release.jks, alias tasbeeh, password from the KS_PASS environment variable.
 - Output /workspace/out/Japa Deepam <N>.apk.
 
 ## Build 37: Home and the reading language
