@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the two page moves a reading screen offers as accessibility actions -->
+    <item name="page_next_action" type="id" />
+    <item name="page_previous_action" type="id" />
+</resources>

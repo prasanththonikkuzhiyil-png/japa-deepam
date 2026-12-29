@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One theme for both system modes: the icon's deep green, gold accents. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1B332D</item>
+        <item name="android:colorBackground">#1B332D</item>
+        <item name="android:statusBarColor">#1B332D</item>
+        <item name="android:navigationBarColor">#1B332D</item>
+        <item name="android:colorAccent">#E2C07A</item>
+        <item name="android:colorPrimary">#1B332D</item>
+        <item name="android:textColorPrimary">#F7F0DE</item>
+        <item name="android:textColorSecondary">#C9DCD3</item>
+    </style>
+</resources>

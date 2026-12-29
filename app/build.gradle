@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.accesstechhub.japadeepam'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.accesstechhub.japadeepam"
+        minSdk 29
+        targetSdk 34
+        versionCode 5
+        versionName "5"
+        resConfigs "en", "ml"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/tasbeeh-release.jks")
+            storePassword "tasbeeh2026"
+            keyAlias "tasbeeh"
+            keyPassword "tasbeeh2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint { abortOnError false }
+}
