@@ -237,3 +237,11 @@ Recorded from the user's instructions relayed through main. Newest first where i
   and flame at rest (t=0.5, lit=1 -> 99.25% size, 87% alpha), no breathing.
 - WelcomeActivity already passed true; unchanged. No other change.
 - Drive 1TxCd_6tymAb3qs8754yvsoafCdV8V9uu, md5 7e703cd0..., 59 trashed.
+
+## Build 61 (ring always drawn + three strings, 29 Dec 2026)
+- CircleCountView line ~285: ring = malaRing (was malaRing && graphics). graphics still gates
+  the bead fade at line 201 with animations. Drawing now independent of the switch.
+- help_s1_body, help_s10_body, animations_desc rewritten in EN+ML: lamp and ring always drawn,
+  Animations = movement only.
+- build.sh N=61, build.gradle 61/61. Drive 1TF3ayxtFXq11N11KjFA_9vOgwrzDTWUr, md5 878a3dcb...,
+  build 60 trashed (it had been published as 60, so this one is 61).

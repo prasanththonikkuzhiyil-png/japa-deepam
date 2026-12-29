@@ -282,7 +282,8 @@ public class CircleCountView extends View {
         float beadR = Math.max(Ui.dp(getContext(), 1.3f),
                 Math.min(Ui.dp(getContext(), 4f), spacing * 0.36f));
         float beadRingR = half - beadR - Ui.dp(getContext(), 1);
-        boolean ring = malaRing && graphics;
+        // the ring is always drawn when the mala ring is on; the switch governs only its movement
+        boolean ring = malaRing;
         float r = ring
                 ? beadRingR - beadR - Ui.dp(getContext(), 10)
                 : half - ringWidth;
