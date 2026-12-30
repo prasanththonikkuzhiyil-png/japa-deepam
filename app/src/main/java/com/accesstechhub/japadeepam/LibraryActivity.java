@@ -153,6 +153,13 @@ public class LibraryActivity extends Activity {
                 .setMessage(getString(R.string.delete_message, name))
                 .setPositiveButton(R.string.yes, (d, w) -> {
                     prefs.deleteRecord(id);
+                    // if this is the japa on the counter, the counter goes with it: an active id
+                    // left behind would put the deleted japa back on the next autosave, and a count
+                    // left behind would be saved again under a newly generated name
+                    if (id.equals(prefs.activeId())) {
+                        prefs.clearActive();
+                        prefs.setCount(0);
+                    }
                     render();
                     getWindow().getDecorView().announceForAccessibility(getString(R.string.deleted, name));
                 })

@@ -903,3 +903,26 @@ gaps, and the B additions except where an A item covered them.
 - build.sh N=84, app/build.gradle 84/84.
 - APK 6,994,913 bytes, md5 e1c825a68bf4d03f00b856c42106202d,
   sha256 49b57afc0aa942def2cf9d31fb7bece3ed4a6cd94679070376483106e05b8dac, signer 3274fc81...337d.
+
+## Build 85 (deleting the japa on the counter, 30 Dec 2026)
+
+- Deleting the saved japa that is on the counter left activeId and activeName set, so the counter kept
+  its name and MainActivity.autosave put the deleted japa back on the next save. The Library delete
+  handler now clears both when the deleted id is the active one:
+    if (id.equals(prefs.activeId())) { prefs.clearActive(); prefs.setCount(0); }
+  setCount(0) is needed as well as clearActive: clearing the active record alone would leave the
+  running count to be saved again under a newly generated name, the same resurrection by another
+  route. autosave returns early when count <= 0, so nothing is written. Same shape as Tasbeeh
+  Counter build 48.
+- Continue in Library needed nothing: build 81's B4 fix already sends it to the counter
+  (EXTRA_OPEN_COUNTER with CLEAR_TOP | SINGLE_TOP) and MainActivity.onResume already re-reads the
+  count (count = prefs.count(); then refreshTextsNow()). Checked in build 84's bytecode before
+  touching anything.
+- Help and the guide are unchanged: hs2 already says "Library lists every saved japa with its count
+  and the date, Continue goes back to one, and Delete removes it" (and the Malayalam line reads the
+  same), which the repair makes true rather than wrong. The APK's resource table and its assets are
+  byte-identical to build 84's; the only difference in the build is one method body.
+- Nothing else in this build. The mantras addendum and the Jnanappana English rewrite are not in it.
+- build.sh N=85, app/build.gradle 85/85.
+- APK 6,994,913 bytes, md5 a57ee265ab8de06f8fbf61ff2da96473,
+  sha256 e6ffc3d58e88a7fd5e0da5a285a400b60fb9ffce1058c43237d294fc470ab2f2, signer 3274fc81...337d.
