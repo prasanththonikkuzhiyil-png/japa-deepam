@@ -990,3 +990,16 @@ gaps, and the B additions except where an A item covered them.
 - build.sh N=87, app/build.gradle 87/87.
 - APK 6,994,913 bytes, md5 aebe80c76b537d6dcb3391f4cadd3ec5,
   sha256 301c7e26e536a6382d24eb39cc5a46a57a101657237a7d56ee34a7d5def4ba38, signer 3274fc81...337d.
+
+## Build 88 (Reading mode, 30 Dec 2026)
+
+- New switch in Settings, under Speak the count: Reading mode (വായനാ മോഡ്), on to begin with, with
+  the note "Read aloud and turn pages" (വായിച്ചു കേൾക്കാനും പേജ് മാറ്റാനും). Keys reading_mode and
+  reading_mode_desc. It is its own switch; Speak the count stays about the counting.
+- All six reading screens (Gita chapter, mantra, parayanam, sandhya reader, sandhya sequence, sukta)
+  hide the whole Previous, Play and Next row while Reading mode is off. Swiping is untouched and
+  turns the page either way, and the screen-reader Next page and Previous page actions stay.
+- Help hs6 says the row is not there while Reading mode is off.
+- build.sh now takes the build number from the environment (N=88) instead of having 87 written in.
+- APK 6,999,009 bytes, md5 f680972fd824a431d0b5d7ffd4b6fd73,
+  sha256 2e4a1a3b7ceb6dd5cbfea682201771b10d6f0e64bf3b91bf0bb054e1a5b0ad82, versionCode 88.

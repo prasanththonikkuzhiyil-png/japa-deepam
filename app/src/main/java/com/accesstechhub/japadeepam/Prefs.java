@@ -83,6 +83,10 @@ public final class Prefs {
 
     private static int clamp(int v) { return v < 0 ? 0 : Math.min(v, 100); }
 
+    /** Text to speech: a reading page can be read aloud. On to begin with. */
+    public boolean textToSpeech() { return sp.getBoolean("textToSpeech", true); }
+    public void setTextToSpeech(boolean b) { sp.edit().putBoolean("textToSpeech", b).apply(); }
+
     public boolean speakCount() { return sp.getBoolean("speakCount", false); }
     public void setSpeakCount(boolean b) { sp.edit().putBoolean("speakCount", b).apply(); }
 

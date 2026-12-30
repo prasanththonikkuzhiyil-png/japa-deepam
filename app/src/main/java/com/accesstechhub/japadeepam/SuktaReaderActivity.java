@@ -354,6 +354,9 @@ public class SuktaReaderActivity extends SettingsActivity {
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setBackgroundColor(palette.bg);
+        // Text to speech off: Previous, Play and Next are not on the screen at all. Swiping turns
+        // the page either way.
+        if (!prefs.textToSpeech()) bar.setVisibility(View.GONE);
         int pad = Ui.dp(this, 12);
         bar.setPadding(pad, Ui.dp(this, 6), pad, Ui.dp(this, 10));
 

@@ -354,4 +354,6 @@
     <string name="english_source_line">ഇംഗ്ലീഷ്: %1$s</string>
     <string name="try_again">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="meaning_missing_page">ഈ പേജിന് അർത്ഥം ലഭ്യമല്ല.</string>
+    <string name="reading_mode">വായനാ മോഡ്</string>
+    <string name="reading_mode_desc">വായിച്ചു കേൾക്കാനും പേജ് മാറ്റാനും</string>
 </resources>
