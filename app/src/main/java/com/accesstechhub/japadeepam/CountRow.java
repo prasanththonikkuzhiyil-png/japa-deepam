@@ -39,15 +39,38 @@ public class CountRow extends ViewGroup {
         int inner = Math.min(available, maxWidth);
         if (inner <= 0) inner = available;
 
-        circleSize = Math.min((int) (inner * 0.46f), maxCircle);
-        circleSize = Math.max(circleSize, minCircle);
-        sideWidth = Math.max(0, (inner - circleSize - 2 * gap) / 2);
-
         View save = getChildAt(0);
         View circle = getChildAt(1);
         View reset = getChildAt(2);
 
         int unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+
+        // The words on Save and Reset come first. Measured unconstrained they take the width their
+        // label needs on one line at the system font size, so a large font never breaks "Save" into
+        // "Sav" and "e". The circle then takes what is left, and gives up its own width first.
+        save.measure(unspecified, unspecified);
+        reset.measure(unspecified, unspecified);
+        // two dp of slack, so rounding can never leave a label one pixel short and break it
+        int needSide = Math.max(save.getMeasuredWidth(), reset.getMeasuredWidth()) + Ui.dp(getContext(), 2);
+
+        int room = inner - 2 * gap;
+        int wanted = Math.min((int) (inner * 0.46f), maxCircle);
+        circleSize = Math.min(wanted, room - 2 * needSide);
+        if (circleSize < minCircle) {
+            // the words win: the circle gives up width below its usual minimum before a label
+            // is ever broken, and stops at a size that is still a comfortable target
+            circleSize = Math.max(circleSize, Ui.dp(getContext(), 64));
+        }
+        sideWidth = Math.max(0, (room - circleSize) / 2);
+        // an odd pixel, or a wide label, can leave a side a pixel short; the circle gives it back
+        if (sideWidth < needSide) {
+            int floor = Ui.dp(getContext(), 64);
+            int shrink = Math.min(2 * (needSide - sideWidth), Math.max(0, circleSize - floor));
+            circleSize -= shrink;
+            sideWidth = Math.max(0, (room - circleSize) / 2);
+        }
+        // only when even that cannot fit beside them do the labels wrap
+
         save.measure(MeasureSpec.makeMeasureSpec(sideWidth, MeasureSpec.EXACTLY), unspecified);
         reset.measure(MeasureSpec.makeMeasureSpec(sideWidth, MeasureSpec.EXACTLY), unspecified);
         sideHeight = Math.max(save.getMeasuredHeight(), reset.getMeasuredHeight());

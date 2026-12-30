@@ -1026,3 +1026,13 @@ gaps, and the B additions except where an A item covered them.
   Save on its left and Reset on its right, and that the button is announced with the count.
 - APK 6,999,009 bytes, md5 fa931a2f80726c85d91d603db308af28,
   sha256 f0008708fe7952697f35fd0e724f70ed7f7929f9c2582761e07d8d611fddda2c, versionCode 90.
+
+## Build 91 (Save and Reset keep their words, 30 Dec 2026)
+
+- Save and Reset are measured before the circle is: each is given the width its own label needs on
+  one line at the phone's text size, plus 2dp of slack. The circle then takes what is left, and it
+  gives up its own width first, down to 64dp, before a label is ever broken.
+- The row was already pinned at the foot of the counter screen, above the navigation bar, so its
+  position is unchanged.
+- APK 6,999,009 bytes, md5 812aa8f3410c05f95a0bb37c83750017,
+  sha256 f52f6e11e026180440ba607c2ab465515a4bea59a0b4eb4a7a28eecf22196820, versionCode 91.
