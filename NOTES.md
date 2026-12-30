@@ -1003,3 +1003,14 @@ gaps, and the B additions except where an A item covered them.
 - build.sh now takes the build number from the environment (N=88) instead of having 87 written in.
 - APK 6,999,009 bytes, md5 f680972fd824a431d0b5d7ffd4b6fd73,
   sha256 2e4a1a3b7ceb6dd5cbfea682201771b10d6f0e64bf3b91bf0bb054e1a5b0ad82, versionCode 88.
+
+## Build 89 (Reading mode off to begin with, 30 Dec 2026)
+
+- Reading mode now starts off. A fresh install has it off, and an install that ran build 88 (where
+  it started on and the switch recorded no choice) is moved to off once by the migration in Prefs,
+  because nobody had chosen it. From this build on, turning it on sets readingModeChosen and that
+  choice is never overridden.
+- The preference key is readingMode now, with the old textToSpeech key removed by the same migration.
+- Nothing else changed: the row of Previous, Play and Next is hidden while it is off, swiping turns
+  the page either way, and the screen-reader page actions stay.
+- APK 6,999,009 bytes, md5 dce23beb04a66f3329806b00eec2774e, sha256 160e5671f773dacd34032eb03761f158967d55a37dc52fc223303dae833f7d43, versionCode 89.

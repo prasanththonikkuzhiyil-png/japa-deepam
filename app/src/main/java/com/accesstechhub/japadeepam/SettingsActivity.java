@@ -141,8 +141,8 @@ public class SettingsActivity extends Activity {
 
         toggle(getString(R.string.speak_count), prefs.speakCount(), on -> prefs.setSpeakCount(on));
 
-        toggle(getString(R.string.reading_mode), prefs.textToSpeech(),
-                on -> prefs.setTextToSpeech(on));
+        toggle(getString(R.string.reading_mode), prefs.readingMode(),
+                on -> prefs.setReadingMode(on));
         settingNote(getString(R.string.reading_mode_desc));
 
         row(getString(R.string.speech_section), null, v ->
