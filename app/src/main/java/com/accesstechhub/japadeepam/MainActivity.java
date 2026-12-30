@@ -72,11 +72,21 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     private final java.util.List<TextView> navTexts = new java.util.ArrayList<>();
     private final java.util.List<String> navLabels = new java.util.ArrayList<>();
     private View homeRoot;
-    /** The update notice: one check a session, and once closed it stays closed until the app is opened again. */
+    /**
+     * The update notice. The app asks at start and again whenever it comes back to the front, but an
+     * answer is trusted for fifteen minutes, so a phone that is opened and closed all day asks GitHub
+     * no more than a few times an hour. Nothing is written to storage: a check lives as long as the
+     * process does. Close hides the row until the app is opened again.
+     */
+    private static final long UPDATE_RECHECK_MS = 15 * 60 * 1000L;
     private static boolean updateNoticeChecked;
     private static boolean updateNoticeClosed;
+    private static long updateNoticeCheckedAt;
     private static Update.Found updateNoticeFound;
+    /** The build the visible row is offering, so a newer answer replaces it instead of being dropped. */
+    private static int updateNoticeShownBuild;
     private View updateNotice;
+    private TextView updateNoticeLine;
     private String updateNoticeUrl = "";
     private String updateNoticeSha = "";
     /** The notice's own download and its one status line, so Home can finish the install itself. */
@@ -226,17 +236,27 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     }
 
     /**
-     * Asks once a session, off the main thread, whether a newer build is out. Nothing on the screen
-     * waits for the answer: the counter and Home work as they always do, and a failed check, a
-     * missing network or an app that is up to date simply leaves the notice off.
+     * Asks off the main thread whether a newer build is out: at start, and again whenever the app
+     * comes back to the front once the last answer is fifteen minutes old, so a build published while
+     * the app was open or open a minute earlier is still found. Nothing on the screen waits for the
+     * answer: the counter and Home work as they always do, and a failed check, a missing network or an
+     * app that is up to date simply leaves the notice off, to be asked again on the next return.
      */
     private void startUpdateCheck() {
         if (updateNoticeClosed || updateNotice == null) return;
-        if (updateNoticeChecked) {
-            if (updateNoticeFound != null) showUpdateNotice(updateNoticeFound);
+        boolean fresh = System.currentTimeMillis() - updateNoticeCheckedAt < UPDATE_RECHECK_MS;
+        if (updateNoticeChecked && fresh) {
+            // the last answer still stands, but it is measured against what is installed now: a build
+            // installed by hand since then must not leave the old row up
+            if (updateNoticeFound != null && updateNoticeFound.build > Update.installedBuild(this)) {
+                showUpdateNotice(updateNoticeFound);
+            } else if (updateNotice != null && updateNotice.getVisibility() == View.VISIBLE) {
+                updateNotice.setVisibility(View.GONE);
+            }
             return;
         }
         updateNoticeChecked = true;
+        updateNoticeCheckedAt = System.currentTimeMillis();
         Update.check(this, found -> {
             if (isFinishing() || isDestroyed()) return;
             if (found == null || found.failed) return;                    // no network: nothing at all
@@ -249,10 +269,19 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     /** Shows the row at the top of Home, and says once that it is there. */
     private void showUpdateNotice(Update.Found found) {
         if (updateNotice == null || updateNoticeClosed) return;
+        boolean sameAsShown = updateNotice.getVisibility() == View.VISIBLE
+                && updateNoticeShownBuild == found.build;
         updateNoticeUrl = found.url;
         updateNoticeSha = found.sha256;
+        updateNoticeShownBuild = found.build;
+        if (updateNoticeLine != null) {
+            updateNoticeLine.setText(getString(R.string.update_notice, found.build));
+        }
         updateNotice.setVisibility(View.VISIBLE);
-        updateNotice.announceForAccessibility(getString(R.string.update_notice));
+        // said once per build, not once per check, so a phone left open does not repeat it
+        if (!sameAsShown) {
+            updateNotice.announceForAccessibility(getString(R.string.update_notice, found.build));
+        }
     }
 
     /** Close: gone until the app is next opened, and never back during this session. */
@@ -319,7 +348,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         TextView line = new TextView(this);
-        line.setText(R.string.update_notice);
+        updateNoticeLine = line;      // its words are set when a check finds a build to offer
         line.setTextColor(palette.text);
         line.setTextSize(Ui.textSp(line.getContext(), 1.2143f));
         line.setLineSpacing(Ui.dp(this, 3), 1f);
@@ -332,23 +361,24 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         buttonsParams.topMargin = Ui.dp(this, 8);
 
-        Button download = Ui.button(this, palette, getString(R.string.update_download), 0, false);
-        download.setContentDescription(getString(R.string.update_notice_download_desc));
-        download.setOnClickListener(v -> openNewestBuild());
-        Clicks.sound(download);
-
+        // Close on the left and Download on the right, as he reads them, half the row each
         Button close = Ui.button(this, palette, getString(R.string.update_notice_close), 0, false);
         close.setContentDescription(getString(R.string.update_notice_close_desc));
         close.setOnClickListener(v -> hideUpdateNotice());
         Clicks.sound(close);
 
-        LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f);
+        Button download = Ui.button(this, palette, getString(R.string.update_download), 0, false);
+        download.setContentDescription(getString(R.string.update_notice_download_desc));
+        download.setOnClickListener(v -> openNewestBuild());
+        Clicks.sound(download);
+
         LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        closeParams.leftMargin = Ui.dp(this, 8);
-        buttons.addView(download, downloadParams);
+        LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        downloadParams.leftMargin = Ui.dp(this, 8);
         buttons.addView(close, closeParams);
+        buttons.addView(download, downloadParams);
         row.addView(buttons, buttonsParams);
 
         // what the download is doing, in the row itself: nothing is left to a browser
@@ -1898,6 +1928,9 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         refreshTexts();
         applyWindow();
         applyAnimations();
+        // a build can be published while the app sits open or in the background: ask again once the
+        // last answer is fifteen minutes old (the first check of a run is made by load())
+        if (updateNoticeChecked) startUpdateCheck();
     }
 
     /** The Animations switch is read every time this screen comes back, so turning it off stops the movement. */

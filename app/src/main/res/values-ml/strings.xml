@@ -230,7 +230,7 @@
     <string name="update_checking">അപ്ഡേറ്റ് പരിശോധിക്കുന്നു</string>
     <string name="update_build">ബിൽഡ് %1$d.</string>
     <string name="update_download">ഡൗൺലോഡ്</string>
-    <string name="update_notice">ജപദീപത്തിന്റെ പുതിയ പതിപ്പ് ലഭ്യമാണ്.</string>
+    <string name="update_notice">ജപദീപത്തിന്റെ പുതിയ പതിപ്പ് ലഭ്യമാണ്: ബിൽഡ് %1$d.</string>
     <string name="update_notice_download_desc">ജപദീപത്തിന്റെ പുതിയ പതിപ്പ് ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="update_notice_close">അടയ്ക്കുക</string>
     <string name="update_notice_close_desc">ഈ അറിയിപ്പ് അടയ്ക്കുക</string>

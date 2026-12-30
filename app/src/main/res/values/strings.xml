@@ -230,7 +230,7 @@ Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. S
     <string name="update_checking">Checking for updates</string>
     <string name="update_build">Build %1$d.</string>
     <string name="update_download">Download</string>
-    <string name="update_notice">A newer version of Japa Deepam is available.</string>
+    <string name="update_notice">A newer version of Japa Deepam is available: build %1$d.</string>
     <string name="update_notice_download_desc">Download the new version of Japa Deepam</string>
     <string name="update_notice_close">Close</string>
     <string name="update_notice_close_desc">Close the notice</string>

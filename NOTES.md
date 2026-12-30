@@ -926,3 +926,39 @@ gaps, and the B additions except where an A item covered them.
 - build.sh N=85, app/build.gradle 85/85.
 - APK 6,994,913 bytes, md5 a57ee265ab8de06f8fbf61ff2da96473,
   sha256 e6ffc3d58e88a7fd5e0da5a285a400b60fb9ffce1058c43237d294fc470ab2f2, signer 3274fc81...337d.
+
+## Build 86 (the Home notice found in time, and its shape, 30 Dec 2026)
+
+- Why the notice never appeared on his phone: the check ran once per process. startUpdateCheck was
+  called only from load() at app start, and the three flags behind it (updateNoticeChecked,
+  updateNoticeClosed, updateNoticeFound) are static, so a check made at 5:56 on build 84 - before 85
+  was published at 5:57 - marked the process checked and the app never looked again. Nothing was
+  persisted, so there was no rule to wait out; there was no rule at all.
+- Now: a static long updateNoticeCheckedAt and UPDATE_RECHECK_MS = 15 minutes. startUpdateCheck asks
+  again when the last answer is older than that, and onResume calls it (after the existing work), so
+  coming back to the app from another app re-checks. The first check of a run stays where it was, in
+  load() after the first frame.
+- The already-checked branch no longer returns blindly: it re-measures the stored answer against the
+  installed build each time, shows it if it is still newer, and hides the row if a build installed by
+  hand has caught up. The check callback compares against Update.installedBuild() at answer time, so
+  the comparison is always against what is on the phone now.
+- A newer answer replaces an older row: updateNoticeShownBuild records what the visible row offers,
+  and showUpdateNotice announces again only when the build differs, so a phone left open does not
+  repeat the line every fifteen minutes.
+- The row's shape, as he asked: the line now names the build - update_notice gained %1$d, "A newer
+  version of Japa Deepam is available: build %1$d." and the Malayalam "ജപദീപത്തിന്റെ പുതിയ പതിപ്പ്
+  ലഭ്യമാണ്: ബിൽഡ് %1$d." - and the buttons are Close on the left and Download on the right, half the
+  row each. The labels are the app's own: update_notice_close "Close" and update_download "Download",
+  unchanged. Download still downloads inside the app, checks the release's sha256, then hands the
+  file to the installer.
+- Fit at font scale 1.35, measured on a 360dp wide screen (the row sits inside the scrolling text
+  area above the lamp, so it can never push the lamp or the tab bar): each button is 156dp wide with
+  140dp of text room. "Download" needs 114dp, "Close" 63dp, both fit whole. The Malayalam labels are
+  wider than their room - ഡൗൺലോഡ് needs 169dp and അടയ്ക്കുക 151dp - so on that width they shrink to
+  about 83% and 93% of the set size rather than wrap or clip, which is the app's rule for every
+  button; on a 411dp phone both fit at full size. The line wraps to three lines, making the row 174dp
+  of the 460dp text area; the verse and its meaning then scroll in the rest.
+- build.sh N=86, app/build.gradle 86/86. Resources differ from build 85 only in update_notice, both
+  languages; assets are byte-identical.
+- APK 6,994,913 bytes, md5 e79678a02fec4d0e1e97ebd4f4ea0cbb,
+  sha256 b62d6613418aa4eeb45e82c242fdbf0d2628465bae06415379c5ea1a8914cc0f, signer 3274fc81...337d.
