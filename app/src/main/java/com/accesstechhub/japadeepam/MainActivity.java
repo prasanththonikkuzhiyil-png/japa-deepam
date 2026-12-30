@@ -1661,7 +1661,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         String countText = Numeral.format(count, prefs.numerals());
         // the number lives in the line above the buttons, not on the button
         circle.setLabel("");
-        circle.setDescription(getString(R.string.count_button_desc));
+        circle.setDescription(getString(R.string.count_button_desc) + " " + countText);
         circle.setMalaRing(prefs.malaRing());          // the ring is drawn whatever the switch says
         circle.setMalaProgress(count);
         countLine.setText(countText);

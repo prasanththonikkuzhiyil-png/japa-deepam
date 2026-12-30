@@ -1014,3 +1014,15 @@ gaps, and the B additions except where an A item covered them.
 - Nothing else changed: the row of Previous, Play and Next is hidden while it is off, swiping turns
   the page either way, and the screen-reader page actions stay.
 - APK 6,999,009 bytes, md5 dce23beb04a66f3329806b00eec2774e, sha256 160e5671f773dacd34032eb03761f158967d55a37dc52fc223303dae833f7d43, versionCode 89.
+
+## Build 90 (the circle says its count, 30 Dec 2026)
+
+- The counting circle now carries the count in its name: a screen reader says "Count 20"
+  (കൗണ്ട് 20), and the number changes with every count. count_button_desc was the word alone
+  before; its Malayalam was എണ്ണുക and is now കൗണ്ട്, the noun, the same word Vachana Deepam uses.
+- The row is unchanged and already reads Save on the left, the circle in the middle, Reset on the
+  right; it is kept as it is so the two counters match.
+- Help and feedback, section Counting, both languages: says the round button sits in the middle with
+  Save on its left and Reset on its right, and that the button is announced with the count.
+- APK 6,999,009 bytes, md5 fa931a2f80726c85d91d603db308af28,
+  sha256 f0008708fe7952697f35fd0e724f70ed7f7929f9c2582761e07d8d611fddda2c, versionCode 90.
