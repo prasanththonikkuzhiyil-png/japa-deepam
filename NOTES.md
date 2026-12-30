@@ -962,3 +962,31 @@ gaps, and the B additions except where an A item covered them.
   languages; assets are byte-identical.
 - APK 6,994,913 bytes, md5 e79678a02fec4d0e1e97ebd4f4ea0cbb,
   sha256 b62d6613418aa4eeb45e82c242fdbf0d2628465bae06415379c5ea1a8914cc0f, signer 3274fc81...337d.
+
+## Build 87 (the Category tab is now Chants, 30 Dec 2026)
+
+- The tab's label and every sentence that named it, in both languages. Five strings changed, all of
+  them found by grepping the two string files for "Category" and "വിഭാഗ":
+  nav_category: "Category" -> "Chants"; "വിഭാഗം" -> "ജപം".
+  about_p1_body: "Choose a mantra from the list under Category." -> "... under Chants.";
+    "വിഭാഗത്തിലെ ലിസ്റ്റിൽ നിന്ന്" -> "ജപത്തിലെ ലിസ്റ്റിൽ നിന്ന്".
+  about_p2_body: "Category has four sections: ..." -> "Chants has four sections: ...";
+    "വിഭാഗത്തിൽ നാലു സെക്ഷനുകളാണ്" -> "ജപത്തിൽ നാലു സെക്ഷനുകളാണ്".
+  hs1_body (Help, Getting started): "a bar of three: Home, Category and More. Category holds the
+    sections, and it is where counting happens." -> "... Home, Chants and More. Chants holds the
+    sections ..."; "Category opens on a list of four sections: ..." -> "Chants opens on ...";
+    "ഹോം, വിഭാഗം, കൂടുതൽ. സെക്ഷനുകൾ വിഭാഗത്തിലാണ് ..." -> "ഹോം, ജപം, കൂടുതൽ. സെക്ഷനുകൾ
+    ജപത്തിലാണ് ..."; "വിഭാഗം തുറക്കുമ്പോൾ ..." -> "ജപം തുറക്കുമ്പോൾ ...".
+- One occurrence of വിഭാഗം is left on purpose, in hs1_body: "ഓരോ വേദവും അതിന്റെ വിഭാഗങ്ങളെ സ്വന്തം
+  പേരുകളിൽ അറിയിക്കും", where it means a Veda's own divisions, not the tab.
+- Code comments in MainActivity.java and ScripturesActivity.java that named the tab were updated to
+  Chants so the source does not mislead later; no behaviour changed.
+- Read back out of the APK: "Category" appears nowhere in the resource table; "Chants" appears in
+  exactly four strings (nav_category, about_p1_body, about_p2_body, hs1_body); the five Malayalam
+  fragments are present and the five old ones are gone. Assets are byte-identical to build 86, so no
+  content changed.
+- The label is shorter than before in both languages (Chants 6 characters against Category 8, ജപം 3
+  glyphs against വിഭാഗം 6), and tab labels autosize anyway, so nothing about the bar changes.
+- build.sh N=87, app/build.gradle 87/87.
+- APK 6,994,913 bytes, md5 aebe80c76b537d6dcb3391f4cadd3ec5,
+  sha256 301c7e26e536a6382d24eb39cc5a46a57a101657237a7d56ee34a7d5def4ba38, signer 3274fc81...337d.

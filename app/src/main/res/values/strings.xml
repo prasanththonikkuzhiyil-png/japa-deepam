@@ -58,7 +58,7 @@
 
 Every press gives a short vibration and a bead dropping into the bowl. Both are on to begin with. Speak the count is off until you turn it on, and then each count is read aloud as well. Press and hold the button, or double-tap and hold with a screen reader, to hear the current count. The volume keys count too, so the phone can stay in your pocket.
 
-Choose a mantra from the list under Category. The chosen mantra is spoken when japa starts, and every saved japa remembers it.
+Choose a mantra from the list under Chants. The chosen mantra is spoken when japa starts, and every saved japa remembers it.
 
 One mala is 108. At the end of each mala the app rings a bell and carries on counting; with Speak the count on it also says how many malas are complete. The target can be set from one to nine malas in Settings.
 
@@ -72,7 +72,7 @@ The language comes first in that section, and the engines and voices offered fol
     <string name="about_p2_title">What is in it</string>
     <string name="about_p2_body">It also holds the daily recitations of a Kerala home, from waking to sleep: the morning verses, the noon verses, the dusk namas with the 28-step household sequence, and the verses before sleep. They are for reading, not counting, and nothing in them changes a count or a mala.
 
-Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. Scriptures holds the long texts, and they are read there: the four Vedas, 20,241 verses, and the Bhagavad Gita, 701 verses in eighteen chapters.</string>
+Chants has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. Scriptures holds the long texts, and they are read there: the four Vedas, 20,241 verses, and the Bhagavad Gita, 701 verses in eighteen chapters.</string>
     <string name="about_p3_title">The line for the day</string>
     <string name="about_p3_body">Home carries one line for the day, a short nama or a verse line with its meaning, the same line all day.</string>
     <string name="about_p4_title">The internet</string>
@@ -252,9 +252,9 @@ Category has four sections: Mantras, Nitya Namam, Recitations, and Scriptures. S
     <string name="update_hint">Download it, then Install. It installs over this build, and every count, saved japa and setting stays.</string>
     <string name="help_folder">Help</string>
     <string name="hs1_title">Getting started</string>
-    <string name="hs1_body">Japa Deepam counts your japa and reads the recitations of a Kerala home. It opens on Home: the app\'s name at the top, and under it one line for the day, a short nama or a verse line with its meaning, the same line all day. At the foot of the screen is a bar of three: Home, Category and More. Category holds the sections, and it is where counting happens. More holds the Library, Settings, Help and feedback, About and updates, and Share, which sends a link to the newest build through the phone\'s own share sheet. Every button has a name, so it works with a screen reader. Every screen except those three opens with Back at the top left. Under the line stands a nilavilakku, low and centred, with its five flames alight and flickering; with Animations off the lamp is still there and its flames stand still.
+    <string name="hs1_body">Japa Deepam counts your japa and reads the recitations of a Kerala home. It opens on Home: the app\'s name at the top, and under it one line for the day, a short nama or a verse line with its meaning, the same line all day. At the foot of the screen is a bar of three: Home, Chants and More. Chants holds the sections, and it is where counting happens. More holds the Library, Settings, Help and feedback, About and updates, and Share, which sends a link to the newest build through the phone\'s own share sheet. Every button has a name, so it works with a screen reader. Every screen except those three opens with Back at the top left. Under the line stands a nilavilakku, low and centred, with its five flames alight and flickering; with Animations off the lamp is still there and its flames stand still.
 
-Category opens on a list of four sections: Mantras, Nitya Namam, Recitations and Scriptures. Tap one to open it, and Back at the top left returns to the list. Mantras keeps its entries in folders by deity; tap a folder to open it, and Back returns to the folders. Nitya Namam is the four parts of the day, one group each, with the evening split into its own sub-headings. Recitations lists the long texts as one flat list. Scriptures holds the long scriptures, and they are read there: Vedas first, then the Bhagavad Gita. Vedas opens on the four Vedas, each one a folder: Rigveda, Yajurveda, Samaveda and Atharvaveda. Each Veda names its own levels, so its list and the screens under it use that text\'s own words. Rigveda opens on its ten mandalas, then the suktas of a mandala. Yajurveda opens straight into its forty adhyayas. Samaveda opens on its four kandas, then the dashatis of a kanda. Atharvaveda opens on its twenty kandas, then the suktas of a kanda. A sukta, a dashati or an adhyaya is read one Vedic verse per page, and Next carries on into the next one. The Bhagavad Gita opens on its eighteen chapters, and a chapter is read a verse at a time.
+Chants opens on a list of four sections: Mantras, Nitya Namam, Recitations and Scriptures. Tap one to open it, and Back at the top left returns to the list. Mantras keeps its entries in folders by deity; tap a folder to open it, and Back returns to the folders. Nitya Namam is the four parts of the day, one group each, with the evening split into its own sub-headings. Recitations lists the long texts as one flat list. Scriptures holds the long scriptures, and they are read there: Vedas first, then the Bhagavad Gita. Vedas opens on the four Vedas, each one a folder: Rigveda, Yajurveda, Samaveda and Atharvaveda. Each Veda names its own levels, so its list and the screens under it use that text\'s own words. Rigveda opens on its ten mandalas, then the suktas of a mandala. Yajurveda opens straight into its forty adhyayas. Samaveda opens on its four kandas, then the dashatis of a kanda. Atharvaveda opens on its twenty kandas, then the suktas of a kanda. A sukta, a dashati or an adhyaya is read one Vedic verse per page, and Next carries on into the next one. The Bhagavad Gita opens on its eighteen chapters, and a chapter is read a verse at a time.
 
 Everything works with a screen reader. The bar at the foot, the rows and every button are named. On a reading page, two fingers turn the page: right to left for the next page, left to right for the previous one, and the page number offers the same two moves in the actions menu.</string>
     <string name="hs2_title">Counting</string>
@@ -321,7 +321,7 @@ Settings holds Animations, Vibrate on each count, Sound on each count, Speak the
     <string name="rep_cache">%1$d MB free in the app\'s cache</string>
     <string name="rep_failed">FAILED - </string>
     <string name="nav_home">Home</string>
-    <string name="nav_category">Category</string>
+    <string name="nav_category">Chants</string>
     <string name="nav_more">More</string>
     <string name="vedas_section">Vedas</string>
     <string name="mandala_title">%1$s %2$d</string>

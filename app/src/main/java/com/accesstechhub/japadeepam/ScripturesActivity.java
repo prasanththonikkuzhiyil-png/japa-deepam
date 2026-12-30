@@ -12,7 +12,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
- * Scriptures: the long texts of the app in one folder, so Category stays four rows. The Vedas come
+ * Scriptures: the long texts of the app in one folder, so Chants stays four rows. The Vedas come
  * first, then the Bhagavad Gita. A text is listed only when its data is in the app, so a scripture
  * that is not built yet has no row.
  */

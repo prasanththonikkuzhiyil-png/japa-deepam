@@ -33,7 +33,7 @@ import java.util.Map;
 /**
  * Home, which is the list, and the counter, which is where counting happens.
  *
- * Home carries the sections of Category, and the grouped list for the open section: the japa
+ * Home carries the sections of Chants, and the grouped list for the open section: the japa
  * mantras by deity, the daily recitations under the four parts of the day. Tapping a counted entry
  * switches to the counter with the name, the count, the round button and its mala ring, Save
  * and Reset; Back returns to the list, on the same tab and the same scroll position. A recited
@@ -61,7 +61,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     /** The words of every mantra, flattened, built once. */
     private java.util.Set<String> mantraWords;
 
-    /** The three screens of the bar at the foot: Home, Category, More. */
+    /** The three screens of the bar at the foot: Home, Chants, More. */
     private static final int SCREEN_HOME = 0, SCREEN_CATEGORY = 1, SCREEN_MORE = 2;
 
     /** The release address that always downloads the newest build. */
@@ -553,7 +553,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
             }
             return insets;
         });
-        // the bar at the foot: Home, Category, More
+        // the bar at the foot: Home, Chants, More
         navBar = new LinearLayout(this);
         navBar.setOrientation(LinearLayout.HORIZONTAL);
         navBar.setBackgroundColor(palette.bg);
@@ -663,7 +663,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
         else listColumn.addView(note(getString(R.string.vedas_section)));
     }
 
-    /** Category itself: one full width row per section, at full size, nothing shrunk. */
+    /** Chants itself: one full width row per section, at full size, nothing shrunk. */
     private void buildSectionRows() {
         listColumn.addView(sectionRow(TAB_MANTRAS, getString(R.string.tab_mantras)));
         listColumn.addView(sectionRow(TAB_SANDHYA, getString(R.string.sandhya_section)));
@@ -1284,7 +1284,7 @@ public class MainActivity extends Activity implements CircleCountView.Listener {
     }
 
     /**
-     * Moves to Home, Category or More. Counting belongs to Category, so leaving Category while the
+     * Moves to Home, Chants or More. Counting belongs to Chants, so leaving Chants while the
      * counter is up returns to its list first.
      */
     private void showScreen(int which, boolean announce) {
